@@ -9,6 +9,7 @@ BATCH_SIZE = 32
 DEVICE = "cpu"
 PASSAGE_PREFIX = "passage: "
 QUERY_PREFIX = "query: "
+DEFAULT_TOP_K = 5
 
 DEFAULT_CHUNKS_PATH = "data/chunked/um8_chunks.json"
 DEFAULT_INDEX_PATH = "data/index/um8.faiss"
