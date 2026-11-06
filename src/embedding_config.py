@@ -14,3 +14,9 @@ DEFAULT_TOP_K = 5
 DEFAULT_CHUNKS_PATH = "data/chunked/um8_chunks.json"
 DEFAULT_INDEX_PATH = "data/index/um8.faiss"
 DEFAULT_METADATA_PATH = "data/index/um8_index_metadata.json"
+DEFAULT_DEV_QUESTIONS_PATH = "data/evaluation/um8_dev_questions.json"
+DEFAULT_TEST_QUESTIONS_PATH = "data/evaluation/um8_test_questions.json"
+DEFAULT_DEV_RESULTS_PATH = "results/um8_dev_dense_baseline.json"
+DEFAULT_TEST_RESULTS_PATH = "results/um8_test_dense_baseline.json"
+DEFAULT_EVAL_KS = (1, 3, 5, 10)
+

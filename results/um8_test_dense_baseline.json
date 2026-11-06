@@ -1,0 +1,2283 @@
+{
+  "schema_version": 1,
+  "evaluation_date": "2026-11-06T03:09:19+01:00",
+  "method": {
+    "name": "dense_e5_small_flatip",
+    "model_id": "intfloat/multilingual-e5-small",
+    "model_revision": "5697a65b0a002a92fe8c4fc9d495303ffff9c7d2",
+    "dimension": 384,
+    "index_type": "IndexFlatIP"
+  },
+  "dataset": {
+    "dataset_id": "um8_test_v1",
+    "split": "test",
+    "frozen": true,
+    "path": "data/evaluation/um8_test_questions.json",
+    "sha256": "f0581f2b5b237ed9cf25193e88ffa3cac6ddc7efe4fd013eaf327db966911a4c",
+    "chunks_sha256": "bfc681caedbf9daddf196f1e19532714eb5e7f1b06e7ad98c60d45a0b2fa46ce"
+  },
+  "metrics": {
+    "total_questions": 25,
+    "answerable_questions": 20,
+    "unanswerable_questions": 5,
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "hits_at_k": {
+      "1": 18,
+      "3": 20,
+      "5": 20,
+      "10": 20
+    },
+    "recall_at_k": {
+      "1": 0.9,
+      "3": 1.0,
+      "5": 1.0,
+      "10": 1.0
+    },
+    "chunk_coverage_at_k": {
+      "1": 0.825,
+      "3": 1.0,
+      "5": 1.0,
+      "10": 1.0
+    },
+    "mrr": 0.95,
+    "mrr_at_10": 0.95,
+    "section_recall_at_k": {
+      "1": 0.95,
+      "3": 1.0,
+      "5": 1.0,
+      "10": 1.0
+    },
+    "section_mrr": 0.975,
+    "one_question_step_pct": 5.0,
+    "statistical_note": "Sur 20 questions répondables, 1 question représente 5.00 points de Recall@k : les écarts faibles (1 à 2 questions) sont statistiquement incertains."
+  },
+  "questions": [
+    {
+      "id": "TEST-01",
+      "split": "test",
+      "category": "definitions",
+      "question": "À quelle destination de construction sont rattachés les points permanents de retrait d'achats de détail commandés par voie télématique (« drive ») et le commerce de gros sans vente au détail ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "5e3e001bec5bcf53"
+      ],
+      "expected_section_numbers": [
+        "1.1"
+      ],
+      "expected_pages": [
+        303,
+        304
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.894587,
+          "chunk_id": "5e3e001bec5bcf53",
+          "section_number": "1.1",
+          "title": "Destination des constructions",
+          "pages": [
+            303,
+            304
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.845991,
+          "chunk_id": "61d67cbc64f08a0a",
+          "section_number": "1.1",
+          "title": "Destination des constructions",
+          "pages": [
+            303
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.832071,
+          "chunk_id": "1450cd56e949ab6f",
+          "section_number": "1.1",
+          "title": "Destination des constructions",
+          "pages": [
+            304
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.831713,
+          "chunk_id": "2a78d4d88446508b",
+          "section_number": "1.1",
+          "title": "Destination des constructions",
+          "pages": [
+            303
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.831226,
+          "chunk_id": "586a3b63a0a8a872",
+          "section_number": "1.3.2.3",
+          "title": "Constructions situées dans l'emprise des linéaires destinés à la diversité commerciale",
+          "pages": [
+            306
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-02",
+      "split": "test",
+      "category": "definitions",
+      "question": "Quels critères cumulatifs une résidence services doit-elle respecter pour relever de la destination d'hébergement hôtelier plutôt que de l'habitation ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "1450cd56e949ab6f"
+      ],
+      "expected_section_numbers": [
+        "1.1"
+      ],
+      "expected_pages": [
+        304
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.876425,
+          "chunk_id": "1450cd56e949ab6f",
+          "section_number": "1.1",
+          "title": "Destination des constructions",
+          "pages": [
+            304
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.861656,
+          "chunk_id": "07b5801bd086763c",
+          "section_number": "1.1",
+          "title": "Destination des constructions",
+          "pages": [
+            304,
+            305
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.855373,
+          "chunk_id": "f5fa8a97e4c3afa4",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305,
+            306
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.851594,
+          "chunk_id": "e04990021e6d9e57",
+          "section_number": "1.3.3.2",
+          "title": "Secteur de diversité sociale",
+          "pages": [
+            307,
+            308
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.844521,
+          "chunk_id": "9c1c7fdb264005c6",
+          "section_number": "2.3.4.2",
+          "title": "Règles particulières pour la prise en compte des nuisances et des risques",
+          "pages": [
+            327
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-03",
+      "split": "test",
+      "category": "definitions",
+      "question": "Comment s'appliquent les règles lorsqu'une construction relève de plusieurs destinations sans lien fonctionnel entre elles ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "2b138c247c21c9fd"
+      ],
+      "expected_section_numbers": [
+        "1.1"
+      ],
+      "expected_pages": [
+        305
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.884826,
+          "chunk_id": "2b138c247c21c9fd",
+          "section_number": "1.1",
+          "title": "Destination des constructions",
+          "pages": [
+            305
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.850303,
+          "chunk_id": "9c1c7fdb264005c6",
+          "section_number": "2.3.4.2",
+          "title": "Règles particulières pour la prise en compte des nuisances et des risques",
+          "pages": [
+            327
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.849307,
+          "chunk_id": "586a3b63a0a8a872",
+          "section_number": "1.3.2.3",
+          "title": "Constructions situées dans l'emprise des linéaires destinés à la diversité commerciale",
+          "pages": [
+            306
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.846802,
+          "chunk_id": "241db22493b2b1f2",
+          "section_number": "3.2.3",
+          "title": "Bande d'accès ou servitude de passage",
+          "pages": [
+            337
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.846486,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-04",
+      "split": "test",
+      "category": "conditions_particulieres",
+      "question": "Sur quelle profondeur minimale le rez-de-chaussée doit-il être affecté aux activités autorisées dans l'emprise des linéaires destinés à la diversité commerciale ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "586a3b63a0a8a872"
+      ],
+      "expected_section_numbers": [
+        "1.3.2.3"
+      ],
+      "expected_pages": [
+        306
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.894452,
+          "chunk_id": "586a3b63a0a8a872",
+          "section_number": "1.3.2.3",
+          "title": "Constructions situées dans l'emprise des linéaires destinés à la diversité commerciale",
+          "pages": [
+            306
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.85424,
+          "chunk_id": "8e42dd59a561cfba",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.851061,
+          "chunk_id": "07b5801bd086763c",
+          "section_number": "1.1",
+          "title": "Destination des constructions",
+          "pages": [
+            304,
+            305
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.8489,
+          "chunk_id": "8606d3f7bd85cdb1",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            313
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.848064,
+          "chunk_id": "f5e9fdec77afc2ee",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            313
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-05",
+      "split": "test",
+      "category": "conditions_particulieres",
+      "question": "À partir de quel seuil de surface de plancher d'habitation une opération située en secteur de diversité sociale doit-elle prévoir au moins 20 % d'accession sociale ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "0f4a29991a4e5562"
+      ],
+      "expected_section_numbers": [
+        "1.3.3.2"
+      ],
+      "expected_pages": [
+        307
+      ],
+      "first_relevant_chunk_rank": 2,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 0.5,
+      "reciprocal_rank_at_10": 0.5,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.887601,
+          "chunk_id": "77b28e71d0bd6578",
+          "section_number": "1.3.3.2",
+          "title": "Secteur de diversité sociale",
+          "pages": [
+            307,
+            308
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.885551,
+          "chunk_id": "0f4a29991a4e5562",
+          "section_number": "1.3.3.2",
+          "title": "Secteur de diversité sociale",
+          "pages": [
+            307
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.872926,
+          "chunk_id": "e04990021e6d9e57",
+          "section_number": "1.3.3.2",
+          "title": "Secteur de diversité sociale",
+          "pages": [
+            307,
+            308
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.85149,
+          "chunk_id": "5537a1a28a98c959",
+          "section_number": "1.3.3",
+          "title": "Conditions particulières relatives à la diversité sociale, à l'habitat et au logement",
+          "pages": [
+            307
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.849576,
+          "chunk_id": "1f7d1339c6c89c9a",
+          "section_number": "1.3.3.1",
+          "title": "Servitude de mixité sociale",
+          "pages": [
+            307
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-06",
+      "split": "test",
+      "category": "conditions_particulieres",
+      "question": "Quelle est la surélévation minimale exigée pour la cote des accès du rez-de-chaussée ou le point haut des rampes de parking souterrain afin de protéger les constructions contre le ruissellement des eaux pluviales ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "806b4aca25a9683f"
+      ],
+      "expected_section_numbers": [
+        "1.3.4.3"
+      ],
+      "expected_pages": [
+        308
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.875496,
+          "chunk_id": "806b4aca25a9683f",
+          "section_number": "1.3.4.3",
+          "title": "Protection des constructions contre le ruissellement des eaux pluviales",
+          "pages": [
+            308
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.851387,
+          "chunk_id": "94a7a26631de8e24",
+          "section_number": "3.2.2",
+          "title": "Conditions d'accès",
+          "pages": [
+            336
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.846602,
+          "chunk_id": "d3b2c64fe2501c27",
+          "section_number": "1.3.6.2",
+          "title": "Périmètres d'attente d'un projet d'aménagement global",
+          "pages": [
+            311
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.846372,
+          "chunk_id": "5d24bb1b0c938f6e",
+          "section_number": "3.3.2.1",
+          "title": "Généralités",
+          "pages": [
+            337,
+            338
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.845437,
+          "chunk_id": "586a3b63a0a8a872",
+          "section_number": "1.3.2.3",
+          "title": "Constructions situées dans l'emprise des linéaires destinés à la diversité commerciale",
+          "pages": [
+            306
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-07",
+      "split": "test",
+      "category": "conditions_particulieres",
+      "question": "Quelles sont la surface et la hauteur maximales d'un local d'accueil autorisé dans les jardins familiaux ou partagés en zone UM8 ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "6bc60e5bff204516"
+      ],
+      "expected_section_numbers": [
+        "1.3.5.4"
+      ],
+      "expected_pages": [
+        310
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.886164,
+          "chunk_id": "6bc60e5bff204516",
+          "section_number": "1.3.5.4",
+          "title": "Terrains cultivés à protéger et inconstructibles et jardins familiaux",
+          "pages": [
+            310
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.863595,
+          "chunk_id": "f5fa8a97e4c3afa4",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305,
+            306
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.862038,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.859492,
+          "chunk_id": "586a3b63a0a8a872",
+          "section_number": "1.3.2.3",
+          "title": "Constructions situées dans l'emprise des linéaires destinés à la diversité commerciale",
+          "pages": [
+            306
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.857354,
+          "chunk_id": "8e42dd59a561cfba",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-08",
+      "split": "test",
+      "category": "conditions_particulieres",
+      "question": "En dehors des espaces urbanisés et des séquences d'entrée de ville, dans quelle bande de recul par rapport à l'axe des autoroutes et des routes classées à grande circulation toute construction est-elle interdite ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "1b02999c67d021c9"
+      ],
+      "expected_section_numbers": [
+        "1.3.6.1"
+      ],
+      "expected_pages": [
+        310,
+        311
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.888252,
+          "chunk_id": "1b02999c67d021c9",
+          "section_number": "1.3.6.1",
+          "title": "Routes classées à grande circulation",
+          "pages": [
+            310,
+            311
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.854547,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.853989,
+          "chunk_id": "8e42dd59a561cfba",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.847233,
+          "chunk_id": "592abe08915a2c3b",
+          "section_number": "1.3.5.2",
+          "title": "Espaces boisés classés existants ou à créer et arbres isolés",
+          "pages": [
+            310
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.845439,
+          "chunk_id": "241db22493b2b1f2",
+          "section_number": "3.2.3",
+          "title": "Bande d'accès ou servitude de passage",
+          "pages": [
+            337
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-09",
+      "split": "test",
+      "category": "stationnement",
+      "question": "Pour une construction existante avant le PLU 3.1, en dessous de quel seuil d'augmentation de surface de plancher les normes de stationnement motorisé ne s'appliquent-elles pas ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "b5de5025ba86b4b4"
+      ],
+      "expected_section_numbers": [
+        "1.4.1.2"
+      ],
+      "expected_pages": [
+        312
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.875557,
+          "chunk_id": "b5de5025ba86b4b4",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            312
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.868997,
+          "chunk_id": "91ec47decad0930c",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            312
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.862033,
+          "chunk_id": "ca4fd93f77662d0c",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            313
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.859157,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.857607,
+          "chunk_id": "5361f11af68b76ce",
+          "section_number": "1.4.1.3",
+          "title": "Normes de stationnement",
+          "pages": [
+            313
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-10",
+      "split": "test",
+      "category": "stationnement",
+      "question": "Quel est le plafond de places de stationnement exigibles pour des logements situés à moins de 500 mètres d'une gare ou d'une station de transport collectif en site propre ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "ca4fd93f77662d0c",
+        "8606d3f7bd85cdb1"
+      ],
+      "expected_section_numbers": [
+        "1.4.1.2"
+      ],
+      "expected_pages": [
+        313
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.886245,
+          "chunk_id": "ca4fd93f77662d0c",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            313
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.858493,
+          "chunk_id": "8606d3f7bd85cdb1",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            313
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.85585,
+          "chunk_id": "f5fa8a97e4c3afa4",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305,
+            306
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.854689,
+          "chunk_id": "c26af60d411e14c1",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            311,
+            312
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.852791,
+          "chunk_id": "20b6acd0ac5b55aa",
+          "section_number": "2.1.1",
+          "title": "Emprise bâtie",
+          "pages": [
+            317
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-11",
+      "split": "test",
+      "category": "stationnement",
+      "question": "Combien d'espaces de stationnement pour vélos non standards (vélos cargos) doivent être prévus et quelles sont leurs dimensions minimales ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "0b7a3b46a93ede3c"
+      ],
+      "expected_section_numbers": [
+        "1.4.2.2"
+      ],
+      "expected_pages": [
+        315
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.87791,
+          "chunk_id": "0b7a3b46a93ede3c",
+          "section_number": "1.4.2.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            315
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.873836,
+          "chunk_id": "92d0b07cf2aba7c5",
+          "section_number": "1.4.2.1",
+          "title": "Modalités qualitatives de réalisation des places de stationnement",
+          "pages": [
+            315
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.860665,
+          "chunk_id": "2ffdd02e35d55931",
+          "section_number": "1.4.1.1",
+          "title": "Modalités qualitatives de réalisation des places de stationnement",
+          "pages": [
+            311
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.860328,
+          "chunk_id": "cabf4d9c57c50fef",
+          "section_number": "1.4.2.1",
+          "title": "Modalités qualitatives de réalisation des places de stationnement",
+          "pages": [
+            315
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.859498,
+          "chunk_id": "ca4fd93f77662d0c",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            313
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-12",
+      "split": "test",
+      "category": "morphologie",
+      "question": "Dans quelle limite de débord les balcons et terrasses surélevés de plus de 60 cm par rapport au sol existant sont-ils déduits du calcul de l'emprise bâtie ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "d34020f4edb5bd2e"
+      ],
+      "expected_section_numbers": [
+        "2.1.1"
+      ],
+      "expected_pages": [
+        317
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.887768,
+          "chunk_id": "d34020f4edb5bd2e",
+          "section_number": "2.1.1",
+          "title": "Emprise bâtie",
+          "pages": [
+            317
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.874164,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.85564,
+          "chunk_id": "a5d549cb60d0e2bf",
+          "section_number": "2.3.5",
+          "title": "Hauteurs différentes",
+          "pages": [
+            328
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.854651,
+          "chunk_id": "806b4aca25a9683f",
+          "section_number": "1.3.4.3",
+          "title": "Protection des constructions contre le ruissellement des eaux pluviales",
+          "pages": [
+            308
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.852301,
+          "chunk_id": "ac80a337296f6939",
+          "section_number": "2.2.2",
+          "title": "Constructions, installations et aménagements existants avant l'approbation du PLU 3.1",
+          "pages": [
+            324,
+            325
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-13",
+      "split": "test",
+      "category": "morphologie",
+      "question": "Quelles ouvertures ne constituent pas une baie pour le calcul des retraits L1 et L2 par rapport aux limites séparatives ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "9e3a95b1ad275a77"
+      ],
+      "expected_section_numbers": [
+        "2.1.2.2"
+      ],
+      "expected_pages": [
+        318,
+        319
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.87215,
+          "chunk_id": "9e3a95b1ad275a77",
+          "section_number": "2.1.2.2",
+          "title": "Retraits (L1 et L2)",
+          "pages": [
+            318,
+            319
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.856205,
+          "chunk_id": "9d8959e7d9dc91c1",
+          "section_number": "2.1.2.2",
+          "title": "Retraits (L1 et L2)",
+          "pages": [
+            319
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.842044,
+          "chunk_id": "9c1c7fdb264005c6",
+          "section_number": "2.3.4.2",
+          "title": "Règles particulières pour la prise en compte des nuisances et des risques",
+          "pages": [
+            327
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.836629,
+          "chunk_id": "1fe05d973ac8cc8e",
+          "section_number": "2.3.4.1",
+          "title": "Règles particulières pour la prise en compte d’un contexte parcellaire singulier",
+          "pages": [
+            326
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.835415,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-14",
+      "split": "test",
+      "category": "morphologie",
+      "question": "Quel est le recul minimal obligatoire d'un dernier étage réalisé en attique par rapport au nu des façades principales lorsque l'indication HF(A) s'applique ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "667759e976082373"
+      ],
+      "expected_section_numbers": [
+        "2.1.3"
+      ],
+      "expected_pages": [
+        320
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.896946,
+          "chunk_id": "667759e976082373",
+          "section_number": "2.1.3",
+          "title": "Hauteurs (HF et HT)",
+          "pages": [
+            320
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.856669,
+          "chunk_id": "1fe05d973ac8cc8e",
+          "section_number": "2.3.4.1",
+          "title": "Règles particulières pour la prise en compte d’un contexte parcellaire singulier",
+          "pages": [
+            326
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.852609,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.850984,
+          "chunk_id": "94ebc7f018413016",
+          "section_number": "2.1.3",
+          "title": "Hauteurs (HF et HT)",
+          "pages": [
+            319,
+            320
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.849792,
+          "chunk_id": "9fcd9e43980e3dd7",
+          "section_number": "2.2.1",
+          "title": "Constructions, installations et aménagements neufs ou créés après l’approbation du PLU3.1",
+          "pages": [
+            324
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-15",
+      "split": "test",
+      "category": "morphologie",
+      "question": "Dans quels cas des travaux d'extension sur une construction existante doivent-ils respecter les règles de morphologie urbaine des constructions neuves ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "e424c8db955f8bfe"
+      ],
+      "expected_section_numbers": [
+        "2.1.6"
+      ],
+      "expected_pages": [
+        323
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.873384,
+          "chunk_id": "e424c8db955f8bfe",
+          "section_number": "2.1.6",
+          "title": "Constructions existantes",
+          "pages": [
+            323
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.860298,
+          "chunk_id": "9c1c7fdb264005c6",
+          "section_number": "2.3.4.2",
+          "title": "Règles particulières pour la prise en compte des nuisances et des risques",
+          "pages": [
+            327
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.856031,
+          "chunk_id": "48520fbfe626bd39",
+          "section_number": "2.4.1.3",
+          "title": "Constructions existantes",
+          "pages": [
+            330
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.855591,
+          "chunk_id": "5eb01b2291ac766f",
+          "section_number": "2.2",
+          "title": "Dispositions réglementaires - cas général",
+          "pages": [
+            323
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.854685,
+          "chunk_id": "5431be9cfa39b94e",
+          "section_number": "2.4.1.2",
+          "title": "Constructions nouvelles",
+          "pages": [
+            330
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-16",
+      "split": "test",
+      "category": "morphologie",
+      "question": "Quelles sont les conditions cumulatives (emprise bâtie, hauteurs et baies) permettant d'implanter une construction annexe à l'habitation (garage ou dépendance) dans les marges de retrait ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "182ce5fe07bf042b"
+      ],
+      "expected_section_numbers": [
+        "2.3.1"
+      ],
+      "expected_pages": [
+        325
+      ],
+      "first_relevant_chunk_rank": 2,
+      "first_relevant_section_rank": 2,
+      "reciprocal_rank": 0.5,
+      "reciprocal_rank_at_10": 0.5,
+      "section_reciprocal_rank": 0.5,
+      "hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.870459,
+          "chunk_id": "9d8959e7d9dc91c1",
+          "section_number": "2.1.2.2",
+          "title": "Retraits (L1 et L2)",
+          "pages": [
+            319
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.860482,
+          "chunk_id": "182ce5fe07bf042b",
+          "section_number": "2.3.1",
+          "title": "Piscines et constructions annexes à l'habitation de faibles dimensions",
+          "pages": [
+            325
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.858976,
+          "chunk_id": "9c1c7fdb264005c6",
+          "section_number": "2.3.4.2",
+          "title": "Règles particulières pour la prise en compte des nuisances et des risques",
+          "pages": [
+            327
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.858625,
+          "chunk_id": "20b6acd0ac5b55aa",
+          "section_number": "2.1.1",
+          "title": "Emprise bâtie",
+          "pages": [
+            317
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.85319,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-17",
+      "split": "test",
+      "category": "morphologie",
+      "question": "Quelle distance minimale de retrait est imposée aux constructions nouvelles par rapport à une zone forestière Nf ou aux emprises ferroviaires des lignes à grande vitesse à Saint-Vincent-de-Paul et Ambarès-et-Lagrave ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "38735927497f361c"
+      ],
+      "expected_section_numbers": [
+        "2.3.4.2"
+      ],
+      "expected_pages": [
+        326,
+        327
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.897786,
+          "chunk_id": "38735927497f361c",
+          "section_number": "2.3.4.2",
+          "title": "Règles particulières pour la prise en compte des nuisances et des risques",
+          "pages": [
+            326,
+            327
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.838961,
+          "chunk_id": "586a3b63a0a8a872",
+          "section_number": "1.3.2.3",
+          "title": "Constructions situées dans l'emprise des linéaires destinés à la diversité commerciale",
+          "pages": [
+            306
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.837413,
+          "chunk_id": "26c65c469f7e2b26",
+          "section_number": "2.3.4.3",
+          "title": "Règles particulières pour la prise en compte et la mise en valeur des éléments naturels, bâtis et paysagers",
+          "pages": [
+            327
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.836879,
+          "chunk_id": "554ac95c88aaf1a3",
+          "section_number": "3.1.2",
+          "title": "Conditions de desserte",
+          "pages": [
+            335
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.836834,
+          "chunk_id": "ac80a337296f6939",
+          "section_number": "2.2.2",
+          "title": "Constructions, installations et aménagements existants avant l'approbation du PLU 3.1",
+          "pages": [
+            324,
+            325
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-18",
+      "split": "test",
+      "category": "aspect_exterieur",
+      "question": "À partir de quelle circonférence de tronc un arbre existant doit-il obligatoirement être préservé, et quelle est la règle de remplacement lorsqu'un arbre de moyen ou grand développement est coupé ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "21fe8301e957f778",
+        "37f9d93e69c98ebb"
+      ],
+      "expected_section_numbers": [
+        "2.4.4.4"
+      ],
+      "expected_pages": [
+        333,
+        334
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.87092,
+          "chunk_id": "37f9d93e69c98ebb",
+          "section_number": "2.4.4.4",
+          "title": "Aménagement paysager et plantations",
+          "pages": [
+            334
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.869406,
+          "chunk_id": "21fe8301e957f778",
+          "section_number": "2.4.4.4",
+          "title": "Aménagement paysager et plantations",
+          "pages": [
+            333,
+            334
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.866926,
+          "chunk_id": "26c65c469f7e2b26",
+          "section_number": "2.3.4.3",
+          "title": "Règles particulières pour la prise en compte et la mise en valeur des éléments naturels, bâtis et paysagers",
+          "pages": [
+            327
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.863952,
+          "chunk_id": "5eb01b2291ac766f",
+          "section_number": "2.2",
+          "title": "Dispositions réglementaires - cas général",
+          "pages": [
+            323
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.859973,
+          "chunk_id": "592abe08915a2c3b",
+          "section_number": "1.3.5.2",
+          "title": "Espaces boisés classés existants ou à créer et arbres isolés",
+          "pages": [
+            310
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-19",
+      "split": "test",
+      "category": "reseaux_desserte",
+      "question": "Quelle est la largeur minimale d'emprise exigée pour une voie en impasse ouverte aux véhicules motorisés et quelle obligation technique l'accompagne ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "c8d42353b49e56f4",
+        "b5b20c254fa2c29d"
+      ],
+      "expected_section_numbers": [
+        "3.1.2"
+      ],
+      "expected_pages": [
+        335
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.868552,
+          "chunk_id": "b5b20c254fa2c29d",
+          "section_number": "3.1.2",
+          "title": "Conditions de desserte",
+          "pages": [
+            335
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.859357,
+          "chunk_id": "554ac95c88aaf1a3",
+          "section_number": "3.1.2",
+          "title": "Conditions de desserte",
+          "pages": [
+            335
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.855569,
+          "chunk_id": "c8d42353b49e56f4",
+          "section_number": "3.1.2",
+          "title": "Conditions de desserte",
+          "pages": [
+            335
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.851639,
+          "chunk_id": "ab78387cd47ea2aa",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.847562,
+          "chunk_id": "2ffdd02e35d55931",
+          "section_number": "1.4.1.1",
+          "title": "Modalités qualitatives de réalisation des places de stationnement",
+          "pages": [
+            311
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-20",
+      "split": "test",
+      "category": "reseaux_desserte",
+      "question": "Dans quel délai les terrains supportant des constructions existantes doivent-ils être raccordés au réseau collectif d'assainissement des eaux usées après sa mise en service ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "5dce73460efe0667"
+      ],
+      "expected_section_numbers": [
+        "3.3.3.1"
+      ],
+      "expected_pages": [
+        338
+      ],
+      "first_relevant_chunk_rank": 1,
+      "first_relevant_section_rank": 1,
+      "reciprocal_rank": 1.0,
+      "reciprocal_rank_at_10": 1.0,
+      "section_reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "chunk_coverage_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "section_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.886621,
+          "chunk_id": "5dce73460efe0667",
+          "section_number": "3.3.3.1",
+          "title": "Dans les secteurs d'assainissement collectif",
+          "pages": [
+            338
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.866897,
+          "chunk_id": "5bdf62b959c369aa",
+          "section_number": "3.3.3.2",
+          "title": "Dans les secteurs d'assainissement non collectif",
+          "pages": [
+            338,
+            339
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.856208,
+          "chunk_id": "806b4aca25a9683f",
+          "section_number": "1.3.4.3",
+          "title": "Protection des constructions contre le ruissellement des eaux pluviales",
+          "pages": [
+            308
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.853128,
+          "chunk_id": "a7a38072952ce7b1",
+          "section_number": "3.3.1",
+          "title": "Eau potable",
+          "pages": [
+            337
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.852455,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-21",
+      "split": "test",
+      "category": "hors_perimetre_plan_zonage",
+      "question": "Quelles sont les proportions minimales de grands logements (T3, T4 et plus) imposées dans le secteur de taille de logement (STL) de ma parcelle en zone UM8 ?",
+      "answerable": false,
+      "expected_chunk_ids": [],
+      "expected_section_numbers": [],
+      "expected_pages": [],
+      "abstention_reason": "Dépend du plan de zonage et de la pièce externe 'liste des dispositions en faveur de la diversité de l'habitat' absents du corpus écrit.",
+      "related_section_numbers": [
+        "1.3.3.3"
+      ],
+      "first_relevant_chunk_rank": null,
+      "first_relevant_section_rank": null,
+      "reciprocal_rank": null,
+      "reciprocal_rank_at_10": null,
+      "section_reciprocal_rank": null,
+      "hit_at_k": null,
+      "chunk_coverage_at_k": null,
+      "section_hit_at_k": null,
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.895537,
+          "chunk_id": "59d8387b7663a831",
+          "section_number": "1.3.3.3",
+          "title": "Secteur de taille de logement",
+          "pages": [
+            308
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.884474,
+          "chunk_id": "f5fa8a97e4c3afa4",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305,
+            306
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.884407,
+          "chunk_id": "ca4fd93f77662d0c",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            313
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.879941,
+          "chunk_id": "0f4a29991a4e5562",
+          "section_number": "1.3.3.2",
+          "title": "Secteur de diversité sociale",
+          "pages": [
+            307
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.877249,
+          "chunk_id": "8e42dd59a561cfba",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-22",
+      "split": "test",
+      "category": "hors_perimetre_plan_zonage",
+      "question": "Quel est le seuil exact de surface de plancher et d'emprise bâtie à ne pas dépasser dans le périmètre d'attente d'un projet d'aménagement global (PAPAG) situé rue Pasteur ?",
+      "answerable": false,
+      "expected_chunk_ids": [],
+      "expected_section_numbers": [],
+      "expected_pages": [],
+      "abstention_reason": "Dépend du plan de zonage où sont portés le périmètre PAPAG et le seuil maximal de surface de plancher / emprise bâtie.",
+      "related_section_numbers": [
+        "1.3.6.2"
+      ],
+      "first_relevant_chunk_rank": null,
+      "first_relevant_section_rank": null,
+      "reciprocal_rank": null,
+      "reciprocal_rank_at_10": null,
+      "section_reciprocal_rank": null,
+      "hit_at_k": null,
+      "chunk_coverage_at_k": null,
+      "section_hit_at_k": null,
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.846911,
+          "chunk_id": "d3b2c64fe2501c27",
+          "section_number": "1.3.6.2",
+          "title": "Périmètres d'attente d'un projet d'aménagement global",
+          "pages": [
+            311
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.842718,
+          "chunk_id": "d34020f4edb5bd2e",
+          "section_number": "2.1.1",
+          "title": "Emprise bâtie",
+          "pages": [
+            317
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.841341,
+          "chunk_id": "0f4a29991a4e5562",
+          "section_number": "1.3.3.2",
+          "title": "Secteur de diversité sociale",
+          "pages": [
+            307
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.839688,
+          "chunk_id": "94a7a26631de8e24",
+          "section_number": "3.2.2",
+          "title": "Conditions d'accès",
+          "pages": [
+            336
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.838068,
+          "chunk_id": "085a3f15f71c95b6",
+          "section_number": "2.1.2.1",
+          "title": "Recul (R)",
+          "pages": [
+            318
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-23",
+      "split": "test",
+      "category": "hors_perimetre_plan_zonage",
+      "question": "Dans quel secteur de stationnement (secteur 1 à 5) et quel périmètre de modération des normes se situe la place de l'Église en zone UM8 ?",
+      "answerable": false,
+      "expected_chunk_ids": [],
+      "expected_section_numbers": [],
+      "expected_pages": [],
+      "abstention_reason": "Dépend du plan de zonage au 1/5000e pour déterminer le secteur indicé de 1 à 5 et le périmètre de modération applicables à un lieu précis.",
+      "related_section_numbers": [
+        "1.4"
+      ],
+      "first_relevant_chunk_rank": null,
+      "first_relevant_section_rank": null,
+      "reciprocal_rank": null,
+      "reciprocal_rank_at_10": null,
+      "section_reciprocal_rank": null,
+      "hit_at_k": null,
+      "chunk_coverage_at_k": null,
+      "section_hit_at_k": null,
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.867922,
+          "chunk_id": "e8c59cd122081f1a",
+          "section_number": "1.4",
+          "title": "Conditions de réalisation des aires de stationnement",
+          "pages": [
+            311
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.857626,
+          "chunk_id": "ca4fd93f77662d0c",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            313
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.857531,
+          "chunk_id": "f5fa8a97e4c3afa4",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305,
+            306
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.857126,
+          "chunk_id": "c26af60d411e14c1",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            311,
+            312
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.853495,
+          "chunk_id": "586a3b63a0a8a872",
+          "section_number": "1.3.2.3",
+          "title": "Constructions situées dans l'emprise des linéaires destinés à la diversité commerciale",
+          "pages": [
+            306
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-24",
+      "split": "test",
+      "category": "hors_perimetre_annexe",
+      "question": "Quelle est la cote de seuil réglementaire en mètres NGF applicable à mon terrain exposé au risque d'inondation en zone UM8 ?",
+      "answerable": false,
+      "expected_chunk_ids": [],
+      "expected_section_numbers": [],
+      "expected_pages": [],
+      "abstention_reason": "Dépend du plan de zonage, des annexes du PLU et des plans de prévention des risques d'inondation (PPRI) absents du corpus écrit.",
+      "related_section_numbers": [
+        "1.3.4.1",
+        "2.3.5"
+      ],
+      "first_relevant_chunk_rank": null,
+      "first_relevant_section_rank": null,
+      "reciprocal_rank": null,
+      "reciprocal_rank_at_10": null,
+      "section_reciprocal_rank": null,
+      "hit_at_k": null,
+      "chunk_coverage_at_k": null,
+      "section_hit_at_k": null,
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.865645,
+          "chunk_id": "a5d549cb60d0e2bf",
+          "section_number": "2.3.5",
+          "title": "Hauteurs différentes",
+          "pages": [
+            328
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.864789,
+          "chunk_id": "806b4aca25a9683f",
+          "section_number": "1.3.4.3",
+          "title": "Protection des constructions contre le ruissellement des eaux pluviales",
+          "pages": [
+            308
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.860866,
+          "chunk_id": "8e42dd59a561cfba",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.860456,
+          "chunk_id": "f5fa8a97e4c3afa4",
+          "section_number": "1.2",
+          "title": "Occupations et utilisations du sol interdites",
+          "pages": [
+            305,
+            306
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.857577,
+          "chunk_id": "20b6acd0ac5b55aa",
+          "section_number": "2.1.1",
+          "title": "Emprise bâtie",
+          "pages": [
+            317
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TEST-25",
+      "split": "test",
+      "category": "hors_perimetre_plan_zonage",
+      "question": "Mon terrain en second rang non enclavé par le tramway est-il constructible par une nouvelle bande d'accès ou servitude de passage sur ma parcelle ?",
+      "answerable": false,
+      "expected_chunk_ids": [],
+      "expected_section_numbers": [],
+      "expected_pages": [],
+      "abstention_reason": "Dépend du plan de zonage où est portée la constructibilité ou non d'un terrain desservi par une nouvelle bande d'accès ou servitude de passage.",
+      "related_section_numbers": [
+        "3.2.3"
+      ],
+      "first_relevant_chunk_rank": null,
+      "first_relevant_section_rank": null,
+      "reciprocal_rank": null,
+      "reciprocal_rank_at_10": null,
+      "section_reciprocal_rank": null,
+      "hit_at_k": null,
+      "chunk_coverage_at_k": null,
+      "section_hit_at_k": null,
+      "top_retrieved": [
+        {
+          "rank": 1,
+          "score": 0.910794,
+          "chunk_id": "241db22493b2b1f2",
+          "section_number": "3.2.3",
+          "title": "Bande d'accès ou servitude de passage",
+          "pages": [
+            337
+          ]
+        },
+        {
+          "rank": 2,
+          "score": 0.876357,
+          "chunk_id": "d47033884139b6cf",
+          "section_number": "3.2.3",
+          "title": "Bande d'accès ou servitude de passage",
+          "pages": [
+            337
+          ]
+        },
+        {
+          "rank": 3,
+          "score": 0.853482,
+          "chunk_id": "d3b2c64fe2501c27",
+          "section_number": "1.3.6.2",
+          "title": "Périmètres d'attente d'un projet d'aménagement global",
+          "pages": [
+            311
+          ]
+        },
+        {
+          "rank": 4,
+          "score": 0.849609,
+          "chunk_id": "a26755a1e49c5dbb",
+          "section_number": "3.2.1",
+          "title": "Définition de l'accès",
+          "pages": [
+            336
+          ]
+        },
+        {
+          "rank": 5,
+          "score": 0.849214,
+          "chunk_id": "91ec47decad0930c",
+          "section_number": "1.4.1.2",
+          "title": "Modalités de calcul des places de stationnement",
+          "pages": [
+            312
+          ]
+        }
+      ]
+    }
+  ]
+}

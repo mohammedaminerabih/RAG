@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "dataset_id": "um8_dev_v1",
+  "split": "dev",
+  "frozen": false,
+  "zone": "UM 8",
+  "source_document": "PLUi de Bordeaux Métropole - Règlement écrit (version 30, 12 mai 2026)",
+  "description": "Jeu de développement (10 questions : 8 répondables par le texte écrit UM8 et 2 hors périmètre nécessitant abstention) pour l'expérimentation et la sélection de méthode avant évaluation finale.",
+  "excluded_table_pages": [
+    322,
+    324
+  ],
+  "questions": [
+    {
+      "id": "DEV-01",
+      "split": "dev",
+      "category": "definitions",
+      "question": "À quelle condition la production de biogaz ou d'électricité par méthanisation relève-t-elle de la destination d'exploitation agricole en zone UM8 ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "55a9922f171f07d5"
+      ],
+      "expected_section_numbers": [
+        "1.1"
+      ],
+      "expected_pages": [
+        304
+      ],
+      "justification": "L'article 1.1 (Destination des constructions, partie 4/8, p. 304) précise que la production de biogaz, d'électricité et de chaleur par méthanisation doit être issue pour au moins 50 % de matières provenant de l'exploitation ou des exploitations agricoles concernées."
+    },
+    {
+      "id": "DEV-02",
+      "split": "dev",
+      "category": "interdictions",
+      "question": "Les dépôts de ferrailles, de matériaux de démolition et d'anciens véhicules désaffectés sont-ils autorisés dans la zone UM8 ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "f5fa8a97e4c3afa4"
+      ],
+      "expected_section_numbers": [
+        "1.2"
+      ],
+      "expected_pages": [
+        305,
+        306
+      ],
+      "justification": "L'article 1.2 (Occupations et utilisations du sol interdites, partie 2/2, p. 305-306) interdit explicitement les dépôts de ferrailles, de matériaux de démolition, de déchets et d'anciens véhicules désaffectés."
+    },
+    {
+      "id": "DEV-03",
+      "split": "dev",
+      "category": "conditions_particulieres",
+      "question": "Dans quel délai maximal un bâtiment régulièrement édifié et détruit peut-il être reconstruit à l'identique en zone UM8 ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "632c8b4231fa2b7d"
+      ],
+      "expected_section_numbers": [
+        "1.3.1"
+      ],
+      "expected_pages": [
+        306
+      ],
+      "justification": "L'article 1.3.1 (Conditions particulières relatives à la reconstruction à l'identique, p. 306) autorise la reconstruction à l'identique d'un bâtiment détruit ou démoli depuis moins de dix ans, sous réserve d'absence de risque grave et des conditions de démolition volontaire."
+    },
+    {
+      "id": "DEV-04",
+      "split": "dev",
+      "category": "stationnement",
+      "question": "Quelle est la distance maximale à pied autorisée lorsque le stationnement vélo est réalisé dans l'environnement immédiat de l'opération ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "cabf4d9c57c50fef"
+      ],
+      "expected_section_numbers": [
+        "1.4.2.1"
+      ],
+      "expected_pages": [
+        315
+      ],
+      "justification": "L'article 1.4.2.1 (Modalités qualitatives de réalisation des places de stationnement vélos, partie 2/2, p. 315) exige que l'offre de stationnement vélo située dans l'environnement immédiat soit accessible à pied par un parcours de moins de 100 m depuis l'entrée de la construction."
+    },
+    {
+      "id": "DEV-05",
+      "split": "dev",
+      "category": "morphologie",
+      "question": "Quels aménagements sont interdits et lesquels sont admis dans les espaces en pleine terre (EPT) en zone UM8 ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "2ed65e1430fb2ad2"
+      ],
+      "expected_section_numbers": [
+        "2.1.4"
+      ],
+      "expected_pages": [
+        321
+      ],
+      "justification": "L'article 2.1.4 (Espaces en pleine terre, partie 1/2, p. 321) liste les aménagements interdits (voiries hors sentes poreuses, bandes d'accès, stationnement, bassins étanches/piscines, fosses d'assainissement) et ceux admis (géothermie horizontale, épandage, arrosage enterré, accessibilité PMR sur bâti existant, clôtures)."
+    },
+    {
+      "id": "DEV-06",
+      "split": "dev",
+      "category": "morphologie",
+      "question": "Quelle est la hauteur totale maximale autorisée pour la réhabilitation ou la surélévation d'un commerce existant avant le PLU 3.1 afin de maintenir son activité sur site ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "3aa46dbb0abb9415"
+      ],
+      "expected_section_numbers": [
+        "2.3.3"
+      ],
+      "expected_pages": [
+        326
+      ],
+      "justification": "L'article 2.3.3 (Règles particulières relatives aux commerces existants et au maintien de leur activité sur site, p. 326) fixe une hauteur totale maximale de 12 m (sauf hauteur supérieure fixée au règlement ou au plan de zonage) et des reculs/retraits supérieurs ou égaux à 0 m."
+    },
+    {
+      "id": "DEV-07",
+      "split": "dev",
+      "category": "aspect_exterieur",
+      "question": "Quelles sont les hauteurs maximales autorisées pour une clôture nouvelle implantée sur le domaine public ou dans la marge de recul en zone UM8 ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "1dfbafb3987013ca"
+      ],
+      "expected_section_numbers": [
+        "2.4.2.2"
+      ],
+      "expected_pages": [
+        331
+      ],
+      "justification": "L'article 2.4.2.2 (Clôtures nouvelles, partie 1/2, p. 331) autorise soit un mur plein d'une hauteur inférieure ou égale à 1,20 m, soit un dispositif à claire-voie sur mur bahut de 1 m maximum sans excéder 1,60 m au total."
+    },
+    {
+      "id": "DEV-08",
+      "split": "dev",
+      "category": "reseaux_desserte",
+      "question": "À partir de quelle surface imperméabilisée projetée un projet de construction neuve doit-il obligatoirement présenter une solution de gestion des eaux pluviales, et quel est le débit de rejet plafonné ?",
+      "answerable": true,
+      "expected_chunk_ids": [
+        "5d24bb1b0c938f6e"
+      ],
+      "expected_section_numbers": [
+        "3.3.2.1"
+      ],
+      "expected_pages": [
+        337,
+        338
+      ],
+      "justification": "L'article 3.3.2.1 (Généralités sur les eaux pluviales, partie 1/2, p. 337-338) impose la présentation de la solution retenue dès que la surface imperméabilisée projetée dépasse 100 m² et plafonne le débit rejeté à 3 l/s/ha."
+    },
+    {
+      "id": "DEV-09",
+      "split": "dev",
+      "category": "hors_perimetre_plan_zonage",
+      "question": "Mon terrain situé au 42 avenue de la République à Mérignac est-il soumis à une servitude de mixité sociale (SMS) au plan de zonage et combien de logements sociaux dois-je construire ?",
+      "answerable": false,
+      "expected_chunk_ids": [],
+      "expected_section_numbers": [],
+      "expected_pages": [],
+      "related_section_numbers": [
+        "1.3.3.1"
+      ],
+      "abstention_reason": "Dépend du plan de zonage au 1/5000e, de la localisation parcellaire et de l'annexe 'liste des dispositions en faveur de la diversité de l'habitat' absents du corpus écrit.",
+      "justification": "L'article 1.3.3.1 renvoie au repérage au plan de zonage au 1/5000e et à la 'liste des dispositions en faveur de la diversité de l'habitat'. Le prototype ne traite pas la conformité à une adresse et ne dispose pas de ces pièces."
+    },
+    {
+      "id": "DEV-10",
+      "split": "dev",
+      "category": "hors_perimetre_annexe",
+      "question": "Quelles sont les prescriptions d'isolation acoustique exactes imposées dans la zone B du Plan d'Exposition au Bruit (PEB) de l'aéroport de Bordeaux-Mérignac ?",
+      "answerable": false,
+      "expected_chunk_ids": [],
+      "expected_section_numbers": [],
+      "expected_pages": [],
+      "related_section_numbers": [
+        "1.3.4.6"
+      ],
+      "abstention_reason": "Dépend du Plan d'Exposition au Bruit (PEB) figurant dans les annexes du PLU, absent du corpus du règlement écrit UM8.",
+      "justification": "L'article 1.3.4.6 (p. 309) renvoie aux dispositions du Plan d'Exposition au Bruit des aéronefs de l'aéroport de Bordeaux-Mérignac figurant dans les annexes du PLU, non incluses dans le corpus."
+    }
+  ]
+}
