@@ -3,7 +3,9 @@
 
 import json
 import os
+from pathlib import Path
 import sys
+import tempfile
 
 # Ajouter le répertoire src au path
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src'))
@@ -333,12 +335,13 @@ Deuxième phrase qui continue sur la page suivante et complète la disposition r
     assert len({chunk["id"] for chunk in long_chunks}) == len(long_chunks)
 
 
-def test_saved_chunking_parameters_match_cli_values(tmp_path):
-    output = tmp_path / "chunks.json"
-    save_chunks([], str(output), max_chars=800, overlap=80)
-    metadata = json.loads(output.read_text(encoding="utf-8"))["metadata"]
-    assert metadata["max_chunk_chars"] == 800
-    assert metadata["overlap_chars"] == 80
+def test_saved_chunking_parameters_match_cli_values():
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        output = Path(tmp_dir) / "chunks.json"
+        save_chunks([], str(output), max_chars=800, overlap=80)
+        metadata = json.loads(output.read_text(encoding="utf-8"))["metadata"]
+        assert metadata["max_chunk_chars"] == 800
+        assert metadata["overlap_chars"] == 80
 
 
 
