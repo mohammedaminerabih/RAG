@@ -4,11 +4,11 @@ A document-retrieval and grounded question-answering project based on the writte
 
 ## Current status
 
-Phases 0–7 are complete. The project can identify the UM8 pages in the source PDF, extract and chunk the written regulations, create embeddings, build a local FAISS index, retrieve passages using both dense and BM25 lexical search, evaluate retrieval quality on disjoint development and frozen test sets, and fuse rankings via Reciprocal Rank Fusion (RRF). LLM answer generation, citation audits, and the FastAPI service are **not implemented yet**; they are planned for later phases.
+Phases 0–8 are complete. The project can identify the UM8 pages in the source PDF, extract and chunk the written regulations, create embeddings, build a local FAISS index, retrieve passages using both dense and BM25 lexical search, evaluate retrieval quality on disjoint development and frozen test sets, fuse rankings via Reciprocal Rank Fusion (RRF), and generate source-grounded answers with citation validation and abstention safeguards. Citation auditing and the FastAPI service remain planned.
 
 - The UM8 body spans physical PDF pages **303–340**: 38 pages. The PDF page number is not the same as the printed page number inside the document.
 - Extraction found 98 sections, including 13 empty sections that were skipped, and produced **130 chunks**. Chunk lengths range from 62 to 1,500 characters; the median is 947.5.
-- **122 automated tests pass** across boundary detection, extraction, chunking, index validation, dense retrieval, BM25 Okapi, hybrid RRF fusion, and evaluation metrics.
+- **136 automated tests pass** across boundary detection, extraction, chunking, index validation, dense retrieval, BM25 Okapi, hybrid RRF fusion, evaluation metrics, grounded generation, citation validation, and abstention safeguards.
 - The tables on PDF pages 322 and 324 were visually reviewed. Text extraction does not reliably preserve their row/column relationships, so questions that depend on those relationships are excluded from the evaluation sets and enforced by automated checks.
 - pypdf is selected explicitly on pages 324, 327, and 328. On pages 327–328 it preserves the `HF`/`HT` height markers better than pdfplumber.
 - The local dense index contains **130 normalized 384-dimensional vectors**, built with the pinned `intfloat/multilingual-e5-small` model and FAISS `IndexFlatIP`. The longest passage is 464/512 model tokens.
@@ -39,7 +39,7 @@ Dense top-k question retrieval                       BM25 lexical retrieval
                                 ↓
         Retrieval evaluation (Recall@k, MRR, dev comparison)
                                 ↓
-        Next: cited answers → citation audit → API / Docker
+        Cited answers with validation → citation audit → API / Docker
 ```
 
 The pipeline is implemented directly in Python, without LangChain or LlamaIndex. The PDF, local model cache, virtual environment, and generated `data/index/` directory are ignored by Git. The index and its metadata are recreated locally by `src/build_index.py`.
@@ -67,7 +67,11 @@ src/
   hybrid_retrieval.py               # Hybrid retriever combining Dense FAISS and BM25 with RRF
   compare_retrieval.py              # Side-by-side Dense vs BM25 vs Hybrid comparison on dev set
   evaluate_retrieval.py             # Evaluate retrieval (Recall@k, MRR) on dev/test splits
-tests/                              # 122 automated tests for the implemented pipeline
+  prompt_template.py                # Strict source-only answer prompt
+  llm_client.py                     # Mock and OpenAI-compatible LLM clients
+  citation_validator.py             # Citation and abstention validation
+  generate_answer.py                # Grounded-answer CLI with fail-closed citations
+tests/                              # 136 automated tests for the implemented pipeline
 requirements.txt
 SOURCES.MANIFEST                    # Source URL, version, and checksum
 ```
@@ -97,11 +101,18 @@ python src/build_index.py
 python src/retrieve.py "Quelles sont les occupations et utilisations du sol interdites dans la zone UM8 ?" --top-k 5
 python src/compare_retrieval.py
 python src/evaluate_retrieval.py
+python src/generate_answer.py "Quelle est la hauteur maximale des constructions en zone UM8 ?" --mock
 ```
 
 `extract_um8.py` detects the zone boundaries automatically. `find_boundaries.py` can also be run independently to inspect the detected page range. If specifying extraction pages manually, both `--start` and `--end` are required.
 
 The first index build downloads the pinned embedding model into `.cache/huggingface/`; this public model does not require an LLM API key. Passage vectors use the E5 `passage:` prefix, and `retrieve.py` encodes questions with the corresponding `query:` prefix (use `--json` or `--output` for machine-readable output). `compare_retrieval.py` runs the Phase 7 Dense vs BM25 vs Hybrid benchmark on the development set and outputs a detailed comparison report.
+
+## Grounded answer generation
+
+`src/generate_answer.py` retrieves with the retained hybrid method, removes the unvalidated table pages 322 and 324, provides only the remaining passages to an LLM, and validates every returned citation. An answer is returned only when all its citations match a retrieved article and PDF page. Otherwise the result is `rejected` and the user sees an abstention instead of an unsupported answer. Questions requiring a zoning plan, annex (including PPRI/PEB), or parcel-specific compliance are stopped by an application-level scope guard before retrieval or any LLM call.
+
+Use `--mock` for a fully offline smoke test. For an OpenAI-compatible endpoint, copy `.env.example` to `.env`, set `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, and optionally `LLM_BASE_URL`; `.env` is ignored by Git. The API client is intentionally not exercised by the test suite, so no key or network access is required for verification.
 
 ## Corpus scope and limitations
 
@@ -123,11 +134,11 @@ Extraction similarity is a lexical measure. It can reveal missing words, but it 
 5. Dense question retrieval
 6. Retrieval evaluation: about 10 development questions and a separate, frozen set of 20–30 questions; Recall@k and MRR
 7. Compare dense retrieval with BM25-based hybrid retrieval on the development set; freeze the choice before final evaluation
+8. Generate source-grounded answers with validated citations and abstention
 
 **Planned:**
 
-8. Generate source-grounded answers with validated citations and abstention
 9. Audit answer faithfulness, citation correctness, and abstentions
 10. Deliver a tested FastAPI service in Docker
 
-Reranking is optional and will only be considered after retrieval has been measured. The project is currently at the end of phase 7; the planned phases are not implemented yet.
+Reranking is optional and will only be considered after retrieval has been measured. The project is currently at the end of phase 8; the planned phases are not implemented yet.
