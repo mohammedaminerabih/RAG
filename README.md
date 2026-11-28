@@ -20,7 +20,6 @@ Phases 0–8 are complete. The project can identify the UM8 pages in the source 
   - **Chunk MRR:** improves from **0.8229** to **0.9167** (+9.38 points).
   - **Question-level impact:** 2 queries improved (`DEV-04` bike parking distance < 100m moved from #4 to #3; `DEV-05` EPT usages moved from #3 to #1), **0 queries degraded**, 6 queries remained top-1.
   - **Architectural Decision:** **Hybrid RRF is officially retained** over dense-alone retrieval.
-- Detailed interview preparation and technical post-mortem guides are provided in `docs/interview_guide/`.
 
 ## Pipeline
 
@@ -53,8 +52,6 @@ data/
   chunked/um8_chunks.json           # 130 chunks used to build the index
   evaluation/                       # Disjoint dev (10) and frozen test (25) question sets
   index/                            # Local FAISS index + metadata; ignored by Git
-docs/
-  interview_guide/                  # Complete technical guide, post-mortem, model rationale & Q&A
 results/                            # Saved JSON evaluation reports (Recall@k, MRR, comparison)
 src/
   find_boundaries.py                # Detect physical PDF pages for a zone

@@ -35,3 +35,5 @@ data/index/
 !243300316_PLUi_20260505/**/*.pdf
 # Ignorer le fichier spécifique de règlement écrit (non versionné car trop lourd)
 data/243300316_reglement_20260505.pdf
+# Private notes (kept local, never published)
+docs/
