@@ -1,6 +1,6 @@
 # Bordeaux PLUi RAG — UM8 Written Regulations
 
-[![CI](https://github.com/mohammedaminerabih/RAG/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammedaminerabih/RAG/actions/workflows/ci.yml)
+[![CI](https://github.com/mohammedaminerabih/rag-urbanisme-bordeaux/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammedaminerabih/rag-urbanisme-bordeaux/actions/workflows/ci.yml)
 
 A document-retrieval and grounded question-answering project based on the written regulations for Zone UM8 in the Bordeaux Métropole local urban plan (PLUi). This is a research prototype, **not** a tool for determining whether a property or project complies with planning rules.
 

@@ -4,7 +4,7 @@
 FROM python:3.14-slim
 
 # relie l'image publiee sur ghcr.io au depot github
-LABEL org.opencontainers.image.source="https://github.com/mohammedaminerabih/RAG" \
+LABEL org.opencontainers.image.source="https://github.com/mohammedaminerabih/rag-urbanisme-bordeaux" \
       org.opencontainers.image.description="API RAG sur le reglement d'urbanisme UM8 de Bordeaux Metropole"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
