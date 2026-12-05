@@ -4,8 +4,8 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -41,9 +41,7 @@ def validate_top_k(top_k: Any, total_chunks: int | None = None) -> int:
     if isinstance(top_k, bool) or not isinstance(top_k, int) or top_k < 1:
         raise ValueError("top_k doit être un entier strictement positif.")
     if total_chunks is not None and top_k > total_chunks:
-        raise ValueError(
-            f"top_k ({top_k}) dépasse le nombre de chunks indexés ({total_chunks})."
-        )
+        raise ValueError(f"top_k ({top_k}) dépasse le nombre de chunks indexés ({total_chunks}).")
     return top_k
 
 
@@ -65,8 +63,7 @@ def validate_query_length(
     token_count = len(token_ids)
     if token_count > max_sequence_tokens:
         raise ValueError(
-            f"La question dépasse la limite de {max_sequence_tokens} tokens "
-            f"({token_count} tokens)."
+            f"La question dépasse la limite de {max_sequence_tokens} tokens ({token_count} tokens)."
         )
     return token_count
 
@@ -124,8 +121,7 @@ def validate_index_metadata(
     configured_prefix = embedding_meta.get("query_prefix_for_phase_5")
     if configured_prefix is not None and configured_prefix != QUERY_PREFIX:
         raise ValueError(
-            f"Préfixe de requête incompatible : {configured_prefix!r}; "
-            f"attendu {QUERY_PREFIX!r}."
+            f"Préfixe de requête incompatible : {configured_prefix!r}; attendu {QUERY_PREFIX!r}."
         )
 
     index_meta = metadata.get("index")
@@ -151,9 +147,7 @@ def validate_index_metadata(
 
     expected_ids = [chunk["id"] for chunk in validated_chunks]
     if vector_to_chunk_id != expected_ids:
-        raise ValueError(
-            "Le mapping vector_to_chunk_id ne correspond pas aux chunks chargés."
-        )
+        raise ValueError("Le mapping vector_to_chunk_id ne correspond pas aux chunks chargés.")
 
     if index_dimension != expected_dimension:
         raise ValueError(
@@ -183,9 +177,7 @@ def search_index(
         query_vector, expected_rows=1, expected_dimension=expected_dimension
     )
     if len(vector_to_chunk_id) != len(validated_chunks):
-        raise ValueError(
-            "La longueur de vector_to_chunk_id ne correspond pas au nombre de chunks."
-        )
+        raise ValueError("La longueur de vector_to_chunk_id ne correspond pas au nombre de chunks.")
 
     chunks_by_id = {chunk["id"]: chunk for chunk in validated_chunks}
     if any(cid not in chunks_by_id for cid in vector_to_chunk_id):
@@ -204,7 +196,7 @@ def search_index(
 
     results: list[dict[str, Any]] = []
     for rank, (score, vector_pos) in enumerate(
-        zip(scores_arr[0].tolist(), indices_arr[0].tolist()), start=1
+        zip(scores_arr[0].tolist(), indices_arr[0].tolist(), strict=True), start=1
     ):
         if vector_pos < 0 or vector_pos >= len(vector_to_chunk_id):
             raise RuntimeError(f"Indice de vecteur FAISS hors limites : {vector_pos}")
@@ -246,9 +238,7 @@ def retrieve_for_query(
         token_count = validate_query_length(
             cleaned_query, tokenizer, max_sequence_tokens=max_sequence_tokens
         )
-    query_vector = encode_query(
-        cleaned_query, model, expected_dimension=expected_dimension
-    )
+    query_vector = encode_query(cleaned_query, model, expected_dimension=expected_dimension)
     results = search_index(
         query_vector=query_vector,
         index=index,
@@ -332,13 +322,11 @@ def load_embedding_model(
     actual_dimension = model.get_embedding_dimension()
     if actual_dimension != expected_dimension:
         raise RuntimeError(
-            f"Dimension du modèle inattendue : {actual_dimension}; "
-            f"attendu {expected_dimension}."
+            f"Dimension du modèle inattendue : {actual_dimension}; attendu {expected_dimension}."
         )
     if model.max_seq_length != expected_max_tokens:
         raise RuntimeError(
-            f"Limite de tokens inattendue : {model.max_seq_length}; "
-            f"attendu {expected_max_tokens}."
+            f"Limite de tokens inattendue : {model.max_seq_length}; attendu {expected_max_tokens}."
         )
     return model
 

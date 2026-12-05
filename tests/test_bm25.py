@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Unit tests for the BM25 Okapi lexical retriever and French tokenizer."""
 
-import math
 import os
 import sys
 
@@ -11,7 +10,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 
 from bm25 import (
     BM25Okapi,
-    FRENCH_STOPWORDS,
     build_bm25_from_chunks,
     tokenize_french,
 )

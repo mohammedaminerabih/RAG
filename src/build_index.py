@@ -5,9 +5,9 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-import sys
 from typing import Any
 
 import numpy as np
@@ -39,11 +39,7 @@ def validate_chunks(chunks: Any) -> list[dict[str, Any]]:
             raise ValueError(f"Chunk {position} : objet JSON attendu.")
         chunk_id = chunk.get("id")
         content = chunk.get("content")
-        if (
-            not isinstance(chunk_id, str)
-            or not chunk_id.strip()
-            or chunk_id != chunk_id.strip()
-        ):
+        if not isinstance(chunk_id, str) or not chunk_id.strip() or chunk_id != chunk_id.strip():
             raise ValueError(f"Chunk {position} : identifiant absent ou invalide.")
         if chunk_id in seen_ids:
             raise ValueError(f"Identifiant de chunk dupliqué : {chunk_id}")
@@ -203,7 +199,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Construire l'index dense FAISS pour UM8")
     parser.add_argument("--chunks", default=DEFAULT_CHUNKS_PATH, help="JSON source des chunks")
     parser.add_argument("--index", default=DEFAULT_INDEX_PATH, help="Fichier FAISS de sortie")
-    parser.add_argument("--metadata", default=DEFAULT_METADATA_PATH, help="Mapping et provenance JSON")
+    parser.add_argument(
+        "--metadata", default=DEFAULT_METADATA_PATH, help="Mapping et provenance JSON"
+    )
     args = parser.parse_args()
 
     chunks_path = Path(args.chunks)
@@ -235,17 +233,13 @@ def main() -> None:
     actual_dimension = model.get_embedding_dimension()
     if actual_dimension != EMBEDDING_DIMENSION:
         raise RuntimeError(
-            f"Dimension du modèle inattendue : {actual_dimension}; "
-            f"attendu {EMBEDDING_DIMENSION}."
+            f"Dimension du modèle inattendue : {actual_dimension}; attendu {EMBEDDING_DIMENSION}."
         )
 
-    token_lengths = validate_passage_lengths(
-        chunks, model[0].tokenizer, model.max_seq_length
-    )
+    token_lengths = validate_passage_lengths(chunks, model[0].tokenizer, model.max_seq_length)
     if model.max_seq_length != MAX_SEQUENCE_TOKENS:
         raise RuntimeError(
-            f"Limite de tokens inattendue : {model.max_seq_length}; "
-            f"attendu {MAX_SEQUENCE_TOKENS}."
+            f"Limite de tokens inattendue : {model.max_seq_length}; attendu {MAX_SEQUENCE_TOKENS}."
         )
     vectors = encode_chunks(chunks, model)
     index = create_faiss_index(vectors, faiss)

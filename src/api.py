@@ -2,8 +2,8 @@
 # api rest du rag um8 : expose answer_question() via fastapi
 # lancement local : uvicorn api:app --app-dir src --port 8000
 
-from contextlib import asynccontextmanager
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Literal
 

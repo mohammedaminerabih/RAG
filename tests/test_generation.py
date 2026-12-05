@@ -3,7 +3,6 @@
 
 import os
 import sys
-import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
@@ -31,7 +30,9 @@ def test_mock_llm_client_returns_deterministic_response() -> None:
 def test_mock_llm_client_mapped_responses() -> None:
     # verifie le mapping specifique par mot-cle
     client = MockLLMClient()
-    client.set_response_for_query("stationnement velo", "Le velo a moins de 100m [Article 1.4.2.1, p. 320].")
+    client.set_response_for_query(
+        "stationnement velo", "Le velo a moins de 100m [Article 1.4.2.1, p. 320]."
+    )
     resp = client.generate("Quelles sont les regles de stationnement velo ?")
     assert "100m" in resp.text
     assert "[Article 1.4.2.1, p. 320]" in resp.text
@@ -89,7 +90,12 @@ def test_citation_validation_against_context_valid() -> None:
         }
     ]
     citations = [
-        {"raw": "[Article 1.3.2.1, p. 315]", "type": "article_page", "article": "1.3.2.1", "page": "315"},
+        {
+            "raw": "[Article 1.3.2.1, p. 315]",
+            "type": "article_page",
+            "article": "1.3.2.1",
+            "page": "315",
+        },
         {"raw": "[Source 1]", "type": "source_index", "source_idx": 1},
     ]
     report = validate_citations_against_context(citations, chunks)
@@ -188,10 +194,16 @@ def test_citation_page_range_must_match_context() -> None:
 def test_invalid_model_citation_is_rejected() -> None:
     class FakeRetriever:
         def retrieve(self, query: str, top_k: int = 5, mode: str = "hybrid"):
-            return [{
-                "rank": 1, "id": "c1", "section_number": "1.1", "title": "Titre",
-                "pages": [303], "content": "Texte source.",
-            }]
+            return [
+                {
+                    "rank": 1,
+                    "id": "c1",
+                    "section_number": "1.1",
+                    "title": "Titre",
+                    "pages": [303],
+                    "content": "Texte source.",
+                }
+            ]
 
     result = answer_question(
         "Question valide ?",
@@ -210,9 +222,7 @@ def test_scope_guard_skips_retrieval_and_llm() -> None:
             raise AssertionError("le retrieval ne doit pas être appelé")
 
     client = MockLLMClient()
-    result = answer_question(
-        "Mon terrain est-il soumis au PEB ?", FailingRetriever(), client
-    )
+    result = answer_question("Mon terrain est-il soumis au PEB ?", FailingRetriever(), client)
     assert result["status"] == "abstained"
     assert result["abstention_reason"] == "document_absent_du_corpus"
     assert client.call_history == []

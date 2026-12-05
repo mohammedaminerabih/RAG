@@ -176,6 +176,17 @@ docker run --rm -p 8000:8000 --env-file .env rag-um8
 
 `.env` is excluded from the image by `.dockerignore`; secrets are passed only at run time.
 
+## Code quality
+
+Code is formatted and linted with [Ruff](https://docs.astral.sh/ruff/) (configuration in `ruff.toml`: 100-character lines; pycodestyle, pyflakes, import sorting, bugbear and pyupgrade rules). Development tools are kept out of the runtime image in `requirements-dev.txt`.
+
+```powershell
+pip install -r requirements-dev.txt
+ruff format .
+ruff check .
+python -m pytest
+```
+
 ## Corpus scope and limitations
 
 The source is version 30 of the written, zone-by-zone regulations, published on 12 May 2026. The corpus does not include zoning maps, prescriptions, easements, appendices, or contextual planning documents. Article 1.1 includes definitions explicitly stated to be common across zones, but the project does not claim to cover every general PLUi rule.

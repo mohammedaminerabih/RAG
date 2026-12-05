@@ -2,8 +2,8 @@
 
 import argparse
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 from typing import Any
 
 from citation_validator import (
@@ -66,9 +66,7 @@ def _scope_abstention(
 def filter_generation_context(chunks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     # removes chunks that include unvalidated table pages
     return [
-        chunk
-        for chunk in chunks
-        if not (set(chunk.get("pages", [])) & UNVALIDATED_TABLE_PAGES)
+        chunk for chunk in chunks if not (set(chunk.get("pages", [])) & UNVALIDATED_TABLE_PAGES)
     ]
 
 
@@ -93,18 +91,14 @@ def answer_question(
         retriever.retrieve(query=cleaned_question, top_k=candidate_k, mode=mode)
     )[:top_k]
     if not retrieved_chunks:
-        return _scope_abstention(
-            cleaned_question, "tableau_non_valide", sources=[]
-        )
+        return _scope_abstention(cleaned_question, "tableau_non_valide", sources=[])
     response = llm_client.generate(
         prompt=build_user_prompt(cleaned_question, retrieved_chunks),
         system_prompt=SYSTEM_PROMPT,
     )
     raw_answer = response.text.strip()
     abstained, abstention_reason = detect_abstention(raw_answer)
-    citations = validate_citations_against_context(
-        extract_citations(raw_answer), retrieved_chunks
-    )
+    citations = validate_citations_against_context(extract_citations(raw_answer), retrieved_chunks)
 
     status = "answered"
     answer = raw_answer
@@ -205,7 +199,11 @@ def main() -> None:
         top_k=args.top_k,
         mode=args.mode,
     )
-    print(json.dumps(result, indent=2, ensure_ascii=False) if args.json else format_answer_report(result))
+    print(
+        json.dumps(result, indent=2, ensure_ascii=False)
+        if args.json
+        else format_answer_report(result)
+    )
 
 
 if __name__ == "__main__":

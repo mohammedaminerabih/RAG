@@ -1,8 +1,8 @@
 import json
 import os
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -187,14 +187,26 @@ def test_validate_index_metadata_accepts_valid_manifest(sample_chunks):
     "mutator,error_pattern",
     [
         (lambda m: m["embedding"].update(model_id="other/model"), "Modèle d'index incompatible"),
-        (lambda m: m["embedding"].update(model_revision="deadbeef"), "Révision du modèle incompatible"),
+        (
+            lambda m: m["embedding"].update(model_revision="deadbeef"),
+            "Révision du modèle incompatible",
+        ),
         (lambda m: m["embedding"].update(dimension=768), "Dimension déclarée incompatible"),
         (lambda m: m["embedding"].update(normalized_l2=False), "normalisés en norme L2"),
-        (lambda m: m["embedding"].update(query_prefix_for_phase_5="passage: "), "Préfixe de requête incompatible"),
+        (
+            lambda m: m["embedding"].update(query_prefix_for_phase_5="passage: "),
+            "Préfixe de requête incompatible",
+        ),
         (lambda m: m["index"].update(type="IndexFlatL2"), "IndexFlatIP requis"),
         (lambda m: m["input"].update(sha256="c" * 64), "SHA-256"),
-        (lambda m: m.update(vector_to_chunk_id=["chunk-1", "chunk-2"]), "ne correspond pas aux chunks"),
-        (lambda m: m.update(vector_to_chunk_id=["chunk-2", "chunk-1", "chunk-3"]), "ne correspond pas aux chunks"),
+        (
+            lambda m: m.update(vector_to_chunk_id=["chunk-1", "chunk-2"]),
+            "ne correspond pas aux chunks",
+        ),
+        (
+            lambda m: m.update(vector_to_chunk_id=["chunk-2", "chunk-1", "chunk-3"]),
+            "ne correspond pas aux chunks",
+        ),
     ],
 )
 def test_validate_index_metadata_rejects_mismatched_provenance(
@@ -382,4 +394,3 @@ def test_load_embedding_model_prefers_local_cache_and_falls_back_when_missing():
     assert len(calls) == 2
     assert calls[0][1]["local_files_only"] is True
     assert calls[1][1]["local_files_only"] is False
-

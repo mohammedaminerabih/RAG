@@ -6,11 +6,11 @@ A pure-Python, zero-dependency BM25 retriever tailored for French legal and urba
 planning documents (retaining numbers, articles, and accented vocabulary).
 """
 
-from collections import Counter
 import math
 import re
-from typing import Any
 import unicodedata
+from collections import Counter
+from typing import Any
 
 # Default BM25 Okapi hyperparameters
 DEFAULT_K1 = 1.5
@@ -18,19 +18,79 @@ DEFAULT_B = 0.75
 
 # Basic French stopwords that carry virtually no domain-specific discriminative power
 FRENCH_STOPWORDS = {
-    "a", "au", "aux", "avec", "ce", "ces", "dans", "de", "des", "du", "elle",
-    "en", "et", "eux", "il", "ils", "je", "la", "le", "les", "leur", "lui",
-    "ma", "mais", "me", "même", "mes", "moi", "mon", "ne", "nos", "notre",
-    "nous", "on", "ou", "par", "pas", "pour", "qu", "que", "qui", "sa", "se",
-    "ses", "son", "sur", "ta", "te", "tes", "toi", "ton", "tu", "un", "une",
-    "vos", "votre", "vous", "c", "d", "j", "l", "m", "n", "s", "t", "y",
+    "a",
+    "au",
+    "aux",
+    "avec",
+    "ce",
+    "ces",
+    "dans",
+    "de",
+    "des",
+    "du",
+    "elle",
+    "en",
+    "et",
+    "eux",
+    "il",
+    "ils",
+    "je",
+    "la",
+    "le",
+    "les",
+    "leur",
+    "lui",
+    "ma",
+    "mais",
+    "me",
+    "même",
+    "mes",
+    "moi",
+    "mon",
+    "ne",
+    "nos",
+    "notre",
+    "nous",
+    "on",
+    "ou",
+    "par",
+    "pas",
+    "pour",
+    "qu",
+    "que",
+    "qui",
+    "sa",
+    "se",
+    "ses",
+    "son",
+    "sur",
+    "ta",
+    "te",
+    "tes",
+    "toi",
+    "ton",
+    "tu",
+    "un",
+    "une",
+    "vos",
+    "votre",
+    "vous",
+    "c",
+    "d",
+    "j",
+    "l",
+    "m",
+    "n",
+    "s",
+    "t",
+    "y",
 }
 
 
 def tokenize_french(text: str, remove_stopwords: bool = False) -> list[str]:
     """
     Tokenize French regulatory text into normalized terms.
-    
+
     Preserves:
     - Accents in NFC form
     - Section numbers and floats (e.g. '1.3.2.1', '100', '2.5')
@@ -41,7 +101,7 @@ def tokenize_french(text: str, remove_stopwords: bool = False) -> list[str]:
     normalized = unicodedata.normalize("NFC", text.casefold())
     # Replace non-breaking spaces, apostrophes and dashes with standard characters
     normalized = normalized.replace("\u00a0", " ").replace("’", "'").replace("'", " ")
-    
+
     # Extract alphanumeric tokens, including dotted numbers like '1.4.2.1'
     tokens = re.findall(r"\b\d+(?:\.\d+)*\b|[\w²]+", normalized, flags=re.UNICODE)
     if remove_stopwords:
@@ -52,7 +112,7 @@ def tokenize_french(text: str, remove_stopwords: bool = False) -> list[str]:
 class BM25Okapi:
     """
     BM25 Okapi probabilistic retrieval model.
-    
+
     IDF formula uses the Robertson-Spärck Jones formulation with floor at 0:
     IDF(q) = ln((N - n(q) + 0.5) / (n(q) + 0.5) + 1.0)
     """
@@ -75,7 +135,9 @@ class BM25Okapi:
         self.k1 = k1
         self.b = b
         self.remove_stopwords = remove_stopwords
-        self.doc_ids = list(doc_ids) if doc_ids is not None else [str(i) for i in range(len(corpus))]
+        self.doc_ids = (
+            list(doc_ids) if doc_ids is not None else [str(i) for i in range(len(corpus))]
+        )
         if len(self.doc_ids) != len(corpus):
             raise ValueError(
                 f"Nombre de doc_ids ({len(self.doc_ids)}) différent de la taille du corpus ({len(corpus)})."
@@ -111,7 +173,8 @@ class BM25Okapi:
 
         query_term_freq = Counter(query_tokens)
 
-        for term, q_tf in query_term_freq.items():
+        # okapi bm25 classique : chaque terme distinct de la requete compte une fois
+        for term in query_term_freq:
             if term not in self.idf:
                 continue
             idf_val = self.idf[term]
@@ -129,7 +192,7 @@ class BM25Okapi:
     def rank(self, query: str, top_k: int | None = None) -> list[tuple[str, float, int]]:
         """
         Rank documents for a query.
-        
+
         Returns:
             list of tuples: (doc_id, score, doc_idx) sorted descending by score.
         """
@@ -154,7 +217,7 @@ def build_bm25_from_chunks(
 ) -> BM25Okapi:
     """
     Build a BM25Okapi instance directly from validated chunk dictionaries.
-    
+
     Includes section context (section_number and title) to match dense passage format.
     """
     corpus: list[str] = []

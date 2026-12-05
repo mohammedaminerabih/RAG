@@ -1,0 +1,13 @@
+# configuration ruff : formatage + lint
+# usage : ruff format . && ruff check .
+line-length = 100
+target-version = "py314"
+extend-exclude = ["notebooks", ".cache", "models"]
+
+[lint]
+# E/F : erreurs pycodestyle et pyflakes, I : tri des imports,
+# B : bugs probables (bugbear), UP : syntaxe python moderne
+select = ["E", "F", "I", "B", "UP"]
+# le formateur gere la longueur du code ; les lignes encore longues sont des
+# chaines (prompt, donnees de test) ou des commentaires qu'on ne coupe pas
+ignore = ["E501"]

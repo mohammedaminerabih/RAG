@@ -88,6 +88,7 @@ def test_hybrid_retriever_modes_and_schema() -> None:
 
         def encode(self, texts, **kwargs):
             import numpy as np
+
             # Return normalized 384-d vector
             v = np.zeros((1, 384), dtype=np.float32)
             v[0, 0] = 1.0
@@ -96,6 +97,7 @@ def test_hybrid_retriever_modes_and_schema() -> None:
     class FakeIndex:
         def search(self, query_vec, k):
             import numpy as np
+
             scores = np.array([[0.95, 0.85]], dtype=np.float32)[:, :k]
             indices = np.array([[0, 1]], dtype=np.int64)[:, :k]
             return scores, indices

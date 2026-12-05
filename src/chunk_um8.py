@@ -9,7 +9,6 @@ import re
 import statistics
 from typing import Any
 
-
 DEFAULT_INPUT = "data/extracted/um8_chunk_source.txt"
 DEFAULT_OUTPUT = "data/chunked/um8_chunks.json"
 EXTRACTION_SUMMARY = "data/extracted/extraction_summary.json"
@@ -84,7 +83,7 @@ def _is_body_heading(lines: list[tuple[int, str]], index: int) -> bool:
     # The table of contents also contains this title. In the actual article it
     # is followed by explanatory prose, while the TOC is followed by another
     # numbered row (sometimes wrapped onto the next line).
-    for next_page, following in lines[index + 1:]:
+    for next_page, following in lines[index + 1 :]:
         if next_page != page:
             return False
         if is_noise_line(following):
@@ -116,9 +115,7 @@ def extract_sections(raw_text: str) -> list[dict[str, Any]]:
     def flush() -> None:
         if current is None:
             return
-        current["content_lines"] = [
-            {"text": text, "page": page} for text, page in content_lines
-        ]
+        current["content_lines"] = [{"text": text, "page": page} for text, page in content_lines]
         current["content"] = "\n".join(text for text, _ in content_lines).strip()
         current["content_pages"] = sorted({page for _, page in content_lines})
         sections.append(current.copy())
@@ -172,8 +169,7 @@ def _split_spans(text: str, max_chars: int, overlap: int) -> list[tuple[str, int
                 end = newline
             else:
                 whitespace = max(
-                    text.rfind(character, start + 1, end + 1)
-                    for character in (" ", "\t", "\r")
+                    text.rfind(character, start + 1, end + 1) for character in (" ", "\t", "\r")
                 )
                 if whitespace > start:
                     end = whitespace
@@ -203,7 +199,9 @@ def split_long_text(text: str, max_chars: int, overlap: int) -> list[str]:
     return [part for part, _, _ in _split_spans(text, max_chars, overlap)]
 
 
-def _char_pages(section: dict[str, Any], content: str, page_map: dict[str, list[int]]) -> list[int | None]:
+def _char_pages(
+    section: dict[str, Any], content: str, page_map: dict[str, list[int]]
+) -> list[int | None]:
     char_pages: list[int | None] = []
     content_lines = section.get("content_lines")
     if content_lines:
@@ -255,25 +253,25 @@ def create_chunks(
                 "section_title": title,
             }
             if page_extractors:
-                metadata["extraction_methods"] = sorted({
-                    page_extractors[page] for page in pages if page in page_extractors
-                })
+                metadata["extraction_methods"] = sorted(
+                    {page_extractors[page] for page in pages if page in page_extractors}
+                )
             if len(spans) > 1:
                 metadata["part"] = f"{part_index}/{len(spans)}"
-            chunks.append({
-                "id": make_chunk_id(source, version, zone, number, title, part_index, part),
-                "type": "section",
-                "section_number": number,
-                "title": title,
-                "content": part,
-                "metadata": metadata,
-            })
+            chunks.append(
+                {
+                    "id": make_chunk_id(source, version, zone, number, title, part_index, part),
+                    "type": "section",
+                    "section_number": number,
+                    "title": title,
+                    "content": part,
+                    "metadata": metadata,
+                }
+            )
     return chunks
 
 
-def save_chunks(
-    chunks: list[dict[str, Any]], path: str, max_chars: int, overlap: int
-) -> None:
+def save_chunks(chunks: list[dict[str, Any]], path: str, max_chars: int, overlap: int) -> None:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     output = {
         "chunks": chunks,
@@ -300,13 +298,15 @@ def main() -> None:
     if not os.path.exists(args.input):
         parser.error(f"fichier introuvable : {args.input}")
     if args.max_chars < 1 or args.overlap_chars < 0 or args.overlap_chars >= args.max_chars:
-        parser.error("--max-chars doit être positif et --overlap-chars compris entre 0 et max_chars - 1")
+        parser.error(
+            "--max-chars doit être positif et --overlap-chars compris entre 0 et max_chars - 1"
+        )
 
-    with open(args.input, "r", encoding="utf-8") as file:
+    with open(args.input, encoding="utf-8") as file:
         raw_text = file.read()
     page_extractors: dict[int, str] = {}
     if os.path.exists(EXTRACTION_SUMMARY):
-        with open(EXTRACTION_SUMMARY, "r", encoding="utf-8") as file:
+        with open(EXTRACTION_SUMMARY, encoding="utf-8") as file:
             summary = json.load(file)
         page_extractors = {
             int(page): method for page, method in summary.get("chunk_source_extractors", {}).items()
@@ -318,16 +318,26 @@ def main() -> None:
     page_map = {section["number"]: section["content_pages"] for section in sections}
     sections_with_content = [section for section in sections if section["content"].strip()]
     chunks = create_chunks(
-        sections_with_content, page_map, DEFAULT_SOURCE, DEFAULT_VERSION, args.zone,
-        args.max_chars, args.overlap_chars, page_extractors,
+        sections_with_content,
+        page_map,
+        DEFAULT_SOURCE,
+        DEFAULT_VERSION,
+        args.zone,
+        args.max_chars,
+        args.overlap_chars,
+        page_extractors,
     )
     save_chunks(chunks, args.output, args.max_chars, args.overlap_chars)
 
     lengths = [len(chunk["content"]) for chunk in chunks]
-    print(f"Sections : {len(sections)} ({len(sections) - len(sections_with_content)} sans contenu ignorées)")
+    print(
+        f"Sections : {len(sections)} ({len(sections) - len(sections_with_content)} sans contenu ignorées)"
+    )
     print(f"Chunks : {len(chunks)}")
     if lengths:
-        print(f"Taille : min={min(lengths)}, médiane={statistics.median(lengths):.1f}, max={max(lengths)} caractères")
+        print(
+            f"Taille : min={min(lengths)}, médiane={statistics.median(lengths):.1f}, max={max(lengths)} caractères"
+        )
     print(f"Sortie : {args.output}")
 
 

@@ -1,9 +1,9 @@
 import copy
 import json
 import os
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 
 import pytest
 
@@ -147,8 +147,13 @@ def test_validate_ks_sorts_and_rejects_invalid_values():
 def test_validate_evaluation_dataset_accepts_valid_dev_and_test(
     sample_chunks, sample_dev_dataset, sample_test_dataset
 ):
-    assert validate_evaluation_dataset(sample_dev_dataset, sample_chunks, "dev") == sample_dev_dataset
-    assert validate_evaluation_dataset(sample_test_dataset, sample_chunks, "test") == sample_test_dataset
+    assert (
+        validate_evaluation_dataset(sample_dev_dataset, sample_chunks, "dev") == sample_dev_dataset
+    )
+    assert (
+        validate_evaluation_dataset(sample_test_dataset, sample_chunks, "test")
+        == sample_test_dataset
+    )
 
 
 @pytest.mark.parametrize(
@@ -213,9 +218,7 @@ def test_validate_disjoint_splits_detects_shared_ids_or_questions(
         validate_disjoint_splits(sample_dev_dataset, shared_id_test)
 
     shared_text_test = copy.deepcopy(sample_test_dataset)
-    shared_text_test["questions"][0]["question"] = (
-        "Les dépôts de ferrailles sont-ils autorisés ?"
-    )
+    shared_text_test["questions"][0]["question"] = "Les dépôts de ferrailles sont-ils autorisés ?"
     with pytest.raises(ValueError, match="Questions identiques"):
         validate_disjoint_splits(sample_dev_dataset, shared_text_test)
 
@@ -224,14 +227,56 @@ def test_score_and_compute_metrics_handle_answerable_and_abstention_questions(
     sample_dev_dataset,
 ):
     retrieved_q1 = [
-        {"rank": 1, "score": 0.91, "chunk_id": "c-101", "section_number": "1.1", "title": "T1", "pages": [303]},
-        {"rank": 2, "score": 0.80, "chunk_id": "c-102", "section_number": "1.2", "title": "T2", "pages": [305]},
-        {"rank": 3, "score": 0.70, "chunk_id": "c-201", "section_number": "2.1.4", "title": "T3", "pages": [321]},
+        {
+            "rank": 1,
+            "score": 0.91,
+            "chunk_id": "c-101",
+            "section_number": "1.1",
+            "title": "T1",
+            "pages": [303],
+        },
+        {
+            "rank": 2,
+            "score": 0.80,
+            "chunk_id": "c-102",
+            "section_number": "1.2",
+            "title": "T2",
+            "pages": [305],
+        },
+        {
+            "rank": 3,
+            "score": 0.70,
+            "chunk_id": "c-201",
+            "section_number": "2.1.4",
+            "title": "T3",
+            "pages": [321],
+        },
     ]
     retrieved_q2 = [
-        {"rank": 1, "score": 0.88, "chunk_id": "c-201", "section_number": "2.1.4", "title": "T3", "pages": [321]},
-        {"rank": 2, "score": 0.85, "chunk_id": "c-101", "section_number": "1.1", "title": "T1", "pages": [303]},
-        {"rank": 3, "score": 0.82, "chunk_id": "c-102", "section_number": "1.2", "title": "T2", "pages": [305]},
+        {
+            "rank": 1,
+            "score": 0.88,
+            "chunk_id": "c-201",
+            "section_number": "2.1.4",
+            "title": "T3",
+            "pages": [321],
+        },
+        {
+            "rank": 2,
+            "score": 0.85,
+            "chunk_id": "c-101",
+            "section_number": "1.1",
+            "title": "T1",
+            "pages": [303],
+        },
+        {
+            "rank": 3,
+            "score": 0.82,
+            "chunk_id": "c-102",
+            "section_number": "1.2",
+            "title": "T2",
+            "pages": [305],
+        },
     ]
 
     r1 = score_question_retrieval(sample_dev_dataset["questions"][0], retrieved_q1, ks=(1, 2, 3))

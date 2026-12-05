@@ -10,28 +10,20 @@ Supports:
 
 import argparse
 import json
-import os
-from pathlib import Path
 import sys
+from pathlib import Path
 from typing import Any, Literal
 
-import numpy as np
-
 from bm25 import BM25Okapi, build_bm25_from_chunks
-from build_index import sha256_file, validate_chunks
+from build_index import validate_chunks
 from embedding_config import (
     DEFAULT_CHUNKS_PATH,
     DEFAULT_INDEX_PATH,
     DEFAULT_METADATA_PATH,
     DEFAULT_TOP_K,
-    EMBEDDING_DIMENSION,
-    MAX_SEQUENCE_TOKENS,
-    MODEL_ID,
-    MODEL_REVISION,
 )
 from retrieve import (
     encode_query,
-    format_console_report,
     load_artifacts,
     load_embedding_model,
     search_index,
@@ -54,11 +46,11 @@ def reciprocal_rank_fusion(
 ) -> list[tuple[str, float, dict[str, Any]]]:
     """
     Fuse two ranked lists using Reciprocal Rank Fusion (RRF).
-    
+
     RRF(d) = (w_dense / (k + rank_dense(d))) + (w_bm25 / (k + rank_bm25(d)))
-    
+
     Ranks are 1-based.
-    
+
     Returns:
         list of tuples: (chunk_id, rrf_score, details_dict) sorted descending by rrf_score.
     """
@@ -130,7 +122,7 @@ class HybridRetriever:
     ) -> list[dict[str, Any]]:
         """
         Execute retrieval for a query in hybrid, dense, or bm25 mode.
-        
+
         Returns a list of result dictionaries structured identically to retrieve_for_query.
         """
         valid_query = validate_query(query)
@@ -271,7 +263,9 @@ def main() -> None:
         description="Recherche hybride (dense FAISS + BM25 Okapi) sur le règlement UM8."
     )
     parser.add_argument("query", help="Question en langage naturel.")
-    parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K, help="Nombre de chunks retournés.")
+    parser.add_argument(
+        "--top-k", type=int, default=DEFAULT_TOP_K, help="Nombre de chunks retournés."
+    )
     parser.add_argument(
         "--mode",
         choices=["hybrid", "dense", "bm25"],

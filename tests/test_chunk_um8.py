@@ -3,25 +3,23 @@
 
 import json
 import os
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 
 # Ajouter le répertoire src au path
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
 from chunk_um8 import (
+    build_page_map,
+    create_chunks,
+    extract_sections,
     is_noise_line,
     is_toc_line,
-    clean_line,
     parse_section_header,
-    extract_sections,
-    split_long_text,
-    create_chunks,
-    build_page_map,
     save_chunks,
+    split_long_text,
 )
-
 
 # =============================================================================
 # Fixtures
@@ -82,26 +80,33 @@ Règlement pièces écrites
 # Tests : is_noise_line
 # =============================================================================
 
+
 def test_noise_page_header():
     assert is_noise_line("## Page 301")
+
 
 def test_noise_separator():
     assert is_noise_line("---")
     assert is_noise_line("  -----  ")
 
+
 def test_noise_zone_header():
     assert is_noise_line("Zone UM 8")
 
+
 def test_noise_reglement_header():
     assert is_noise_line("Règlement pièces écrites")
+
 
 def test_noise_plu_modification():
     assert is_noise_line("11e modification du PLU 3")
     assert is_noise_line("11 modification du PLU")
 
+
 def test_noise_empty():
     assert is_noise_line("")
     assert is_noise_line("   ")
+
 
 def test_not_noise_content():
     assert not is_noise_line("Les constructions à destination d'industrie.")
@@ -112,12 +117,15 @@ def test_not_noise_content():
 # Tests : is_toc_line
 # =============================================================================
 
+
 def test_toc_with_dots():
     assert is_toc_line("1. Fonctions urbaines ...............................5")
     assert is_toc_line("1.1. Destination des constructions ..............5")
 
+
 def test_toc_with_ellipsis():
     assert is_toc_line("1.2. Occupations interdites …7")
+
 
 def test_not_toc_content():
     assert not is_toc_line("1.1. Destination des constructions")
@@ -128,13 +136,16 @@ def test_not_toc_content():
 # Tests : parse_section_header
 # =============================================================================
 
+
 def test_header_simple():
     result = parse_section_header("1. Fonctions urbaines")
     assert result == ("1", "Fonctions urbaines")
 
+
 def test_header_nested():
     result = parse_section_header("1.3.2. Conditions particulières")
     assert result == ("1.3.2", "Conditions particulières")
+
 
 def test_header_not_a_header():
     assert parse_section_header("Les constructions sont définies.") is None
@@ -146,6 +157,7 @@ def test_header_not_a_header():
 # Tests : extract_sections
 # =============================================================================
 
+
 def test_extract_sections_filters_toc():
     """Les lignes de TdM ne doivent pas créer de sections."""
     sections = extract_sections(SAMPLE_UM8_TEXT)
@@ -154,6 +166,7 @@ def test_extract_sections_filters_toc():
         if s["content"]:
             assert "....." not in s["content"], f"TdM leak in section {s['number']}"
 
+
 def test_extract_sections_no_empty():
     """Les sections sans contenu sont quand même retournées mais avec content vide."""
     sections = extract_sections(SAMPLE_UM8_TEXT)
@@ -161,12 +174,14 @@ def test_extract_sections_no_empty():
     non_empty = [s for s in sections if s["content"].strip()]
     assert len(non_empty) >= 2  # au moins 1.1 et 1.2
 
+
 def test_extract_sections_no_duplicates():
     """La section 1.2 apparaît sur 2 pages — elle ne doit pas être dupliquée."""
     sections = extract_sections(SAMPLE_UM8_TEXT)
     numbers = [s["number"] for s in sections]
     # Chaque numéro de section doit être unique
     assert len(numbers) == len(set(numbers)), f"Sections dupliquées: {numbers}"
+
 
 def test_extract_sections_accumulates_across_pages():
     """Le contenu de la section 1.2 (pages 304-305) doit être accumulé."""
@@ -181,11 +196,13 @@ def test_extract_sections_accumulates_across_pages():
 # Tests : split_long_text
 # =============================================================================
 
+
 def test_split_short_text():
     """Un texte court ne doit pas être découpé."""
     result = split_long_text("Court texte", 1500, 200)
     assert len(result) == 1
     assert result[0] == "Court texte"
+
 
 def test_split_long_text():
     """Un texte long doit être découpé en plusieurs morceaux."""
@@ -195,6 +212,7 @@ def test_split_long_text():
     # Each chunk must respect the configured character limit.
     for part in result:
         assert len(part) <= 500
+
 
 def test_split_preserves_content():
     """Tout le contenu original doit être présent dans au moins un chunk."""
@@ -222,6 +240,7 @@ def test_split_without_newlines_preserves_word_boundaries():
 # Tests : create_chunks (intégration)
 # =============================================================================
 
+
 def test_create_chunks_no_empty():
     """Aucun chunk vide ne doit être produit."""
     sections = extract_sections(SAMPLE_UM8_TEXT)
@@ -231,6 +250,7 @@ def test_create_chunks_no_empty():
     assert len(chunks) > 0
     for c in chunks:
         assert c["content"].strip(), f"Chunk vide: {c['id']}"
+
 
 def test_create_chunks_metadata():
     """Chaque chunk doit avoir les métadonnées requises."""
@@ -251,6 +271,7 @@ def test_create_chunks_metadata():
 # =============================================================================
 # Tests : build_page_map
 # =============================================================================
+
 
 def test_page_map():
     """Les sections doivent être associées aux bonnes pages."""
@@ -279,10 +300,7 @@ This is the actual rule text.
 """
     sections = extract_sections(raw)
     assert {section["number"] for section in sections} == {"1", "1.1"}
-    assert all(
-        wrapped_title not in section["title"] + section["content"]
-        for section in sections
-    )
+    assert all(wrapped_title not in section["title"] + section["content"] for section in sections)
     assert "actual rule text" in sections[-1]["content"]
 
 
@@ -344,12 +362,11 @@ def test_saved_chunking_parameters_match_cli_values():
         assert metadata["overlap_chars"] == 80
 
 
-
-
 # =============================================================================
 # Run
 # =============================================================================
 
 if __name__ == "__main__":
     import pytest
+
     pytest.main([__file__, "-v"])

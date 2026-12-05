@@ -2,13 +2,14 @@
 """Evaluate dense retrieval on the UM8 development and frozen test sets."""
 
 import argparse
-from datetime import datetime
 import json
 import os
-from pathlib import Path
 import re
 import sys
-from typing import Any, Callable
+from collections.abc import Callable
+from datetime import datetime
+from pathlib import Path
+from typing import Any
 
 from build_index import sha256_file, validate_chunks
 from embedding_config import (
@@ -183,9 +184,7 @@ def validate_evaluation_dataset(
                 )
             reason = item.get("abstention_reason")
             if not isinstance(reason, str) or not reason.strip():
-                raise ValueError(
-                    f"Question non répondable {qid} : 'abstention_reason' requis."
-                )
+                raise ValueError(f"Question non répondable {qid} : 'abstention_reason' requis.")
 
     if answerable_count == 0:
         raise ValueError("Le jeu d'évaluation doit contenir au moins une question répondable.")
@@ -193,9 +192,7 @@ def validate_evaluation_dataset(
     return dataset
 
 
-def validate_disjoint_splits(
-    dev_dataset: dict[str, Any], test_dataset: dict[str, Any]
-) -> None:
+def validate_disjoint_splits(dev_dataset: dict[str, Any], test_dataset: dict[str, Any]) -> None:
     """Ensure development and frozen test sets share no IDs or question texts."""
     if dev_dataset.get("split") != "dev":
         raise ValueError("Le premier jeu doit avoir split='dev'.")
@@ -254,9 +251,7 @@ def score_question_retrieval(
 
     if not answerable:
         record["abstention_reason"] = question_item.get("abstention_reason", "")
-        record["related_section_numbers"] = list(
-            question_item.get("related_section_numbers", [])
-        )
+        record["related_section_numbers"] = list(question_item.get("related_section_numbers", []))
         record["first_relevant_chunk_rank"] = None
         record["first_relevant_section_rank"] = None
         record["reciprocal_rank"] = None
@@ -288,9 +283,7 @@ def score_question_retrieval(
         top_k_sections = {hit["section_number"] for hit in retrieved_results[:k]}
         matched_chunks = top_k_chunk_ids & expected_chunk_set
         hit_at_k[str(k)] = bool(matched_chunks)
-        chunk_coverage_at_k[str(k)] = round(
-            len(matched_chunks) / len(expected_chunk_set), 6
-        )
+        chunk_coverage_at_k[str(k)] = round(len(matched_chunks) / len(expected_chunk_set), 6)
         section_hit_at_k[str(k)] = bool(top_k_sections & expected_section_set)
 
     rr = (1.0 / first_chunk_rank) if first_chunk_rank is not None else 0.0
@@ -345,12 +338,8 @@ def compute_retrieval_metrics(
         sec_hits = sum(1 for r in answerable_records if r["section_hit_at_k"][key])
         section_recall_at_k[key] = round(sec_hits / n_ans, 4)
 
-    mrr = round(
-        sum(float(r["reciprocal_rank"]) for r in answerable_records) / n_ans, 4
-    )
-    mrr_at_10 = round(
-        sum(float(r["reciprocal_rank_at_10"]) for r in answerable_records) / n_ans, 4
-    )
+    mrr = round(sum(float(r["reciprocal_rank"]) for r in answerable_records) / n_ans, 4)
+    mrr_at_10 = round(sum(float(r["reciprocal_rank_at_10"]) for r in answerable_records) / n_ans, 4)
     section_mrr = round(
         sum(float(r["section_reciprocal_rank"]) for r in answerable_records) / n_ans, 4
     )
@@ -463,7 +452,11 @@ def format_evaluation_summary(report: dict[str, Any]) -> str:
                 f"top1={q['top_retrieved'][0]['section_number']} ({q['top_retrieved'][0]['chunk_id']})"
             )
         else:
-            top1 = q["top_retrieved"][0] if q["top_retrieved"] else {"section_number": "n/a", "score": 0.0}
+            top1 = (
+                q["top_retrieved"][0]
+                if q["top_retrieved"]
+                else {"section_number": "n/a", "score": 0.0}
+            )
             lines.append(
                 f"  {q['id']} [abstention] lié={q.get('related_section_numbers', [])} | "
                 f"top1={top1['section_number']} (score={top1['score']:.4f})"

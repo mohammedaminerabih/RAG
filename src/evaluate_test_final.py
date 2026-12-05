@@ -5,8 +5,8 @@
 
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 from typing import Any
 
 from build_index import sha256_file
@@ -43,7 +43,9 @@ def load_dev_decision(path: Path) -> dict[str, Any]:
     }
 
 
-def summarize(reports: dict[str, dict[str, Any]], ks: tuple[int, ...]) -> dict[str, dict[str, float]]:
+def summarize(
+    reports: dict[str, dict[str, Any]], ks: tuple[int, ...]
+) -> dict[str, dict[str, float]]:
     # extrait les metriques principales de chaque methode
     table: dict[str, dict[str, float]] = {}
     for method, report in reports.items():
@@ -113,7 +115,9 @@ def main() -> None:
         reports[method] = evaluate_dataset(
             dataset=test_data,
             chunks=chunks,
-            retriever_fn=lambda q, depth, m=method: retriever.retrieve(query=q, top_k=depth, mode=m),
+            retriever_fn=lambda q, depth, m=method: retriever.retrieve(
+                query=q, top_k=depth, mode=m
+            ),
             ks=ks,
             dataset_path=DEFAULT_TEST_QUESTIONS_PATH,
             dataset_sha256=sha256_file(Path(DEFAULT_TEST_QUESTIONS_PATH)),

@@ -7,18 +7,18 @@ de contrôle qualité page par page.
 """
 
 import argparse
-from collections import Counter
 import json
 import os
 import re
 import sys
 import unicodedata
+from collections import Counter
 from datetime import datetime
 
-import pypdf
 import pdfplumber
-from find_boundaries import find_zone_boundaries
+import pypdf
 
+from find_boundaries import find_zone_boundaries
 
 # --- Configuration par défaut --------------------------------------------------------
 
@@ -38,9 +38,7 @@ def _validate_page_range(start_page: int, end_page: int, total_pages: int) -> No
     if start_page < 1 or end_page < start_page:
         raise ValueError(f"Plage de pages invalide : {start_page}-{end_page}")
     if end_page > total_pages:
-        raise ValueError(
-            f"La page de fin {end_page} dépasse le PDF ({total_pages} pages)"
-        )
+        raise ValueError(f"La page de fin {end_page} dépasse le PDF ({total_pages} pages)")
 
 
 def resolve_page_range(
@@ -55,6 +53,7 @@ def resolve_page_range(
 
 
 # --- Fonctions d'extraction ----------------------------------------------------------
+
 
 def extract_with_pypdf(pdf_path: str, start_page: int, end_page: int) -> dict[int, str]:
     """Extraire le texte page par page avec PyPDF."""
@@ -92,6 +91,7 @@ def extract_with_pdfplumber(pdf_path: str, start_page: int, end_page: int) -> di
 
 
 # --- Comparaison et sauvegarde -------------------------------------------------------
+
 
 def normalize_height_subscripts(text: str) -> str:
     """Join H_F/H_T markers that PDF extraction may separate with whitespace."""
@@ -185,6 +185,7 @@ def save_text(text_by_page: dict, path: str, method: str) -> None:
 
 # --- Validation de la frontière de zone ----------------------------------------------
 
+
 def validate_zone_boundary(text_by_page: dict, zone_label: str = "Zone UM 8") -> list[int]:
     """
     Vérifier que chaque page non vide porte une ligne d'en-tête exacte pour la zone.
@@ -204,6 +205,7 @@ def validate_zone_boundary(text_by_page: dict, zone_label: str = "Zone UM 8") ->
 
 
 # --- Point d'entrée ------------------------------------------------------------------
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extraction du chapitre UM8 du PLUi")
@@ -241,7 +243,8 @@ def main() -> None:
     # Comparaison
     comparison = compare_extractions(pypdf_text, pdfplumber_text)
     active_overrides = {
-        page: method for page, method in PAGE_EXTRACTOR_OVERRIDES.items()
+        page: method
+        for page, method in PAGE_EXTRACTOR_OVERRIDES.items()
         if page in pypdf_text or page in pdfplumber_text
     }
     chunk_text, chunk_extractors = select_chunk_source(
@@ -284,7 +287,7 @@ def main() -> None:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
     # Rapport
-    print(f"\n{'='*50}")
+    print(f"\n{'=' * 50}")
     print(f"  Pages extraites : {len(comparison)}")
     print(f"  Pages où les sorties brutes diffèrent (mise en page incluse) : {pages_with_raw_diff}")
     print(
@@ -292,7 +295,7 @@ def main() -> None:
         f"{len(pages_below_threshold)} {pages_below_threshold}"
     )
     print(f"  Resultats : {args.output_dir}/")
-    print(f"{'='*50}")
+    print(f"{'=' * 50}")
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
-from dataclasses import dataclass
 import os
-from pathlib import Path
 import re
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -78,21 +78,27 @@ class OpenAICompatibleClient(BaseLLMClient):
         reasoning_effort: str | None = None,
     ):
         self.api_key = api_key or os.getenv("LLM_API_KEY", "")
-        self.base_url = (base_url or os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
+        self.base_url = (base_url or os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")).rstrip(
+            "/"
+        )
         self.model = model or os.getenv("LLM_MODEL", "gpt-4o-mini")
         self.timeout = float(timeout if timeout is not None else os.getenv("LLM_TIMEOUT", "30"))
-        self.max_tokens = int(max_tokens if max_tokens is not None else os.getenv("LLM_MAX_TOKENS", "800"))
+        self.max_tokens = int(
+            max_tokens if max_tokens is not None else os.getenv("LLM_MAX_TOKENS", "800")
+        )
         self.temperature = temperature
         # optionnel : "none" coupe la reflexion des modeles qui raisonnent (ex. qwen3 via ollama),
         # sinon elle consomme le budget max_tokens et la reponse arrive vide
-        self.reasoning_effort = (reasoning_effort or os.getenv("LLM_REASONING_EFFORT", "")).strip() or None
+        self.reasoning_effort = (
+            reasoning_effort or os.getenv("LLM_REASONING_EFFORT", "")
+        ).strip() or None
         if not self.api_key:
             raise ValueError("clé API absente. définir LLM_API_KEY ou utiliser --mock.")
         if self.timeout <= 0 or self.max_tokens < 1:
             raise ValueError("LLM_TIMEOUT et LLM_MAX_TOKENS doivent être positifs.")
 
     def generate(self, prompt: str, system_prompt: str | None = None) -> LLMResponse:
-        messages = ([{"role": "system", "content": system_prompt}] if system_prompt else [])
+        messages = [{"role": "system", "content": system_prompt}] if system_prompt else []
         messages.append({"role": "user", "content": prompt})
         payload: dict[str, Any] = {
             "model": self.model,

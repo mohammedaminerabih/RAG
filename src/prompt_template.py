@@ -2,7 +2,6 @@
 
 from typing import Any
 
-
 SYSTEM_PROMPT = """Tu réponds exclusivement à partir des extraits fournis du règlement écrit UM8.
 N'ajoute aucune règle, chiffre ou condition absente des extraits.
 Chaque affirmation réglementaire doit être suivie de [Article X.X, p. Y], avec un article et une page présents dans les extraits.

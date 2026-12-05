@@ -18,20 +18,28 @@ def write_json(path, payload):
 
 
 def test_dev_decision_is_read_from_comparison(tmp_path) -> None:
-    path = write_json(tmp_path / "c.json", {
-        "dataset": {"split": "dev"},
-        "comparison_date": "2026-11-15",
-        "decision": {"hybrid_retained": True},
-    })
+    path = write_json(
+        tmp_path / "c.json",
+        {
+            "dataset": {"split": "dev"},
+            "comparison_date": "2026-11-15",
+            "decision": {"hybrid_retained": True},
+        },
+    )
     assert load_dev_decision(path) == {
-        "retained_method": "hybrid", "decided_on": "dev", "decision_date": "2026-11-15",
+        "retained_method": "hybrid",
+        "decided_on": "dev",
+        "decision_date": "2026-11-15",
     }
 
 
-@pytest.mark.parametrize("payload", [
-    {"dataset": {"split": "test"}, "decision": {"hybrid_retained": True}},
-    {"dataset": {"split": "dev"}, "decision": {}},
-])
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"dataset": {"split": "test"}, "decision": {"hybrid_retained": True}},
+        {"dataset": {"split": "dev"}, "decision": {}},
+    ],
+)
 def test_missing_or_non_dev_decision_is_refused(tmp_path, payload) -> None:
     # le choix de methode ne doit jamais venir du jeu de test
     with pytest.raises(ValueError):
@@ -47,6 +55,7 @@ def test_summary_and_ranks_skip_unanswerable_questions() -> None:
                 {"id": "T2", "answerable": False},
             ],
         }
+
     reports = {"dense": report(2), "hybrid": report(1)}
     assert summarize(reports, (1,)) == {
         "dense": {"recall@1": 0.0, "mrr": 0.5},

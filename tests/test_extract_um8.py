@@ -6,8 +6,8 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
 from extract_um8 import (
-    _validate_page_range,
     PAGE_EXTRACTOR_OVERRIDES,
+    _validate_page_range,
     compare_extractions,
     normalize_extracted_text,
     resolve_page_range,

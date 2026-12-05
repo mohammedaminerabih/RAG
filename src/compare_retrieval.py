@@ -10,14 +10,14 @@ Implements Phase 7:
 """
 
 import argparse
-from datetime import datetime
 import json
 import os
-from pathlib import Path
 import sys
+from datetime import datetime
+from pathlib import Path
 from typing import Any
 
-from build_index import sha256_file, validate_chunks
+from build_index import sha256_file
 from embedding_config import (
     DEFAULT_CHUNKS_PATH,
     DEFAULT_DEV_QUESTIONS_PATH,
@@ -27,9 +27,7 @@ from embedding_config import (
 )
 from evaluate_retrieval import (
     evaluate_dataset,
-    format_evaluation_summary,
     validate_evaluation_dataset,
-    validate_ks,
 )
 from hybrid_retrieval import HybridRetriever
 from retrieve import load_artifacts, load_embedding_model
@@ -59,12 +57,10 @@ def compare_retrieval_methods_on_dev(
     chunks_sha256 = sha256_file(Path(chunks_path))
     dataset_sha256 = sha256_file(Path(dataset_path))
 
-    with open(dataset_path, "r", encoding="utf-8") as f:
+    with open(dataset_path, encoding="utf-8") as f:
         dataset_content = json.load(f)
 
-    validated_dataset = validate_evaluation_dataset(
-        dataset_content, chunks, expected_split="dev"
-    )
+    validated_dataset = validate_evaluation_dataset(dataset_content, chunks, expected_split="dev")
 
     model = load_embedding_model(SentenceTransformer)
     retriever = HybridRetriever(
@@ -79,6 +75,7 @@ def compare_retrieval_methods_on_dev(
     eval_reports: dict[str, dict[str, Any]] = {}
 
     for method in methods:
+
         def retriever_fn(q: str, depth: int, m: str = method) -> list[dict[str, Any]]:
             return retriever.retrieve(query=q, top_k=depth, mode=m)
 
@@ -101,15 +98,9 @@ def compare_retrieval_methods_on_dev(
 
     question_comparisons: list[dict[str, Any]] = []
     for qid in answerable_qids:
-        dense_rec = next(
-            r for r in eval_reports["dense"]["questions"] if r["id"] == qid
-        )
-        bm25_rec = next(
-            r for r in eval_reports["bm25"]["questions"] if r["id"] == qid
-        )
-        hybrid_rec = next(
-            r for r in eval_reports["hybrid"]["questions"] if r["id"] == qid
-        )
+        dense_rec = next(r for r in eval_reports["dense"]["questions"] if r["id"] == qid)
+        bm25_rec = next(r for r in eval_reports["bm25"]["questions"] if r["id"] == qid)
+        hybrid_rec = next(r for r in eval_reports["hybrid"]["questions"] if r["id"] == qid)
 
         r_dense = dense_rec.get("first_relevant_chunk_rank")
         r_bm25 = bm25_rec.get("first_relevant_chunk_rank")
@@ -138,9 +129,15 @@ def compare_retrieval_methods_on_dev(
                 "hybrid": r_hybrid,
             },
             "top1_chunk": {
-                "dense": dense_rec["top_retrieved"][0]["chunk_id"] if dense_rec.get("top_retrieved") else None,
-                "bm25": bm25_rec["top_retrieved"][0]["chunk_id"] if bm25_rec.get("top_retrieved") else None,
-                "hybrid": hybrid_rec["top_retrieved"][0]["chunk_id"] if hybrid_rec.get("top_retrieved") else None,
+                "dense": dense_rec["top_retrieved"][0]["chunk_id"]
+                if dense_rec.get("top_retrieved")
+                else None,
+                "bm25": bm25_rec["top_retrieved"][0]["chunk_id"]
+                if bm25_rec.get("top_retrieved")
+                else None,
+                "hybrid": hybrid_rec["top_retrieved"][0]["chunk_id"]
+                if hybrid_rec.get("top_retrieved")
+                else None,
             },
             "hybrid_vs_dense": movement,
         }
@@ -246,7 +243,9 @@ def print_comparison_summary(comparison: dict[str, Any]) -> None:
     header = f"{'Métrique':<24} | {'Dense':<12} | {'BM25':<12} | {'Hybride (RRF)':<14}"
     print(header)
     print("-" * 75)
-    for m, d, b, h in zip(table["metric"], table["dense"], table["bm25"], table["hybrid"]):
+    for m, d, b, h in zip(
+        table["metric"], table["dense"], table["bm25"], table["hybrid"], strict=True
+    ):
         print(f"{m:<24} | {d:<12.4f} | {b:<12.4f} | {h:<14.4f}")
     print("=" * 75)
 
@@ -262,15 +261,9 @@ def print_comparison_summary(comparison: dict[str, Any]) -> None:
 
     print("-" * 75)
     print("Bilan de la décision :")
-    print(
-        f"  - Questions améliorées par l'hybride : {decision['improved_questions_count']}"
-    )
-    print(
-        f"  - Questions dégradées par l'hybride  : {decision['degraded_questions_count']}"
-    )
-    print(
-        f"  - Questions identiques              : {decision['identical_questions_count']}"
-    )
+    print(f"  - Questions améliorées par l'hybride : {decision['improved_questions_count']}")
+    print(f"  - Questions dégradées par l'hybride  : {decision['degraded_questions_count']}")
+    print(f"  - Questions identiques              : {decision['identical_questions_count']}")
     print(
         f"  - Gain MRR : Dense={decision['dense_mrr']:.4f} -> Hybride={decision['hybrid_mrr']:.4f}"
     )

@@ -40,7 +40,8 @@ class FailingLLM:
 def make_client(llm=None, retriever=None) -> TestClient:
     app = create_app(
         retriever=retriever or FakeRetriever(),
-        llm_client=llm or MockLLMClient(
+        llm_client=llm
+        or MockLLMClient(
             default_response="Le retrait minimal est de 3 m [Article 1.3.2.1, p. 315]."
         ),
     )

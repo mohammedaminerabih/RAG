@@ -3,15 +3,12 @@
 
 import json
 import os
-from pathlib import Path
 import sys
-import tempfile
+from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
-
-from compare_retrieval import compare_retrieval_methods_on_dev, print_comparison_summary
 
 
 def test_comparison_summary_table_structure_and_decision() -> None:

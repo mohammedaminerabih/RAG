@@ -3,7 +3,6 @@
 import re
 from typing import Any
 
-
 CITATION_RE = re.compile(
     r"\[(?:article\s+(?P<article>\d+(?:\.\d+)*))?"
     r"(?:,\s*(?:p(?:ages?)?\.?\s*)?(?P<pages>\d+(?:\s*(?:-|à)\s*\d+)?))?\]",
@@ -97,9 +96,7 @@ def validate_citations_against_context(
     chunks_by_section: dict[str, list[dict[str, Any]]] = {}
     for index, chunk in enumerate(retrieved_chunks, start=1):
         section = str(chunk.get("section_number", ""))
-        chunks_by_section.setdefault(section, []).append(
-            {"chunk": chunk, "source_idx": index}
-        )
+        chunks_by_section.setdefault(section, []).append({"chunk": chunk, "source_idx": index})
 
     verified: list[dict[str, Any]] = []
     unverified: list[dict[str, Any]] = []
@@ -128,9 +125,7 @@ def validate_citations_against_context(
             else:
                 candidates = chunks_by_section[article]
                 context_pages = {
-                    page
-                    for item in candidates
-                    for page in item["chunk"].get("pages", [])
+                    page for item in candidates for page in item["chunk"].get("pages", [])
                 }
                 if set(pages).issubset(context_pages):
                     valid = True

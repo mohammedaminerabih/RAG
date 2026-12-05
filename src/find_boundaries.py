@@ -6,7 +6,6 @@ import re
 
 import pypdf
 
-
 DEFAULT_PDF = "data/243300316_reglement_20260505.pdf"
 _TOC_RE = re.compile(r"(?:\.{3,}|…)+\s*\d[\d\s]*\s*$")
 _NUMBERED_HEADING_RE = re.compile(r"^\d+(?:\.\d+)*\.\s+.+$")
@@ -23,7 +22,7 @@ def _has_body_start(text: str) -> bool:
             continue
         if _TOC_RE.search(line.strip()):
             continue
-        for following in lines[index + 1:]:
+        for following in lines[index + 1 :]:
             candidate = following.strip()
             if not candidate or candidate.casefold() in {"zone um 8", "règlement pièces écrites"}:
                 continue
@@ -65,10 +64,14 @@ def find_zone_boundaries(pdf_path: str, target_zone: str, next_zone: str) -> tup
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Trouve les pages du corps d'une zone réglementaire.")
+    parser = argparse.ArgumentParser(
+        description="Trouve les pages du corps d'une zone réglementaire."
+    )
     parser.add_argument("--pdf", default=DEFAULT_PDF, help="Chemin du PDF")
     parser.add_argument("--zone", default="Zone UM 8", help="En-tête exact de la zone")
-    parser.add_argument("--next-zone", default="Zone UM 9", help="En-tête exact de la zone suivante")
+    parser.add_argument(
+        "--next-zone", default="Zone UM 9", help="En-tête exact de la zone suivante"
+    )
     args = parser.parse_args()
     try:
         start_page, end_page = find_zone_boundaries(args.pdf, args.zone, args.next_zone)

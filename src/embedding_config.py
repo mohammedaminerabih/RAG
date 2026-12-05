@@ -19,4 +19,3 @@ DEFAULT_TEST_QUESTIONS_PATH = "data/evaluation/um8_test_questions.json"
 DEFAULT_DEV_RESULTS_PATH = "results/um8_dev_dense_baseline.json"
 DEFAULT_TEST_RESULTS_PATH = "results/um8_test_dense_baseline.json"
 DEFAULT_EVAL_KS = (1, 3, 5, 10)
-

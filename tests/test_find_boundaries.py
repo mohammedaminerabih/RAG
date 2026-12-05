@@ -20,7 +20,9 @@ class FakeReader:
     pages = [
         FakePage("Une mention de Zone UM 8 au milieu d'un paragraphe."),
         FakePage("Zone UM 8\n1. Fonctions urbaines ..........5\n1.1. Article ..........5"),
-        FakePage("Zone UM 8\nRèglement pièces écrites\n1. Fonctions urbaines\nPrésentation de la règle."),
+        FakePage(
+            "Zone UM 8\nRèglement pièces écrites\n1. Fonctions urbaines\nPrésentation de la règle."
+        ),
         FakePage("Zone UM 8\nSuite de la règle."),
         FakePage("Zone UM 80\nPage d'une autre zone."),
         FakePage("Zone UM 9\nDébut de la zone suivante."),
