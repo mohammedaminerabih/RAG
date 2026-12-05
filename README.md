@@ -1,10 +1,12 @@
 # Bordeaux PLUi RAG — UM8 Written Regulations
 
+[![CI](https://github.com/mohammedaminerabih/RAG/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammedaminerabih/RAG/actions/workflows/ci.yml)
+
 A document-retrieval and grounded question-answering project based on the written regulations for Zone UM8 in the Bordeaux Métropole local urban plan (PLUi). This is a research prototype, **not** a tool for determining whether a property or project complies with planning rules.
 
 ## Current status
 
-Phases 0–9 are complete. The project can identify the UM8 pages in the source PDF, extract and chunk the written regulations, create embeddings, build a local FAISS index, retrieve passages using both dense and BM25 lexical search, evaluate retrieval quality on disjoint development and frozen test sets, fuse rankings via Reciprocal Rank Fusion (RRF), and generate source-grounded answers with citation validation and abstention safeguards. The pipeline is served by a tested FastAPI REST API and runs end to end with a local open-weight LLM (Qwen3 8B via Ollama). On the frozen test set, a manual review graded **18 of 19 displayed answers correct, 1 partial and 0 wrong**. A Dockerfile is provided; the image build remains to be verified.
+Phases 0–10 are complete. The project can identify the UM8 pages in the source PDF, extract and chunk the written regulations, create embeddings, build a local FAISS index, retrieve passages using both dense and BM25 lexical search, evaluate retrieval quality on disjoint development and frozen test sets, fuse rankings via Reciprocal Rank Fusion (RRF), and generate source-grounded answers with citation validation and abstention safeguards. The pipeline is served by a tested FastAPI REST API and runs end to end with a local open-weight LLM (Qwen3 8B via Ollama). On the frozen test set, a manual review graded **18 of 19 displayed answers correct, 1 partial and 0 wrong**. The Docker image is built and smoke-tested on every push by GitHub Actions.
 
 - The UM8 body spans physical PDF pages **303–340**: 38 pages. The PDF page number is not the same as the printed page number inside the document.
 - Extraction found 98 sections, including 13 empty sections that were skipped, and produced **130 chunks**. Chunk lengths range from 62 to 1,500 characters; the median is 947.5.
@@ -226,6 +228,15 @@ docker run --rm -p 8000:8000 --env-file .env rag-um8
 
 Code is formatted and linted with [Ruff](https://docs.astral.sh/ruff/) (configuration in `ruff.toml`: 100-character lines; pycodestyle, pyflakes, import sorting, bugbear and pyupgrade rules). Development tools are kept out of the runtime image in `requirements-dev.txt`.
 
+### Continuous integration
+
+On every push, [GitHub Actions](.github/workflows/ci.yml) runs two jobs on Ubuntu:
+
+1. **tests**: `ruff format --check`, `ruff check` and the full pytest suite;
+2. **docker**: rebuilds the FAISS index from the versioned chunks, builds the image, starts the container with the mock LLM (no key, no network), then checks that `/health` responds, that `/ask` returns an answer with sources, that an empty question is rejected with HTTP 422, and that Docker's healthcheck reports `healthy`.
+
+The container test uses the mock LLM because Ollama is not available on the CI runner; answer quality with the real model is measured by the faithfulness audit.
+
 ```powershell
 pip install -r requirements-dev.txt
 ruff format .
@@ -255,9 +266,6 @@ Extraction similarity is a lexical measure. It can reveal missing words, but it 
 7. Compare dense retrieval with BM25-based hybrid retrieval on the development set; freeze the choice before final evaluation
 8. Generate source-grounded answers with validated citations and abstention
 9. Audit answer faithfulness, citation correctness, and abstentions
+10. Deliver the FastAPI service in Docker, built and tested in continuous integration
 
-**Planned:**
-
-10. Deliver the FastAPI service in Docker (API and tests done; Dockerfile written, image build to be verified)
-
-Reranking is optional and will only be considered after retrieval has been measured. The project is at the end of phase 9; only the Docker image build remains.
+Reranking is optional and will only be considered after retrieval has been measured. All planned phases are complete.
