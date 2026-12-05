@@ -13,7 +13,7 @@ Phases 0–10 are complete. The project can identify the UM8 pages in the source
 - **171 automated tests pass** across boundary detection, extraction, chunking, index validation, dense retrieval, BM25 Okapi, hybrid RRF fusion, evaluation metrics, grounded generation, citation validation, abstention safeguards, the faithfulness audit, and the REST API.
 - The tables on PDF pages 322 and 324 were visually reviewed. Text extraction does not reliably preserve their row/column relationships, so questions that depend on those relationships are excluded from the evaluation sets and enforced by automated checks.
 - pypdf is selected explicitly on pages 324, 327, and 328. On pages 327–328 it preserves the `HF`/`HT` height markers better than pdfplumber.
-- The local dense index contains **130 normalized 384-dimensional vectors**, built with the pinned `intfloat/multilingual-e5-small` model and FAISS `IndexFlatIP`. The longest passage is 464/512 model tokens.
+- The local dense index contains **130 normalized 384-dimensional vectors**, built with the pinned `intfloat/multilingual-e5-small` model and FAISS `IndexFlatIP`. The longest passage is 464/512 model tokens
 - Query-time dense retrieval (`src/retrieve.py`) verifies index-to-corpus SHA-256 provenance, encodes questions with the E5 `query:` prefix, checks the 512-token limit without silent truncation, and returns ranked chunks with cosine similarity scores, article metadata, and PDF page numbers.
 - **Hybrid Retrieval Comparison (Phase 7, `src/compare_retrieval.py`):**
   - Evaluated Dense, BM25 Okapi, and Hybrid (Dense + BM25 RRF, $k=60$) side-by-side on the development set (`data/evaluation/um8_dev_questions.json`).
