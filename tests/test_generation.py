@@ -4,6 +4,8 @@
 import os
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
 from citation_validator import (
@@ -151,6 +153,20 @@ def test_abstention_detection_markers() -> None:
     assert reason is None
 
 
+def test_cited_answer_mentioning_zoning_plan_is_not_an_abstention() -> None:
+    # regression dev-06 : l'exception d'une regle cite le plan de zonage
+    answer = (
+        "La hauteur ne peut excéder 12 m, sauf hauteur supérieure fixée au présent "
+        "règlement ou au plan de zonage [Article 2.3.3, p. 326]."
+    )
+    assert detect_abstention(answer) == (False, None)
+
+
+def test_explicit_tag_wins_even_with_citation() -> None:
+    answer = "[ABSTENTION] Le plan de zonage est nécessaire [Article 2.3.3, p. 326]."
+    assert detect_abstention(answer) == (True, "balise_explicite")
+
+
 def test_end_to_end_answer_question_with_mock_retriever() -> None:
     # test du pipeline de bout en bout avec faux retriever et faux llm
     class FakeRetriever:
@@ -245,3 +261,33 @@ def test_dotenv_loader_keeps_existing_values(tmp_path, monkeypatch) -> None:
     load_dotenv_if_present(env_file)
     assert os.environ["LLM_PROVIDER"] == "mock"
     assert os.environ["LLM_MODEL"] == "environment-model"
+
+
+@pytest.mark.parametrize(
+    ("text", "pages"),
+    [
+        ("Interdit [Article 1.2, p. 305].", [305]),
+        ("Interdit [Article 1.2, p. 305-306].", [305, 306]),
+        ("Interdit [Article 1.2, p. 305, 306].", [305, 306]),
+        ("Interdit [Article 1.2, p. 305 et 306].", [305, 306]),
+        ("Interdit (Article 1.2, p. 305).", [305]),
+    ],
+)
+def test_citation_formats_are_parsed(text: str, pages: list[int]) -> None:
+    citations = extract_citations(text)
+    assert len(citations) == 1
+    assert citations[0]["article"] == "1.2"
+    assert citations[0]["pages"] == pages
+
+
+def test_page_list_still_requires_every_page_in_context() -> None:
+    # tolerant a la lecture, strict a la verification
+    chunks = [{"id": "c1", "section_number": "1.2", "pages": [305]}]
+    result = validate_citations_against_context(
+        extract_citations("Interdit [Article 1.2, p. 305, 307]."), chunks
+    )
+    assert result["all_verified"] is False
+
+
+def test_parenthesis_without_article_is_not_a_citation() -> None:
+    assert extract_citations("Une hauteur (12 m) est autorisée.") == []

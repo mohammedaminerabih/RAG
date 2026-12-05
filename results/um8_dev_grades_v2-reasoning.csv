@@ -1,0 +1,9 @@
+id,grade,comment
+DEV-01,correcte,"Seuil d'au moins 50 % exact ; mentionne aussi la chaleur, conforme au texte."
+DEV-02,correcte,"Interdiction exacte (omet « déchets » de la liste, sans incidence sur la question)."
+DEV-03,correcte,"Délai de moins de dix ans exact ; ajoute la réserve sur la démolition volontaire, mais la formule « sauf si » est imprécise (c'est une condition supplémentaire) ; omet la réserve sur le risque grave."
+DEV-04,correcte,Moins de 100 m depuis l'entrée de la construction : exact et complet.
+DEV-05,correcte,Les 5 interdits et les 5 admis sont listés ; ajout exact sur la moitié d'un seul tenant.
+DEV-06,correcte,12 m avec l'exception (règlement ou plan de zonage) : exact et complet.
+DEV-07,partielle,"Les bonnes valeurs sont présentes (1,20 m mur plein, 1,60 m au total) et les 2 m sont rattachés aux limites séparatives, mais la formulation « 1,60 m si mur plein (<= 1,20 m) » est ambiguë : un lecteur pourrait croire qu'un mur plein peut atteindre 1,60 m."
+DEV-08,correcte,"100 m² (« supérieure à ») et 3 l/s/ha exacts, avec la condition du rejet au caniveau, fossé ou collecteur."

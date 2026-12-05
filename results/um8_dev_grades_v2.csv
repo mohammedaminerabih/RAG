@@ -1,0 +1,9 @@
+id,grade,comment
+DEV-01,correcte,Seuil d'au moins 50 % de matières issues de l'exploitation correctement restitué.
+DEV-02,correcte,Interdiction confirmée conformément à l'article 1.2. (réponse identique à v1)
+DEV-03,correcte,"Délai de moins de dix ans exact ; ne rappelle pas les réserves (risque grave, démolition volontaire). (réponse identique à v1)"
+DEV-04,correcte,Distance maximale de moins de 100 m exacte (précision « depuis l'entrée de la construction » non reprise). (réponse identique à v1)
+DEV-05,correcte,"Les 5 aménagements interdits et les 5 admis sont listés, chacun cité."
+DEV-06,correcte,12 m exact et l'exception « sauf hauteur supérieure fixée au présent règlement ou au plan de zonage » est désormais reprise.
+DEV-07,fausse,"Même erreur qu'en v1 : applique au domaine public la règle des limites séparatives (2 m au-delà de 3 m de recul) au lieu de 1,20 m (mur plein) / 1,60 m au total (claire-voie sur mur bahut <= 1 m)."
+DEV-08,correcte,"100 m² (« supérieure à ») et 3 l/s/ha exacts ; ne précise pas que le plafond vaut pour un rejet au caniveau, fossé ou collecteur."

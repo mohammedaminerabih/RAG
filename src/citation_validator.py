@@ -3,9 +3,12 @@
 import re
 from typing import Any
 
+# formats acceptes : [Article 1.2, p. 305], [Article 1.2, p. 305-306], [Article 1.2, p. 305, 306]
+# et la meme chose entre parentheses ; la verification des pages reste stricte
 CITATION_RE = re.compile(
-    r"\[(?:article\s+(?P<article>\d+(?:\.\d+)*))?"
-    r"(?:,\s*(?:p(?:ages?)?\.?\s*)?(?P<pages>\d+(?:\s*(?:-|à)\s*\d+)?))?\]",
+    r"(?:\[|\()(?:article\s+(?P<article>\d+(?:\.\d+)*))?"
+    r"(?:,\s*(?:p(?:ages?)?\.?\s*)?"
+    r"(?P<pages>\d+(?:\s*(?:-|à|,|et)\s*\d+)*))?(?:\]|\))",
     re.IGNORECASE,
 )
 SOURCE_REF_RE = re.compile(r"\[source\s+(\d+)\]", re.IGNORECASE)
@@ -33,16 +36,23 @@ def _citation_pages(raw_pages: str | None) -> list[int] | None:
     # expands a cited page range into individual pages
     if raw_pages is None:
         return None
-    parts = re.split(r"\s*(?:-|à)\s*", raw_pages)
-    try:
-        values = [int(part) for part in parts]
-    except ValueError:
-        return []
-    if len(values) == 2:
-        if values[0] > values[1]:
+    pages: list[int] = []
+    # une liste "305, 306" ou "305 et 306", dont chaque element peut etre une plage "305-307"
+    for item in re.split(r"\s*(?:,|\bet\b)\s*", raw_pages):
+        parts = re.split(r"\s*(?:-|à)\s*", item)
+        try:
+            values = [int(part) for part in parts]
+        except ValueError:
             return []
-        return list(range(values[0], values[1] + 1))
-    return values
+        if len(values) == 2:
+            if values[0] > values[1]:
+                return []
+            pages.extend(range(values[0], values[1] + 1))
+        elif len(values) == 1:
+            pages.append(values[0])
+        else:
+            return []
+    return pages
 
 
 def extract_citations(text: str) -> list[dict[str, Any]]:
@@ -162,13 +172,22 @@ def validate_citations_against_context(
     }
 
 
+# themes qui signalent un document absent ; une reponse qui cite un article peut
+# legitimement les mentionner (ex. "sauf hauteur fixee au plan de zonage")
+TOPIC_ABSTENTION_REASONS = frozenset({"dependance_cartographique", "annexe_absente"})
+
+
 def detect_abstention(text: str) -> tuple[bool, str | None]:
     if not isinstance(text, str):
         return False, None
     normalized = text.casefold()
+    cites_article = any(c["type"] == "article_page" for c in extract_citations(text))
     for marker, reason in ABSTENTION_MARKERS.items():
-        if marker in normalized:
-            return True, reason
+        if marker not in normalized:
+            continue
+        if reason in TOPIC_ABSTENTION_REASONS and cites_article:
+            continue
+        return True, reason
     return False, None
 
 

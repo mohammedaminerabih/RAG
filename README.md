@@ -4,11 +4,11 @@ A document-retrieval and grounded question-answering project based on the writte
 
 ## Current status
 
-Phases 0–8 are complete. The project can identify the UM8 pages in the source PDF, extract and chunk the written regulations, create embeddings, build a local FAISS index, retrieve passages using both dense and BM25 lexical search, evaluate retrieval quality on disjoint development and frozen test sets, fuse rankings via Reciprocal Rank Fusion (RRF), and generate source-grounded answers with citation validation and abstention safeguards. The pipeline is served by a tested FastAPI REST API and runs end to end with a local open-weight LLM (Qwen3 8B via Ollama). A Dockerfile is provided; the image build and the answer-faithfulness audit remain to be completed.
+Phases 0–9 are complete. The project can identify the UM8 pages in the source PDF, extract and chunk the written regulations, create embeddings, build a local FAISS index, retrieve passages using both dense and BM25 lexical search, evaluate retrieval quality on disjoint development and frozen test sets, fuse rankings via Reciprocal Rank Fusion (RRF), and generate source-grounded answers with citation validation and abstention safeguards. The pipeline is served by a tested FastAPI REST API and runs end to end with a local open-weight LLM (Qwen3 8B via Ollama). On the frozen test set, a manual review graded **18 of 19 displayed answers correct, 1 partial and 0 wrong**. A Dockerfile is provided; the image build remains to be verified.
 
 - The UM8 body spans physical PDF pages **303–340**: 38 pages. The PDF page number is not the same as the printed page number inside the document.
 - Extraction found 98 sections, including 13 empty sections that were skipped, and produced **130 chunks**. Chunk lengths range from 62 to 1,500 characters; the median is 947.5.
-- **154 automated tests pass** across boundary detection, extraction, chunking, index validation, dense retrieval, BM25 Okapi, hybrid RRF fusion, evaluation metrics, grounded generation, citation validation, abstention safeguards, and the REST API.
+- **171 automated tests pass** across boundary detection, extraction, chunking, index validation, dense retrieval, BM25 Okapi, hybrid RRF fusion, evaluation metrics, grounded generation, citation validation, abstention safeguards, the faithfulness audit, and the REST API.
 - The tables on PDF pages 322 and 324 were visually reviewed. Text extraction does not reliably preserve their row/column relationships, so questions that depend on those relationships are excluded from the evaluation sets and enforced by automated checks.
 - pypdf is selected explicitly on pages 324, 327, and 328. On pages 327–328 it preserves the `HF`/`HT` height markers better than pdfplumber.
 - The local dense index contains **130 normalized 384-dimensional vectors**, built with the pinned `intfloat/multilingual-e5-small` model and FAISS `IndexFlatIP`. The longest passage is 464/512 model tokens.
@@ -78,8 +78,9 @@ src/
   llm_client.py                     # Mock and OpenAI-compatible LLM clients
   citation_validator.py             # Citation and abstention validation
   generate_answer.py                # Grounded-answer CLI with fail-closed citations
+  audit_generation.py               # Phase 9 faithfulness audit: metrics + manual review sheet
   api.py                            # FastAPI service: GET /health, POST /ask
-tests/                              # 154 automated tests for the implemented pipeline
+tests/                              # 171 automated tests for the implemented pipeline
 Dockerfile                          # CPU image with the pinned E5 model baked in
 requirements.txt
 SOURCES.MANIFEST                    # Source URL, version, and checksum
@@ -132,11 +133,12 @@ LLM_PROVIDER=ollama
 LLM_API_KEY=ollama
 LLM_BASE_URL=http://localhost:11434/v1
 LLM_MODEL=qwen3:8b
-LLM_TIMEOUT=120
-LLM_REASONING_EFFORT=none
+LLM_TIMEOUT=300
+LLM_MAX_TOKENS=6000
+LLM_REASONING_EFFORT=high
 ```
 
-`LLM_API_KEY` is required by the client but ignored by Ollama. From inside a Docker container, use `http://host.docker.internal:11434/v1`. No document text leaves the machine.
+`LLM_REASONING_EFFORT=high` keeps Qwen3's reasoning on (about 11 s per question), which the audit below showed to be more reliable; `none` turns it off (about 4 s per question). `LLM_API_KEY` is required by the client but ignored by Ollama. From inside a Docker container, use `http://host.docker.internal:11434/v1`. No document text leaves the machine.
 
 ### Known issue: a valid citation does not mean a complete answer
 
@@ -146,6 +148,50 @@ The first run with a real model (Qwen3 8B, before any prompt tuning) exposed two
 2. **Incomplete answers pass validation.** For *"Quelle est la hauteur maximale des clôtures en zone UM8 ?"* the model answered *"2 m au-delà d'une marge de recul de 3 m minimum [Article 2.4.2.2, p. 331]"*. The citation is correct and verified (1/1), and nothing is invented, but the answer omits the other case of the same article: on the public domain or in setback margins, a solid wall is limited to 1.20 m and an open-work fence to 1.60 m in total. Both cases were in the passages given to the model.
 
 The citation validator checks that each citation matches a retrieved article and page; it cannot check that the answer covers everything the sources say. Measuring that requires the faithfulness audit (phase 9): automatic status and citation metrics on the frozen test set, plus a manual review of each answer as correct, partial, or wrong.
+
+## Answer faithfulness audit (phase 9)
+
+`src/audit_generation.py` runs the full pipeline (retrieval + LLM) on an evaluation set, computes automatic metrics, and writes a review sheet showing each question, the system's answer, the expected answer and the source text side by side. Each displayed answer to an answerable question is then graded by hand as **correct**, **partial** (right but incomplete or ambiguous) or **wrong**.
+
+```powershell
+python src/audit_generation.py --split dev --label v2              # run + review sheet
+python src/audit_generation.py --split dev --label v2 --score      # after filling the CSV
+```
+
+The protocol mirrors the retrieval evaluation: **the prompt and the LLM configuration were tuned on the dev set only**, and the retained configuration was run **once** on the frozen test set. Results are versioned by configuration in `results/` (`um8_<split>_generation_audit_<label>.json`, `..._review_<label>.md`, `..._grades_<label>.csv`). The first set (dev v1) was graded by the author, who defined the grading rubric; later sets were pre-graded with that rubric and each grade was validated by the author.
+
+**Development set (8 answerable questions), model Qwen3 8B:**
+
+| Configuration | Correct | Partial | Wrong | Mean latency |
+|---|---|---|---|---|
+| v1: initial prompt ("be brief") | 6 | 1 | 1 | 3.4 s |
+| v2: complete answers, distinguish the cases of an article | 7 | 0 | 1 | 3.6 s |
+| **v2 + model reasoning (retained)** | **7** | **1** | **0** | 9.0 s |
+
+Without reasoning, the model kept applying the fence-height rule for side boundaries (2 m) to the public domain (1.20 m solid wall / 1.60 m in total), even with the passage ranked first in its context. Reasoning removed the only wrong answer. For a regulatory assistant a wrong answer is worse than an incomplete one, so the 2.5× latency was accepted.
+
+**Frozen test set (25 questions), retained configuration, single run:**
+
+| Measure | Result |
+|---|---|
+| Answerable questions: displayed answers | 19 / 20 |
+| Manual review of the 19 answers | **18 correct, 1 partial, 0 wrong** |
+| Answerable questions: rejected by the citation validator | 1 (TEST-19: right content, but one citation pointed to page 336 instead of 335) |
+| Expected passage given to the model | 20 / 20 |
+| Citations verified | 33 / 34 (97%) |
+| Out-of-scope questions refused | 4 / 5 (3 by the scope guard, 1 by the model itself) |
+| Mean latency | 10.9 s |
+
+Bugs found and fixed on the dev set during the audit:
+
+- **False abstention.** A correct answer quoting an exception ("unless a greater height is set by the zoning plan") was classified as an abstention because it contained "plan de zonage". Topic words (zoning plan, PPRI, PEB…) now count as an abstention only when the answer cites no article.
+- **Over-strict citation parsing.** With reasoning on, correct answers were rejected because citations were written `[Article 1.2, p. 305, 306]` or `(Article 2.1.4, p. 321)`. These formats are now parsed; verification is unchanged, every cited page must still belong to a retrieved passage.
+
+Limitations, documented rather than fixed on the test set:
+
+- **TEST-22** (out of scope) is counted as answered: the model said the threshold is set by the zoning plan and that the excerpts give no value, which is a refusal in substance and invents nothing, but it did not use the `[ABSTENTION]` tag. It is a side effect of the false-abstention fix above; a stricter instruction to always use the tag, or a dedicated classifier, should be designed and measured on the dev set.
+- The sets are small: on 20 questions, one question is worth 5 points. The two out-of-scope dev questions are both caught by the scope guard, so the model's own abstention is only exercised on the test set.
+- The grader is the author, not an independent legal expert.
 
 ## REST API (FastAPI + Docker)
 
@@ -208,10 +254,10 @@ Extraction similarity is a lexical measure. It can reveal missing words, but it 
 6. Retrieval evaluation: about 10 development questions and a separate, frozen set of 20–30 questions; Recall@k and MRR
 7. Compare dense retrieval with BM25-based hybrid retrieval on the development set; freeze the choice before final evaluation
 8. Generate source-grounded answers with validated citations and abstention
+9. Audit answer faithfulness, citation correctness, and abstentions
 
 **Planned:**
 
-9. Audit answer faithfulness, citation correctness, and abstentions
 10. Deliver the FastAPI service in Docker (API and tests done; Dockerfile written, image build to be verified)
 
-Reranking is optional and will only be considered after retrieval has been measured. The project is currently at the end of phase 8; the planned phases are not implemented yet.
+Reranking is optional and will only be considered after retrieval has been measured. The project is at the end of phase 9; only the Docker image build remains.

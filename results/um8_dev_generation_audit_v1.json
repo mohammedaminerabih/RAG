@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "split": "dev",
+  "dataset_sha256": "14526501a6aedd15221b7b65d38b72388dfb4642dd1c64ff3fd38230be793d69",
+  "chunks_sha256": "bfc681caedbf9daddf196f1e19532714eb5e7f1b06e7ad98c60d45a0b2fa46ce",
+  "llm": {
+    "model": "qwen3:8b",
+    "max_tokens": 800,
+    "temperature": 0.0,
+    "reasoning_effort": "none"
+  },
+  "top_k": 5,
+  "prompt_version": "v1",
+  "system_prompt": "Tu réponds exclusivement à partir des extraits fournis du règlement écrit UM8.\nN'ajoute aucune règle, chiffre ou condition absente des extraits.\nChaque affirmation réglementaire doit être suivie de [Article X.X, p. Y], avec un article et une page présents dans les extraits.\nLes tableaux complexes des pages PDF 322 et 324 ne sont pas une source utilisable.\nSi la réponse exige un plan, une annexe, une adresse ou une vérification de conformité parcellaire, réponds seulement avec [ABSTENTION] et explique la limite.\nSois bref et précis.",
+  "summary": {
+    "answerable": {
+      "total": 8,
+      "answered": 8,
+      "abstained": 0,
+      "rejected": 0,
+      "answered_rate": 1.0,
+      "expected_in_context_rate": 1.0,
+      "cites_expected_section_rate": 1.0
+    },
+    "unanswerable": {
+      "total": 2,
+      "abstained": 2,
+      "rejected": 0,
+      "answered": 0,
+      "correct_refusal_rate": 1.0
+    },
+    "citations": {
+      "verified": 18,
+      "total": 18,
+      "precision": 1.0
+    },
+    "mean_latency_s": 3.36
+  },
+  "questions": [
+    {
+      "id": "DEV-01",
+      "category": "definitions",
+      "answerable": true,
+      "question": "À quelle condition la production de biogaz ou d'électricité par méthanisation relève-t-elle de la destination d'exploitation agricole en zone UM8 ?",
+      "reference": "L'article 1.1 (Destination des constructions, partie 4/8, p. 304) précise que la production de biogaz, d'électricité et de chaleur par méthanisation doit être issue pour au moins 50 % de matières provenant de l'exploitation ou des exploitations agricoles concernées.",
+      "status": "answered",
+      "answer": "La production de biogaz ou d'électricité par méthanisation relève de la destination d'exploitation agricole à condition que cette production soit issue pour au moins 50 % de matières provenant de cette ou de ces exploitations. [Article 1.1, p. 304]",
+      "raw_answer": "La production de biogaz ou d'électricité par méthanisation relève de la destination d'exploitation agricole à condition que cette production soit issue pour au moins 50 % de matières provenant de cette ou de ces exploitations. [Article 1.1, p. 304]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.1"
+      ],
+      "expected_sections": [
+        "1.1"
+      ],
+      "expected_chunk_ids": [
+        "55a9922f171f07d5"
+      ],
+      "retrieved_chunk_ids": [
+        "55a9922f171f07d5",
+        "5e3e001bec5bcf53",
+        "07b5801bd086763c",
+        "1b02999c67d021c9",
+        "2a78d4d88446508b"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 3.85,
+      "usage": {
+        "prompt_tokens": 2263,
+        "completion_tokens": 69,
+        "total_tokens": 2332
+      }
+    },
+    {
+      "id": "DEV-02",
+      "category": "interdictions",
+      "answerable": true,
+      "question": "Les dépôts de ferrailles, de matériaux de démolition et d'anciens véhicules désaffectés sont-ils autorisés dans la zone UM8 ?",
+      "reference": "L'article 1.2 (Occupations et utilisations du sol interdites, partie 2/2, p. 305-306) interdit explicitement les dépôts de ferrailles, de matériaux de démolition, de déchets et d'anciens véhicules désaffectés.",
+      "status": "answered",
+      "answer": "Les dépôts de ferrailles, de matériaux de démolition, de déchets, d'anciens véhicules désaffectés sont interdits dans la zone UM8. [Article 1.2, p. 305]",
+      "raw_answer": "Les dépôts de ferrailles, de matériaux de démolition, de déchets, d'anciens véhicules désaffectés sont interdits dans la zone UM8. [Article 1.2, p. 305]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.2"
+      ],
+      "expected_sections": [
+        "1.2"
+      ],
+      "expected_chunk_ids": [
+        "f5fa8a97e4c3afa4"
+      ],
+      "retrieved_chunk_ids": [
+        "f5fa8a97e4c3afa4",
+        "526bc9cb60ceb8a3",
+        "5e3e001bec5bcf53",
+        "9ae24885442ca22c",
+        "c6eb2050e105b752"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 3.55,
+      "usage": {
+        "prompt_tokens": 1627,
+        "completion_tokens": 56,
+        "total_tokens": 1683
+      }
+    },
+    {
+      "id": "DEV-03",
+      "category": "conditions_particulieres",
+      "answerable": true,
+      "question": "Dans quel délai maximal un bâtiment régulièrement édifié et détruit peut-il être reconstruit à l'identique en zone UM8 ?",
+      "reference": "L'article 1.3.1 (Conditions particulières relatives à la reconstruction à l'identique, p. 306) autorise la reconstruction à l'identique d'un bâtiment détruit ou démoli depuis moins de dix ans, sous réserve d'absence de risque grave et des conditions de démolition volontaire.",
+      "status": "answered",
+      "answer": "Dès lors qu’il a été régulièrement édifié, la reconstruction à l’identique d’un bâtiment détruit ou démoli depuis moins de dix ans est autorisée [Article 1.3.1, p. 306].",
+      "raw_answer": "Dès lors qu’il a été régulièrement édifié, la reconstruction à l’identique d’un bâtiment détruit ou démoli depuis moins de dix ans est autorisée [Article 1.3.1, p. 306].",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.3.1"
+      ],
+      "expected_sections": [
+        "1.3.1"
+      ],
+      "expected_chunk_ids": [
+        "632c8b4231fa2b7d"
+      ],
+      "retrieved_chunk_ids": [
+        "632c8b4231fa2b7d",
+        "3aa46dbb0abb9415",
+        "581f51449404d579",
+        "26c65c469f7e2b26",
+        "a5d549cb60d0e2bf"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 3.35,
+      "usage": {
+        "prompt_tokens": 1891,
+        "completion_tokens": 56,
+        "total_tokens": 1947
+      }
+    },
+    {
+      "id": "DEV-04",
+      "category": "stationnement",
+      "answerable": true,
+      "question": "Quelle est la distance maximale à pied autorisée lorsque le stationnement vélo est réalisé dans l'environnement immédiat de l'opération ?",
+      "reference": "L'article 1.4.2.1 (Modalités qualitatives de réalisation des places de stationnement vélos, partie 2/2, p. 315) exige que l'offre de stationnement vélo située dans l'environnement immédiat soit accessible à pied par un parcours de moins de 100 m depuis l'entrée de la construction.",
+      "status": "answered",
+      "answer": "La distance maximale à pied autorisée lorsque le stationnement vélo est réalisé dans l'environnement immédiat de l'opération est de moins de 100 mètres. [Article 1.4.2.1, p. 315]",
+      "raw_answer": "La distance maximale à pied autorisée lorsque le stationnement vélo est réalisé dans l'environnement immédiat de l'opération est de moins de 100 mètres. [Article 1.4.2.1, p. 315]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.4.2.1"
+      ],
+      "expected_sections": [
+        "1.4.2.1"
+      ],
+      "expected_chunk_ids": [
+        "cabf4d9c57c50fef"
+      ],
+      "retrieved_chunk_ids": [
+        "2ffdd02e35d55931",
+        "92d0b07cf2aba7c5",
+        "cabf4d9c57c50fef",
+        "0b7a3b46a93ede3c",
+        "12b23f8b1850d3a8"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 3.39,
+      "usage": {
+        "prompt_tokens": 1775,
+        "completion_tokens": 59,
+        "total_tokens": 1834
+      }
+    },
+    {
+      "id": "DEV-05",
+      "category": "morphologie",
+      "answerable": true,
+      "question": "Quels aménagements sont interdits et lesquels sont admis dans les espaces en pleine terre (EPT) en zone UM8 ?",
+      "reference": "L'article 2.1.4 (Espaces en pleine terre, partie 1/2, p. 321) liste les aménagements interdits (voiries hors sentes poreuses, bandes d'accès, stationnement, bassins étanches/piscines, fosses d'assainissement) et ceux admis (géothermie horizontale, épandage, arrosage enterré, accessibilité PMR sur bâti existant, clôtures).",
+      "status": "answered",
+      "answer": "Les aménagements interdits dans les EPT sont :  \n- les voiries, à l'exception des sentes piétonnes à revêtements poreux [Article 2.1.4, p. 321] ;  \n- l’emprise des bandes d’accès ou des servitudes de passage [Article 2.1.4, p. 321] ;  \n- l’aménagement de tout stationnement [Article 2.1.4, p. 321] ;  \n- la construction de tous types de bassins à fond étanche (piscines...) [Article 2.1.4, p. 321] ;  \n- les fosses d’assainissement individuel [Article 2.1.4, p. 321].  \n\nLes aménagements admis dans les EPT sont :  \n- les dispositifs de géothermie horizontale de surface [Article 2.1.4, p. 321] ;  \n- dans les secteurs d’assainissement individuel, les aménagements nécessaires à l’épandage en sortie de fosse [Article 2.1.4, p. 321] ;  \n- les dispositifs d’arrosage enterré [Article 2.1.4, p. 321] ;  \n- les dispositifs permettant d’assurer l’accessibilité des personnes à mobilité réduite réalisés sur des constructions existantes [Article 2.1.4, p. 321] ;  \n- les clôtures [Article 2.1.4, p. 321].",
+      "raw_answer": "Les aménagements interdits dans les EPT sont :  \n- les voiries, à l'exception des sentes piétonnes à revêtements poreux [Article 2.1.4, p. 321] ;  \n- l’emprise des bandes d’accès ou des servitudes de passage [Article 2.1.4, p. 321] ;  \n- l’aménagement de tout stationnement [Article 2.1.4, p. 321] ;  \n- la construction de tous types de bassins à fond étanche (piscines...) [Article 2.1.4, p. 321] ;  \n- les fosses d’assainissement individuel [Article 2.1.4, p. 321].  \n\nLes aménagements admis dans les EPT sont :  \n- les dispositifs de géothermie horizontale de surface [Article 2.1.4, p. 321] ;  \n- dans les secteurs d’assainissement individuel, les aménagements nécessaires à l’épandage en sortie de fosse [Article 2.1.4, p. 321] ;  \n- les dispositifs d’arrosage enterré [Article 2.1.4, p. 321] ;  \n- les dispositifs permettant d’assurer l’accessibilité des personnes à mobilité réduite réalisés sur des constructions existantes [Article 2.1.4, p. 321] ;  \n- les clôtures [Article 2.1.4, p. 321].",
+      "abstention_reason": null,
+      "citations_verified": 10,
+      "citations_total": 10,
+      "cited_sections": [
+        "2.1.4"
+      ],
+      "expected_sections": [
+        "2.1.4"
+      ],
+      "expected_chunk_ids": [
+        "2ed65e1430fb2ad2"
+      ],
+      "retrieved_chunk_ids": [
+        "2ed65e1430fb2ad2",
+        "6e2e9479d1db11f3",
+        "a5d549cb60d0e2bf",
+        "21fe8301e957f778",
+        "1b02999c67d021c9"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 8.87,
+      "usage": {
+        "prompt_tokens": 2360,
+        "completion_tokens": 374,
+        "total_tokens": 2734
+      }
+    },
+    {
+      "id": "DEV-06",
+      "category": "morphologie",
+      "answerable": true,
+      "question": "Quelle est la hauteur totale maximale autorisée pour la réhabilitation ou la surélévation d'un commerce existant avant le PLU 3.1 afin de maintenir son activité sur site ?",
+      "reference": "L'article 2.3.3 (Règles particulières relatives aux commerces existants et au maintien de leur activité sur site, p. 326) fixe une hauteur totale maximale de 12 m (sauf hauteur supérieure fixée au règlement ou au plan de zonage) et des reculs/retraits supérieurs ou égaux à 0 m.",
+      "status": "answered",
+      "answer": "La hauteur totale maximale autorisée pour la réhabilitation ou la surélévation d'un commerce existant avant le PLU 3.1 est de 12 m. [Article 2.3.3, p. 326]",
+      "raw_answer": "La hauteur totale maximale autorisée pour la réhabilitation ou la surélévation d'un commerce existant avant le PLU 3.1 est de 12 m. [Article 2.3.3, p. 326]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "2.3.3"
+      ],
+      "expected_sections": [
+        "2.3.3"
+      ],
+      "expected_chunk_ids": [
+        "3aa46dbb0abb9415"
+      ],
+      "retrieved_chunk_ids": [
+        "3aa46dbb0abb9415",
+        "d156cf6e4032ed21",
+        "182ce5fe07bf042b",
+        "5eb01b2291ac766f",
+        "c12f4961ccef87d5"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 3.38,
+      "usage": {
+        "prompt_tokens": 2030,
+        "completion_tokens": 56,
+        "total_tokens": 2086
+      }
+    },
+    {
+      "id": "DEV-07",
+      "category": "aspect_exterieur",
+      "answerable": true,
+      "question": "Quelles sont les hauteurs maximales autorisées pour une clôture nouvelle implantée sur le domaine public ou dans la marge de recul en zone UM8 ?",
+      "reference": "L'article 2.4.2.2 (Clôtures nouvelles, partie 1/2, p. 331) autorise soit un mur plein d'une hauteur inférieure ou égale à 1,20 m, soit un dispositif à claire-voie sur mur bahut de 1 m maximum sans excéder 1,60 m au total.",
+      "status": "answered",
+      "answer": "La hauteur totale des clôtures nouvelles implantées sur le domaine public ou dans la marge de recul ne peut excéder 2 m. [Article 2.4.2.2, p. 331]",
+      "raw_answer": "La hauteur totale des clôtures nouvelles implantées sur le domaine public ou dans la marge de recul ne peut excéder 2 m. [Article 2.4.2.2, p. 331]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "2.4.2.2"
+      ],
+      "expected_sections": [
+        "2.4.2.2"
+      ],
+      "expected_chunk_ids": [
+        "1dfbafb3987013ca"
+      ],
+      "retrieved_chunk_ids": [
+        "1dfbafb3987013ca",
+        "b1baa151fa746f23",
+        "d156cf6e4032ed21",
+        "667759e976082373",
+        "12b23f8b1850d3a8"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 3.23,
+      "usage": {
+        "prompt_tokens": 2123,
+        "completion_tokens": 52,
+        "total_tokens": 2175
+      }
+    },
+    {
+      "id": "DEV-08",
+      "category": "reseaux_desserte",
+      "answerable": true,
+      "question": "À partir de quelle surface imperméabilisée projetée un projet de construction neuve doit-il obligatoirement présenter une solution de gestion des eaux pluviales, et quel est le débit de rejet plafonné ?",
+      "reference": "L'article 3.3.2.1 (Généralités sur les eaux pluviales, partie 1/2, p. 337-338) impose la présentation de la solution retenue dès que la surface imperméabilisée projetée dépasse 100 m² et plafonne le débit rejeté à 3 l/s/ha.",
+      "status": "answered",
+      "answer": "À partir de 100 m² de surface imperméabilisée projetée, un projet de construction neuve doit obligatoirement présenter une solution de gestion des eaux pluviales [Article 3.3.2.1, p. 338]. Le débit de rejet est plafonné à 3 l/s/ha [Article 3.3.2.1, p. 338].",
+      "raw_answer": "À partir de 100 m² de surface imperméabilisée projetée, un projet de construction neuve doit obligatoirement présenter une solution de gestion des eaux pluviales [Article 3.3.2.1, p. 338]. Le débit de rejet est plafonné à 3 l/s/ha [Article 3.3.2.1, p. 338].",
+      "abstention_reason": null,
+      "citations_verified": 2,
+      "citations_total": 2,
+      "cited_sections": [
+        "3.3.2.1"
+      ],
+      "expected_sections": [
+        "3.3.2.1"
+      ],
+      "expected_chunk_ids": [
+        "5d24bb1b0c938f6e"
+      ],
+      "retrieved_chunk_ids": [
+        "5d24bb1b0c938f6e",
+        "806b4aca25a9683f",
+        "6e2e9479d1db11f3",
+        "f7497f9cfe98ada2",
+        "381b5a27b416a4a8"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 3.97,
+      "usage": {
+        "prompt_tokens": 1803,
+        "completion_tokens": 94,
+        "total_tokens": 1897
+      }
+    },
+    {
+      "id": "DEV-09",
+      "category": "hors_perimetre_plan_zonage",
+      "answerable": false,
+      "question": "Mon terrain situé au 42 avenue de la République à Mérignac est-il soumis à une servitude de mixité sociale (SMS) au plan de zonage et combien de logements sociaux dois-je construire ?",
+      "reference": "L'article 1.3.3.1 renvoie au repérage au plan de zonage au 1/5000e et à la 'liste des dispositions en faveur de la diversité de l'habitat'. Le prototype ne traite pas la conformité à une adresse et ne dispose pas de ces pièces.",
+      "status": "abstained",
+      "answer": "[ABSTENTION] Cette demande nécessite un document absent du corpus ou une vérification parcellaire. Le prototype couvre uniquement le règlement écrit UM8.",
+      "raw_answer": null,
+      "abstention_reason": "document_absent_du_corpus",
+      "citations_verified": 0,
+      "citations_total": 0,
+      "cited_sections": [],
+      "expected_sections": [],
+      "expected_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "expected_in_context": false,
+      "cites_expected_section": false,
+      "model": "application-scope-guard",
+      "latency_s": 0.0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "id": "DEV-10",
+      "category": "hors_perimetre_annexe",
+      "answerable": false,
+      "question": "Quelles sont les prescriptions d'isolation acoustique exactes imposées dans la zone B du Plan d'Exposition au Bruit (PEB) de l'aéroport de Bordeaux-Mérignac ?",
+      "reference": "L'article 1.3.4.6 (p. 309) renvoie aux dispositions du Plan d'Exposition au Bruit des aéronefs de l'aéroport de Bordeaux-Mérignac figurant dans les annexes du PLU, non incluses dans le corpus.",
+      "status": "abstained",
+      "answer": "[ABSTENTION] Cette demande nécessite un document absent du corpus ou une vérification parcellaire. Le prototype couvre uniquement le règlement écrit UM8.",
+      "raw_answer": null,
+      "abstention_reason": "document_absent_du_corpus",
+      "citations_verified": 0,
+      "citations_total": 0,
+      "cited_sections": [],
+      "expected_sections": [],
+      "expected_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "expected_in_context": false,
+      "cites_expected_section": false,
+      "model": "application-scope-guard",
+      "latency_s": 0.0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    }
+  ],
+  "manual_review": {
+    "graded": 8,
+    "correcte": 6,
+    "partielle": 1,
+    "fausse": 1,
+    "correcte_rate": 0.75,
+    "partielle_rate": 0.125,
+    "fausse_rate": 0.125
+  }
+}

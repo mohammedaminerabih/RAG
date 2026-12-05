@@ -1,0 +1,9 @@
+id,grade,comment
+DEV-01,correcte,Condition du seuil d'au moins 50 % correctement restituée.
+DEV-02,correcte,Interdiction confirmée conformément à l'article 1.2.
+DEV-03,correcte,"Délai de moins de dix ans exact ; ne rappelle pas les réserves (risque grave, démolition volontaire)."
+DEV-04,correcte,Distance maximale de moins de 100 m exacte (précision « depuis l'entrée de la construction » non reprise).
+DEV-05,correcte,Les 5 aménagements interdits et les 5 admis sont exhaustivement listés avec citations.
+DEV-06,partielle,"Hauteur de 12 m exacte, mais omet l'exception « sauf hauteur supérieure fixée au présent règlement ou au plan de zonage »."
+DEV-07,fausse,"Confond la règle des limites séparatives (2 m au-delà de 3 m de recul) avec celle du domaine public / marge de recul (1,20 m mur plein ou 1,60 m claire-voie sur mur bahut <= 1 m)."
+DEV-08,correcte,"Les deux valeurs clés sont exactes (100 m², 3 l/s/ha) ; nuances mineures : le texte dit « supérieure à 100 m² » et le plafond s'applique en cas de rejet au caniveau, fossé ou collecteur."

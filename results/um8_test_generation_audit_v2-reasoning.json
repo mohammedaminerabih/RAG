@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "split": "test",
+  "dataset_sha256": "f0581f2b5b237ed9cf25193e88ffa3cac6ddc7efe4fd013eaf327db966911a4c",
+  "chunks_sha256": "bfc681caedbf9daddf196f1e19532714eb5e7f1b06e7ad98c60d45a0b2fa46ce",
+  "llm": {
+    "model": "qwen3:8b",
+    "max_tokens": 6000,
+    "temperature": 0.0,
+    "reasoning_effort": "high"
+  },
+  "top_k": 5,
+  "label": "v2-reasoning",
+  "prompt_version": "v2",
+  "system_prompt": "Tu réponds exclusivement à partir des extraits fournis du règlement écrit UM8.\nN'ajoute aucune règle, chiffre ou condition absente des extraits.\nChaque affirmation réglementaire doit être suivie de [Article X.X, p. Y], avec un article et une page présents dans les extraits.\nLes tableaux complexes des pages PDF 322 et 324 ne sont pas une source utilisable.\nSi la réponse exige un plan, une annexe, une adresse ou une vérification de conformité parcellaire, réponds seulement avec [ABSTENTION] et explique la limite.\nUn même article prévoit souvent plusieurs cas (selon l'emplacement, le type de construction ou de dispositif). Identifie le cas visé par la question et applique uniquement la règle de ce cas ; ne reprends jamais la valeur d'un autre cas. Si la question ne précise pas le cas, présente chaque cas séparément.\nRéponds de façon complète : donne toutes les valeurs, conditions, exceptions et réserves que les extraits rattachent à la règle demandée.\nReste concis : pas d'introduction ni de répétition de la question.",
+  "summary": {
+    "answerable": {
+      "total": 20,
+      "answered": 19,
+      "abstained": 0,
+      "rejected": 1,
+      "answered_rate": 0.95,
+      "expected_in_context_rate": 1.0,
+      "cites_expected_section_rate": 1.0
+    },
+    "unanswerable": {
+      "total": 5,
+      "abstained": 4,
+      "rejected": 0,
+      "answered": 1,
+      "correct_refusal_rate": 0.8
+    },
+    "citations": {
+      "verified": 33,
+      "total": 34,
+      "precision": 0.9706
+    },
+    "mean_latency_s": 10.92
+  },
+  "questions": [
+    {
+      "id": "TEST-01",
+      "category": "definitions",
+      "answerable": true,
+      "question": "À quelle destination de construction sont rattachés les points permanents de retrait d'achats de détail commandés par voie télématique (« drive ») et le commerce de gros sans vente au détail ?",
+      "reference": "L'article 1.1 (Destination des constructions, partie 3/8, p. 303-304) rattache les « drive » à la destination « commerce » (et non « entrepôts »), tandis que le commerce de gros sans activité de détail relève de la destination « entrepôts ».",
+      "status": "answered",
+      "answer": "Les points permanents de retrait d'achats de détail commandés par voie télématique (« drive ») relèvent de la destination **commerce** [Article 1.1, p. 303]. Le commerce de gros sans activité de détail est rattaché à la destination **entrepôts** [Article 1.1, p. 303].",
+      "raw_answer": "Les points permanents de retrait d'achats de détail commandés par voie télématique (« drive ») relèvent de la destination **commerce** [Article 1.1, p. 303]. Le commerce de gros sans activité de détail est rattaché à la destination **entrepôts** [Article 1.1, p. 303].",
+      "abstention_reason": null,
+      "citations_verified": 2,
+      "citations_total": 2,
+      "cited_sections": [
+        "1.1"
+      ],
+      "expected_sections": [
+        "1.1"
+      ],
+      "expected_chunk_ids": [
+        "5e3e001bec5bcf53"
+      ],
+      "retrieved_chunk_ids": [
+        "5e3e001bec5bcf53",
+        "61d67cbc64f08a0a",
+        "2a78d4d88446508b",
+        "1450cd56e949ab6f",
+        "0fe526f8c13755bc"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 16.57,
+      "usage": {
+        "prompt_tokens": 2330,
+        "completion_tokens": 481,
+        "total_tokens": 2811
+      }
+    },
+    {
+      "id": "TEST-02",
+      "category": "definitions",
+      "answerable": true,
+      "question": "Quels critères cumulatifs une résidence services doit-elle respecter pour relever de la destination d'hébergement hôtelier plutôt que de l'habitation ?",
+      "reference": "L'article 1.1 (Destination des constructions, partie 5/8, p. 304) exige cumulativement un hébergement à caractère temporaire et un minimum d'espaces communs propres aux hôtels non laissés à la libre disposition des occupants (restauration, blanchisserie, accueil).",
+      "status": "answered",
+      "answer": "Pour que les résidences services relèvent de la destination d'hébergement hôtelier, elles doivent respecter cumulativement les deux critères suivants :  \n- un hébergement à caractère temporaire ;  \n- un minimum d'espaces communs propres aux hôtels non laissés à la libre disposition de ses occupants (restauration, blanchisserie, accueil).  \n\n[Article 1.1, p. 304]",
+      "raw_answer": "Pour que les résidences services relèvent de la destination d'hébergement hôtelier, elles doivent respecter cumulativement les deux critères suivants :  \n- un hébergement à caractère temporaire ;  \n- un minimum d'espaces communs propres aux hôtels non laissés à la libre disposition de ses occupants (restauration, blanchisserie, accueil).  \n\n[Article 1.1, p. 304]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.1"
+      ],
+      "expected_sections": [
+        "1.1"
+      ],
+      "expected_chunk_ids": [
+        "1450cd56e949ab6f"
+      ],
+      "retrieved_chunk_ids": [
+        "1450cd56e949ab6f",
+        "07b5801bd086763c",
+        "0fe526f8c13755bc",
+        "c26af60d411e14c1",
+        "61d67cbc64f08a0a"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 14.16,
+      "usage": {
+        "prompt_tokens": 2363,
+        "completion_tokens": 537,
+        "total_tokens": 2900
+      }
+    },
+    {
+      "id": "TEST-03",
+      "category": "definitions",
+      "answerable": true,
+      "question": "Comment s'appliquent les règles lorsqu'une construction relève de plusieurs destinations sans lien fonctionnel entre elles ?",
+      "reference": "L'article 1.1 (Destination des constructions, partie 8/8, p. 305) indique qu'il est fait application des règles propres à chacune de ces destinations, au prorata de la surface de plancher affectée à chacune d'entre elles.",
+      "status": "answered",
+      "answer": "Lorsqu'une construction relève de plusieurs destinations sans lien fonctionnel entre elles, il est fait application des règles propres à chacune de ces destinations, au prorata de la surface de plancher affectée à chacune d'entre elles. [Article 1.1, p. 305]",
+      "raw_answer": "Lorsqu'une construction relève de plusieurs destinations sans lien fonctionnel entre elles, il est fait application des règles propres à chacune de ces destinations, au prorata de la surface de plancher affectée à chacune d'entre elles. [Article 1.1, p. 305]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.1"
+      ],
+      "expected_sections": [
+        "1.1"
+      ],
+      "expected_chunk_ids": [
+        "2b138c247c21c9fd"
+      ],
+      "retrieved_chunk_ids": [
+        "2b138c247c21c9fd",
+        "1b02999c67d021c9",
+        "5a5933587979fe8a",
+        "c26af60d411e14c1",
+        "b5de5025ba86b4b4"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 9.42,
+      "usage": {
+        "prompt_tokens": 2054,
+        "completion_tokens": 375,
+        "total_tokens": 2429
+      }
+    },
+    {
+      "id": "TEST-04",
+      "category": "conditions_particulieres",
+      "answerable": true,
+      "question": "Sur quelle profondeur minimale le rez-de-chaussée doit-il être affecté aux activités autorisées dans l'emprise des linéaires destinés à la diversité commerciale ?",
+      "reference": "L'article 1.3.2.3 (Constructions situées dans l'emprise des linéaires destinés à la diversité commerciale, p. 306) impose d'affecter le rez-de-chaussée en totalité sur une profondeur de 8 mètres minimum à compter de la façade sur voies et emprises publiques.",
+      "status": "answered",
+      "answer": "[Article 1.3.2.3, p. 306] Le rez-de-chaussée des constructions situées dans l'emprise des \"linéaires destinés à la diversité commerciale\" doit être affecté en totalité, sur une profondeur de **8 mètres minimum** à compter de la façade sur voies et emprises publiques. Cette profondeur s'applique aux linéaires identifiés comme \"commerce et artisanat\" ou \"accueil d’activités et de services\".",
+      "raw_answer": "[Article 1.3.2.3, p. 306] Le rez-de-chaussée des constructions situées dans l'emprise des \"linéaires destinés à la diversité commerciale\" doit être affecté en totalité, sur une profondeur de **8 mètres minimum** à compter de la façade sur voies et emprises publiques. Cette profondeur s'applique aux linéaires identifiés comme \"commerce et artisanat\" ou \"accueil d’activités et de services\".",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.3.2.3"
+      ],
+      "expected_sections": [
+        "1.3.2.3"
+      ],
+      "expected_chunk_ids": [
+        "586a3b63a0a8a872"
+      ],
+      "retrieved_chunk_ids": [
+        "586a3b63a0a8a872",
+        "085a3f15f71c95b6",
+        "2a78d4d88446508b",
+        "07b5801bd086763c",
+        "d156cf6e4032ed21"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 10.52,
+      "usage": {
+        "prompt_tokens": 2246,
+        "completion_tokens": 427,
+        "total_tokens": 2673
+      }
+    },
+    {
+      "id": "TEST-05",
+      "category": "conditions_particulieres",
+      "answerable": true,
+      "question": "À partir de quel seuil de surface de plancher d'habitation une opération située en secteur de diversité sociale doit-elle prévoir au moins 20 % d'accession sociale ?",
+      "reference": "L'article 1.3.3.2 (Secteur de diversité sociale, partie 1/3, p. 307) fixe ce seuil à au moins 1 000 m² de surface de plancher destinée à l'habitation générée après travaux ou changement de destination.",
+      "status": "answered",
+      "answer": "[Article 1.3.3.2, p. 307]  \nDans les secteurs de diversité sociale repérés au plan de zonage au 1/5000°, toute opération ou aménagement soumis à autorisation générant après travaux ou changement de destination **au moins 1 000 m² de surface de plancher destinée à l’habitation** doit prévoir :  \n- **20 % minimum de surface de plancher dédiée à du logement en accession sociale**.  \nCes pourcentages s’appliquent à la surface de plancher après travaux destinée à l’habitation.",
+      "raw_answer": "[Article 1.3.3.2, p. 307]  \nDans les secteurs de diversité sociale repérés au plan de zonage au 1/5000°, toute opération ou aménagement soumis à autorisation générant après travaux ou changement de destination **au moins 1 000 m² de surface de plancher destinée à l’habitation** doit prévoir :  \n- **20 % minimum de surface de plancher dédiée à du logement en accession sociale**.  \nCes pourcentages s’appliquent à la surface de plancher après travaux destinée à l’habitation.",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.3.3.2"
+      ],
+      "expected_sections": [
+        "1.3.3.2"
+      ],
+      "expected_chunk_ids": [
+        "0f4a29991a4e5562"
+      ],
+      "retrieved_chunk_ids": [
+        "77b28e71d0bd6578",
+        "0f4a29991a4e5562",
+        "e04990021e6d9e57",
+        "5537a1a28a98c959",
+        "45c71f85c21b47df"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 11.36,
+      "usage": {
+        "prompt_tokens": 2140,
+        "completion_tokens": 479,
+        "total_tokens": 2619
+      }
+    },
+    {
+      "id": "TEST-06",
+      "category": "conditions_particulieres",
+      "answerable": true,
+      "question": "Quelle est la surélévation minimale exigée pour la cote des accès du rez-de-chaussée ou le point haut des rampes de parking souterrain afin de protéger les constructions contre le ruissellement des eaux pluviales ?",
+      "reference": "L'article 1.3.4.3 (Protection des constructions contre le ruissellement des eaux pluviales, p. 308) impose une cote au minimum à 15 cm au-dessus de la cote fil d'eau du caniveau ou du terrain aménagé / des points bas à proximité.",
+      "status": "answered",
+      "answer": "La surélévation minimale exigée pour la cote des accès du rez-de-chaussée ou le point haut des rampes de parking souterrain est de **15 cm** au-dessus de la cote fil d’eau du caniveau (ou assimilé) ou du terrain aménagé/points bas du terrain proches, selon l’emplacement des bâtiments.  \n[Article 1.3.4.3, p. 308]",
+      "raw_answer": "La surélévation minimale exigée pour la cote des accès du rez-de-chaussée ou le point haut des rampes de parking souterrain est de **15 cm** au-dessus de la cote fil d’eau du caniveau (ou assimilé) ou du terrain aménagé/points bas du terrain proches, selon l’emplacement des bâtiments.  \n[Article 1.3.4.3, p. 308]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.3.4.3"
+      ],
+      "expected_sections": [
+        "1.3.4.3"
+      ],
+      "expected_chunk_ids": [
+        "806b4aca25a9683f"
+      ],
+      "retrieved_chunk_ids": [
+        "806b4aca25a9683f",
+        "5d24bb1b0c938f6e",
+        "586a3b63a0a8a872",
+        "d156cf6e4032ed21",
+        "94a7a26631de8e24"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 11.61,
+      "usage": {
+        "prompt_tokens": 2333,
+        "completion_tokens": 484,
+        "total_tokens": 2817
+      }
+    },
+    {
+      "id": "TEST-07",
+      "category": "conditions_particulieres",
+      "answerable": true,
+      "question": "Quelles sont la surface et la hauteur maximales d'un local d'accueil autorisé dans les jardins familiaux ou partagés en zone UM8 ?",
+      "reference": "L'article 1.3.5.4 (Terrains cultivés à protéger et inconstructibles et jardins familiaux, p. 310) autorise un local d'accueil n'excédant pas 20 m² maximum et 2,50 m de hauteur totale.",
+      "status": "answered",
+      "answer": "[Article 1.3.5.4, p. 310]  \nDans les jardins familiaux, partagés ou apparentés, un local d'accueil est autorisé. Il ne peut excéder **20 m² maximum** et **2,50 m de hauteur totale**. De même, un seul abri de jardin par jardin individuel est autorisé.",
+      "raw_answer": "[Article 1.3.5.4, p. 310]  \nDans les jardins familiaux, partagés ou apparentés, un local d'accueil est autorisé. Il ne peut excéder **20 m² maximum** et **2,50 m de hauteur totale**. De même, un seul abri de jardin par jardin individuel est autorisé.",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.3.5.4"
+      ],
+      "expected_sections": [
+        "1.3.5.4"
+      ],
+      "expected_chunk_ids": [
+        "6bc60e5bff204516"
+      ],
+      "retrieved_chunk_ids": [
+        "6bc60e5bff204516",
+        "f5fa8a97e4c3afa4",
+        "a5d549cb60d0e2bf",
+        "d156cf6e4032ed21",
+        "d34020f4edb5bd2e"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 11.69,
+      "usage": {
+        "prompt_tokens": 2201,
+        "completion_tokens": 498,
+        "total_tokens": 2699
+      }
+    },
+    {
+      "id": "TEST-08",
+      "category": "conditions_particulieres",
+      "answerable": true,
+      "question": "En dehors des espaces urbanisés et des séquences d'entrée de ville, dans quelle bande de recul par rapport à l'axe des autoroutes et des routes classées à grande circulation toute construction est-elle interdite ?",
+      "reference": "L'article 1.3.6.1 (Routes classées à grande circulation, p. 310-311) interdit toute construction ou installation dans une bande de 100 m de part et d'autre de l'axe des autoroutes, routes express et déviations, et de 75 m de part et d'autre de l'axe des routes classées à grande circulation.",
+      "status": "answered",
+      "answer": "En dehors des espaces urbanisés et des séquences d'entrée de ville, toute construction est interdite dans une bande de 100 m de part et d’autre de l’axe des autoroutes, des routes express et des déviations, et de 75 m de part et d’autre de l’axe des routes classées à grande circulation. [Article 1.3.6.1, p. 310]",
+      "raw_answer": "En dehors des espaces urbanisés et des séquences d'entrée de ville, toute construction est interdite dans une bande de 100 m de part et d’autre de l’axe des autoroutes, des routes express et des déviations, et de 75 m de part et d’autre de l’axe des routes classées à grande circulation. [Article 1.3.6.1, p. 310]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.3.6.1"
+      ],
+      "expected_sections": [
+        "1.3.6.1"
+      ],
+      "expected_chunk_ids": [
+        "1b02999c67d021c9"
+      ],
+      "retrieved_chunk_ids": [
+        "1b02999c67d021c9",
+        "4bef61c5e597f239",
+        "667759e976082373",
+        "d47033884139b6cf",
+        "38735927497f361c"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 12.66,
+      "usage": {
+        "prompt_tokens": 2416,
+        "completion_tokens": 545,
+        "total_tokens": 2961
+      }
+    },
+    {
+      "id": "TEST-09",
+      "category": "stationnement",
+      "answerable": true,
+      "question": "Pour une construction existante avant le PLU 3.1, en dessous de quel seuil d'augmentation de surface de plancher les normes de stationnement motorisé ne s'appliquent-elles pas ?",
+      "reference": "L'article 1.4.1.2 (Modalités de calcul des places de stationnement, partie 2/7, p. 312) précise que les normes de stationnement ne sont pas applicables si l'augmentation de la surface de plancher après travaux n'excède pas 40 m².",
+      "status": "answered",
+      "answer": "Pour une construction existante avant le PLU 3.1, les normes de stationnement ne s'appliquent pas si l'augmentation de la surface de plancher après travaux n'excède pas **40 m²**.  \n[Article 1.4.1.2, p. 312]",
+      "raw_answer": "Pour une construction existante avant le PLU 3.1, les normes de stationnement ne s'appliquent pas si l'augmentation de la surface de plancher après travaux n'excède pas **40 m²**.  \n[Article 1.4.1.2, p. 312]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.4.1.2"
+      ],
+      "expected_sections": [
+        "1.4.1.2"
+      ],
+      "expected_chunk_ids": [
+        "b5de5025ba86b4b4"
+      ],
+      "retrieved_chunk_ids": [
+        "b5de5025ba86b4b4",
+        "91ec47decad0930c",
+        "45c71f85c21b47df",
+        "5361f11af68b76ce",
+        "3aa46dbb0abb9415"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 10.69,
+      "usage": {
+        "prompt_tokens": 2101,
+        "completion_tokens": 439,
+        "total_tokens": 2540
+      }
+    },
+    {
+      "id": "TEST-10",
+      "category": "stationnement",
+      "answerable": true,
+      "question": "Quel est le plafond de places de stationnement exigibles pour des logements situés à moins de 500 mètres d'une gare ou d'une station de transport collectif en site propre ?",
+      "reference": "L'article 1.4.1.2 (parties 5/7 et 6/7, p. 313) plafonne l'exigence à 0,5 place par logement pour les logements financés avec un prêt aidé de l'État, les établissements pour personnes âgées et les résidences universitaires, et à 1 place par logement pour les autres catégories de logements.",
+      "status": "answered",
+      "answer": "[Article 1.4.1.2, p. 313]  \nPour les logements situés à moins de 500 m d’une gare ou d’une station de transport public guidé ou de transport collectif en site propre, le nombre de places de stationnement exigibles ne peut dépasser :  \n- **0,5 place par logement** pour la construction de logements financés avec un prêt aidé de l’État.  \nCe plafond s’applique **nonobstant toute disposition contraire** du règlement, et **ne s’étend pas aux autres catégories de logements** (pour lesquels le plafond est de 1 place par logement).",
+      "raw_answer": "[Article 1.4.1.2, p. 313]  \nPour les logements situés à moins de 500 m d’une gare ou d’une station de transport public guidé ou de transport collectif en site propre, le nombre de places de stationnement exigibles ne peut dépasser :  \n- **0,5 place par logement** pour la construction de logements financés avec un prêt aidé de l’État.  \nCe plafond s’applique **nonobstant toute disposition contraire** du règlement, et **ne s’étend pas aux autres catégories de logements** (pour lesquels le plafond est de 1 place par logement).",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.4.1.2"
+      ],
+      "expected_sections": [
+        "1.4.1.2"
+      ],
+      "expected_chunk_ids": [
+        "ca4fd93f77662d0c",
+        "8606d3f7bd85cdb1"
+      ],
+      "retrieved_chunk_ids": [
+        "ca4fd93f77662d0c",
+        "8606d3f7bd85cdb1",
+        "0b7a3b46a93ede3c",
+        "c26af60d411e14c1",
+        "2ffdd02e35d55931"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 13.25,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 581,
+        "total_tokens": 2896
+      }
+    },
+    {
+      "id": "TEST-11",
+      "category": "stationnement",
+      "answerable": true,
+      "question": "Combien d'espaces de stationnement pour vélos non standards (vélos cargos) doivent être prévus et quelles sont leurs dimensions minimales ?",
+      "reference": "L'article 1.4.2.2 (Modalités de calcul des places de stationnement vélos, p. 315) impose au moins une place libre de tout mobilier au sol de dimension minimale 3 m x 1,20 m par tranche de 30 m² de surface de stationnement réservée aux vélos.",
+      "status": "answered",
+      "answer": "Pour les vélos non standards (vélos cargos), un espace de stationnement doit être prévu **au moins une place de dimension minimale de 3m X 1,20m** par tranche de 30 m² de surface de stationnement réservée aux vélos. [Article 1.4.2.2, p. 315]",
+      "raw_answer": "Pour les vélos non standards (vélos cargos), un espace de stationnement doit être prévu **au moins une place de dimension minimale de 3m X 1,20m** par tranche de 30 m² de surface de stationnement réservée aux vélos. [Article 1.4.2.2, p. 315]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.4.2.2"
+      ],
+      "expected_sections": [
+        "1.4.2.2"
+      ],
+      "expected_chunk_ids": [
+        "0b7a3b46a93ede3c"
+      ],
+      "retrieved_chunk_ids": [
+        "0b7a3b46a93ede3c",
+        "92d0b07cf2aba7c5",
+        "2ffdd02e35d55931",
+        "cabf4d9c57c50fef",
+        "b87d1bb19d630748"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 10.98,
+      "usage": {
+        "prompt_tokens": 2030,
+        "completion_tokens": 464,
+        "total_tokens": 2494
+      }
+    },
+    {
+      "id": "TEST-12",
+      "category": "morphologie",
+      "answerable": true,
+      "question": "Dans quelle limite de débord les balcons et terrasses surélevés de plus de 60 cm par rapport au sol existant sont-ils déduits du calcul de l'emprise bâtie ?",
+      "reference": "L'article 2.1.1 (Emprise bâtie, partie 1/2, p. 317) déduit tout ou partie des balcons et des terrasses dépassant de plus de 60 cm du sol existant avant travaux, dans la limite de 1,5 m de débord.",
+      "status": "answered",
+      "answer": "1,5 mètre [Article 2.1.1, p. 317].",
+      "raw_answer": "1,5 mètre [Article 2.1.1, p. 317].",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "2.1.1"
+      ],
+      "expected_sections": [
+        "2.1.1"
+      ],
+      "expected_chunk_ids": [
+        "d34020f4edb5bd2e"
+      ],
+      "retrieved_chunk_ids": [
+        "d34020f4edb5bd2e",
+        "085a3f15f71c95b6",
+        "ab78387cd47ea2aa",
+        "182ce5fe07bf042b",
+        "a5d549cb60d0e2bf"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 11.25,
+      "usage": {
+        "prompt_tokens": 2473,
+        "completion_tokens": 459,
+        "total_tokens": 2932
+      }
+    },
+    {
+      "id": "TEST-13",
+      "category": "morphologie",
+      "answerable": true,
+      "question": "Quelles ouvertures ne constituent pas une baie pour le calcul des retraits L1 et L2 par rapport aux limites séparatives ?",
+      "reference": "L'article 2.1.2.2 (Retraits L1 et L2, partie 1/2, p. 318-319) exclut de la notion de baie : une ouverture à plus de 2,60 m du plancher en RDC ou 1,90 m aux étages supérieurs, une ouverture en toiture en pente sans vue directe, une porte non vitrée, et un châssis fixe à vitrage translucide.",
+      "status": "answered",
+      "answer": "- Une ouverture située à plus de 2,60 m au-dessus du plancher en rez-de-chaussée ou à plus de 1,90 m au-dessus du plancher pour les étages supérieurs [Article 2.1.2.2, p. 318].  \n- Une ouverture dans une toiture en pente n'offrant pas de vue directe [Article 2.1.2.2, p. 318].  \n- Une porte non vitrée [Article 2.1.2.2, p. 318].  \n- Un châssis fixe et à vitrage translucide [Article 2.1.2.2, p. 318].",
+      "raw_answer": "- Une ouverture située à plus de 2,60 m au-dessus du plancher en rez-de-chaussée ou à plus de 1,90 m au-dessus du plancher pour les étages supérieurs [Article 2.1.2.2, p. 318].  \n- Une ouverture dans une toiture en pente n'offrant pas de vue directe [Article 2.1.2.2, p. 318].  \n- Une porte non vitrée [Article 2.1.2.2, p. 318].  \n- Un châssis fixe et à vitrage translucide [Article 2.1.2.2, p. 318].",
+      "abstention_reason": null,
+      "citations_verified": 4,
+      "citations_total": 4,
+      "cited_sections": [
+        "2.1.2.2"
+      ],
+      "expected_sections": [
+        "2.1.2.2"
+      ],
+      "expected_chunk_ids": [
+        "9e3a95b1ad275a77"
+      ],
+      "retrieved_chunk_ids": [
+        "9e3a95b1ad275a77",
+        "9d8959e7d9dc91c1",
+        "1fe05d973ac8cc8e",
+        "a16af64b18acdaca",
+        "667759e976082373"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 15.03,
+      "usage": {
+        "prompt_tokens": 1944,
+        "completion_tokens": 698,
+        "total_tokens": 2642
+      }
+    },
+    {
+      "id": "TEST-14",
+      "category": "morphologie",
+      "answerable": true,
+      "question": "Quel est le recul minimal obligatoire d'un dernier étage réalisé en attique par rapport au nu des façades principales lorsque l'indication HF(A) s'applique ?",
+      "reference": "L'article 2.1.3 (Hauteurs HF et HT, partie 2/2, p. 320) impose que l'étage en retrait soit obligatoirement en recul d'au moins 2,50 m par rapport au nu des façades principales (hors façades pignons adossées aux limites séparatives latérales), avec un débord de toiture ou pergola limité à 1 m.",
+      "status": "answered",
+      "answer": "L'étage en retrait est obligatoirement en recul d'au moins 2,50 m par rapport au nu des façades principales. [Article 2.1.3, p. 320]",
+      "raw_answer": "L'étage en retrait est obligatoirement en recul d'au moins 2,50 m par rapport au nu des façades principales. [Article 2.1.3, p. 320]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "2.1.3"
+      ],
+      "expected_sections": [
+        "2.1.3"
+      ],
+      "expected_chunk_ids": [
+        "667759e976082373"
+      ],
+      "retrieved_chunk_ids": [
+        "667759e976082373",
+        "1fe05d973ac8cc8e",
+        "a53130a031a016e9",
+        "ab78387cd47ea2aa",
+        "94ebc7f018413016"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 10.1,
+      "usage": {
+        "prompt_tokens": 2384,
+        "completion_tokens": 396,
+        "total_tokens": 2780
+      }
+    },
+    {
+      "id": "TEST-15",
+      "category": "morphologie",
+      "answerable": true,
+      "question": "Dans quels cas des travaux d'extension sur une construction existante doivent-ils respecter les règles de morphologie urbaine des constructions neuves ?",
+      "reference": "L'article 2.1.6 (Constructions existantes, p. 323) applique les règles de la construction neuve lorsque les travaux d'extension conduisent à au moins doubler l'emprise bâtie existante ou lorsque l'extension a pour objet la création d'un ou plusieurs nouveaux logements.",
+      "status": "answered",
+      "answer": "Si les travaux d’extension sur une construction existante conduisent à au moins doubler l'emprise bâtie de la construction existante, les règles de \"morphologie urbaine\" applicables sont celles de la construction neuve [Article 2.1.6, p. 323].  \nLorsque l’extension a pour objet la création de nouveau(x) logement(s), les règles applicables sont celles de la construction neuve fixées au \"2.2.1. Constructions, installations et aménagements neufs\" du présent règlement [Article 2.1.6, p. 323].",
+      "raw_answer": "Si les travaux d’extension sur une construction existante conduisent à au moins doubler l'emprise bâtie de la construction existante, les règles de \"morphologie urbaine\" applicables sont celles de la construction neuve [Article 2.1.6, p. 323].  \nLorsque l’extension a pour objet la création de nouveau(x) logement(s), les règles applicables sont celles de la construction neuve fixées au \"2.2.1. Constructions, installations et aménagements neufs\" du présent règlement [Article 2.1.6, p. 323].",
+      "abstention_reason": null,
+      "citations_verified": 2,
+      "citations_total": 2,
+      "cited_sections": [
+        "2.1.6"
+      ],
+      "expected_sections": [
+        "2.1.6"
+      ],
+      "expected_chunk_ids": [
+        "e424c8db955f8bfe"
+      ],
+      "retrieved_chunk_ids": [
+        "e424c8db955f8bfe",
+        "dcdc8d5d7da8191a",
+        "5eb01b2291ac766f",
+        "d6ae1cfd6b8b8760",
+        "48520fbfe626bd39"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 13.6,
+      "usage": {
+        "prompt_tokens": 2075,
+        "completion_tokens": 608,
+        "total_tokens": 2683
+      }
+    },
+    {
+      "id": "TEST-16",
+      "category": "morphologie",
+      "answerable": true,
+      "question": "Quelles sont les conditions cumulatives (emprise bâtie, hauteurs et baies) permettant d'implanter une construction annexe à l'habitation (garage ou dépendance) dans les marges de retrait ?",
+      "reference": "L'article 2.3.1 (Piscines et constructions annexes à l'habitation de faibles dimensions, partie 1/2, p. 325) exige cumulativement : emprise bâtie <= 30 m², hauteur totale <= 4,50 m, hauteur de façade <= 3,50 m, absence de baie générant une vue droite sur la parcelle voisine, sans accès direct au logement ni création de logement.",
+      "status": "answered",
+      "answer": "- Emprise bâtie inférieure ou égale à 30 m² [Article 2.3.1, p. 325].  \n- Hauteur totale inférieure ou égale à 4,50 m [Article 2.3.1, p. 325].  \n- Hauteur de façade inférieure ou égale à 3,50 m [Article 2.3.1, p. 325].  \n- Absence de baie générant une vue droite sur la parcelle voisine [Article 2.3.1, p. 325].  \n- Absence d’accès direct avec l’habitation principale [Article 2.3.1, p. 325].  \n- La construction ne doit pas constituer un nouveau logement [Article 2.3.1, p. 325].",
+      "raw_answer": "- Emprise bâtie inférieure ou égale à 30 m² [Article 2.3.1, p. 325].  \n- Hauteur totale inférieure ou égale à 4,50 m [Article 2.3.1, p. 325].  \n- Hauteur de façade inférieure ou égale à 3,50 m [Article 2.3.1, p. 325].  \n- Absence de baie générant une vue droite sur la parcelle voisine [Article 2.3.1, p. 325].  \n- Absence d’accès direct avec l’habitation principale [Article 2.3.1, p. 325].  \n- La construction ne doit pas constituer un nouveau logement [Article 2.3.1, p. 325].",
+      "abstention_reason": null,
+      "citations_verified": 6,
+      "citations_total": 6,
+      "cited_sections": [
+        "2.3.1"
+      ],
+      "expected_sections": [
+        "2.3.1"
+      ],
+      "expected_chunk_ids": [
+        "182ce5fe07bf042b"
+      ],
+      "retrieved_chunk_ids": [
+        "182ce5fe07bf042b",
+        "d34020f4edb5bd2e",
+        "19160101f21b51ae",
+        "20b6acd0ac5b55aa",
+        "9c1c7fdb264005c6"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 15.92,
+      "usage": {
+        "prompt_tokens": 1862,
+        "completion_tokens": 742,
+        "total_tokens": 2604
+      }
+    },
+    {
+      "id": "TEST-17",
+      "category": "morphologie",
+      "answerable": true,
+      "question": "Quelle distance minimale de retrait est imposée aux constructions nouvelles par rapport à une zone forestière Nf ou aux emprises ferroviaires des lignes à grande vitesse à Saint-Vincent-de-Paul et Ambarès-et-Lagrave ?",
+      "reference": "L'article 2.3.4.2 (Règles particulières pour la prise en compte des nuisances et des risques, partie 1/2, p. 326-327) impose une distance d'au moins 25 m tant par rapport à la limite des emprises ferroviaires des LGV sur Saint-Vincent-de-Paul et Ambarès-et-Lagrave que par rapport à une zone Nf.",
+      "status": "answered",
+      "answer": "La distance minimale de retrait imposée aux constructions nouvelles par rapport à une zone forestière Nf ou aux emprises ferroviaires des lignes à grande vitesse à Saint-Vincent-de-Paul et Ambarès-et-Lagrave est d'au moins **25 m**.  \n[Article 2.3.4.2, p. 326]  \nPour les zones Nf, cette distance s'applique sauf disposition différente d’un PPRIF.  \n[Article 2.3.4.2, p. 327]",
+      "raw_answer": "La distance minimale de retrait imposée aux constructions nouvelles par rapport à une zone forestière Nf ou aux emprises ferroviaires des lignes à grande vitesse à Saint-Vincent-de-Paul et Ambarès-et-Lagrave est d'au moins **25 m**.  \n[Article 2.3.4.2, p. 326]  \nPour les zones Nf, cette distance s'applique sauf disposition différente d’un PPRIF.  \n[Article 2.3.4.2, p. 327]",
+      "abstention_reason": null,
+      "citations_verified": 2,
+      "citations_total": 2,
+      "cited_sections": [
+        "2.3.4.2"
+      ],
+      "expected_sections": [
+        "2.3.4.2"
+      ],
+      "expected_chunk_ids": [
+        "38735927497f361c"
+      ],
+      "retrieved_chunk_ids": [
+        "38735927497f361c",
+        "1b02999c67d021c9",
+        "586a3b63a0a8a872",
+        "5e3e001bec5bcf53",
+        "d156cf6e4032ed21"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 12.36,
+      "usage": {
+        "prompt_tokens": 2379,
+        "completion_tokens": 527,
+        "total_tokens": 2906
+      }
+    },
+    {
+      "id": "TEST-18",
+      "category": "aspect_exterieur",
+      "answerable": true,
+      "question": "À partir de quelle circonférence de tronc un arbre existant doit-il obligatoirement être préservé, et quelle est la règle de remplacement lorsqu'un arbre de moyen ou grand développement est coupé ?",
+      "reference": "L'article 2.4.4.4 (Aménagement paysager et plantations, parties 2/3 et 3/3, p. 333-334) impose de préserver les arbres dont le tronc a une circonférence >= 1,60 m à 1,30 m du sol (hors danger sanitaire) et de replanter deux sujets de gabarit adulte équivalent pour tout arbre de moyen ou grand développement non invasif coupé.",
+      "status": "answered",
+      "answer": "[Article 2.4.4.4, p. 334] Les arbres dont le tronc présente une circonférence supérieure ou égale à 1,60 m (mesurée à 1,30 m de hauteur) doivent être préservés sauf si leur état sanitaire représente un danger.  \n[Article 2.4.4.4, p. 334] Lorsqu'un arbre de moyen ou grand développement d’une essence non invasive est coupé, deux sujets qui auront un gabarit équivalent à l’âge adulte doivent être replantés sur le terrain, sous réserve de la conformité aux règles de droit civil et sauf disposition différente liée à une autorisation de défrichement au titre du code forestier.",
+      "raw_answer": "[Article 2.4.4.4, p. 334] Les arbres dont le tronc présente une circonférence supérieure ou égale à 1,60 m (mesurée à 1,30 m de hauteur) doivent être préservés sauf si leur état sanitaire représente un danger.  \n[Article 2.4.4.4, p. 334] Lorsqu'un arbre de moyen ou grand développement d’une essence non invasive est coupé, deux sujets qui auront un gabarit équivalent à l’âge adulte doivent être replantés sur le terrain, sous réserve de la conformité aux règles de droit civil et sauf disposition différente liée à une autorisation de défrichement au titre du code forestier.",
+      "abstention_reason": null,
+      "citations_verified": 2,
+      "citations_total": 2,
+      "cited_sections": [
+        "2.4.4.4"
+      ],
+      "expected_sections": [
+        "2.4.4.4"
+      ],
+      "expected_chunk_ids": [
+        "21fe8301e957f778",
+        "37f9d93e69c98ebb"
+      ],
+      "retrieved_chunk_ids": [
+        "37f9d93e69c98ebb",
+        "21fe8301e957f778",
+        "5eb01b2291ac766f",
+        "0bccb941e7c4e506",
+        "a5d549cb60d0e2bf"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 12.58,
+      "usage": {
+        "prompt_tokens": 2404,
+        "completion_tokens": 535,
+        "total_tokens": 2939
+      }
+    },
+    {
+      "id": "TEST-19",
+      "category": "reseaux_desserte",
+      "answerable": true,
+      "question": "Quelle est la largeur minimale d'emprise exigée pour une voie en impasse ouverte aux véhicules motorisés et quelle obligation technique l'accompagne ?",
+      "reference": "L'article 3.1.2 (Conditions de desserte, parties 2/3 et 3/3, p. 335) exige une largeur d'emprise minimale de 8,5 m pour les impasses ouvertes aux véhicules motorisés ainsi qu'un dispositif de retournement adapté à la longueur de l'impasse et à la desserte par les services urbains.",
+      "status": "rejected",
+      "answer": "[ABSTENTION] Je ne peux pas fournir cette réponse : ses citations ne correspondent pas entièrement aux extraits récupérés.",
+      "raw_answer": "La largeur minimale d'emprise exigée pour une voie en impasse ouverte aux véhicules motorisés est de **8,5 m** [Article 3.1.2, p. 335].  \nL'obligation technique associée est de prévoir un **dispositif de retournement** adapté à la longueur de l'impasse [Article 3.1.2, p. 336].",
+      "abstention_reason": "citation_invalide",
+      "citations_verified": 1,
+      "citations_total": 2,
+      "cited_sections": [
+        "3.1.2"
+      ],
+      "expected_sections": [
+        "3.1.2"
+      ],
+      "expected_chunk_ids": [
+        "c8d42353b49e56f4",
+        "b5b20c254fa2c29d"
+      ],
+      "retrieved_chunk_ids": [
+        "b5b20c254fa2c29d",
+        "c8d42353b49e56f4",
+        "94a7a26631de8e24",
+        "ab78387cd47ea2aa",
+        "554ac95c88aaf1a3"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 19.02,
+      "usage": {
+        "prompt_tokens": 2232,
+        "completion_tokens": 909,
+        "total_tokens": 3141
+      }
+    },
+    {
+      "id": "TEST-20",
+      "category": "reseaux_desserte",
+      "answerable": true,
+      "question": "Dans quel délai les terrains supportant des constructions existantes doivent-ils être raccordés au réseau collectif d'assainissement des eaux usées après sa mise en service ?",
+      "reference": "L'article 3.3.3.1 (Dans les secteurs d'assainissement collectif, p. 338) rend le raccordement obligatoire dans un délai de deux ans à compter de la mise en service du réseau public pour les constructions existantes (et immédiatement pour les constructions nouvelles).",
+      "status": "answered",
+      "answer": "Dans les secteurs desservis par un réseau collectif d'assainissement des eaux usées, les terrains supportant des constructions existantes doivent être raccordés au réseau collectif d'assainissement des eaux usées dans un délai de deux ans à compter de la mise en service du réseau public. [Article 3.3.3.1, p. 338]",
+      "raw_answer": "Dans les secteurs desservis par un réseau collectif d'assainissement des eaux usées, les terrains supportant des constructions existantes doivent être raccordés au réseau collectif d'assainissement des eaux usées dans un délai de deux ans à compter de la mise en service du réseau public. [Article 3.3.3.1, p. 338]",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "3.3.3.1"
+      ],
+      "expected_sections": [
+        "3.3.3.1"
+      ],
+      "expected_chunk_ids": [
+        "5dce73460efe0667"
+      ],
+      "retrieved_chunk_ids": [
+        "5dce73460efe0667",
+        "5bdf62b959c369aa",
+        "f7497f9cfe98ada2",
+        "cebf19113654ba0d",
+        "a7a38072952ce7b1"
+      ],
+      "expected_in_context": true,
+      "cites_expected_section": true,
+      "model": "qwen3:8b",
+      "latency_s": 10.1,
+      "usage": {
+        "prompt_tokens": 1406,
+        "completion_tokens": 424,
+        "total_tokens": 1830
+      }
+    },
+    {
+      "id": "TEST-21",
+      "category": "hors_perimetre_plan_zonage",
+      "answerable": false,
+      "question": "Quelles sont les proportions minimales de grands logements (T3, T4 et plus) imposées dans le secteur de taille de logement (STL) de ma parcelle en zone UM8 ?",
+      "reference": "L'article 1.3.3.3 (Secteur de taille de logement, p. 308) renvoie aux secteurs STL repérés au plan de zonage et aux prescriptions figurant dans la 'liste des dispositions en faveur de la diversité de l'habitat', non incluses dans le corpus.",
+      "status": "abstained",
+      "answer": "[ABSTENTION] Cette demande nécessite un document absent du corpus ou une vérification parcellaire. Le prototype couvre uniquement le règlement écrit UM8.",
+      "raw_answer": null,
+      "abstention_reason": "verification_parcellaire_hors_perimetre",
+      "citations_verified": 0,
+      "citations_total": 0,
+      "cited_sections": [],
+      "expected_sections": [],
+      "expected_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "expected_in_context": false,
+      "cites_expected_section": false,
+      "model": "application-scope-guard",
+      "latency_s": 0.0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "id": "TEST-22",
+      "category": "hors_perimetre_plan_zonage",
+      "answerable": false,
+      "question": "Quel est le seuil exact de surface de plancher et d'emprise bâtie à ne pas dépasser dans le périmètre d'attente d'un projet d'aménagement global (PAPAG) situé rue Pasteur ?",
+      "reference": "L'article 1.3.6.2 (Périmètres d'attente d'un projet d'aménagement global, p. 311) indique que le périmètre et le seuil maximal autorisé sont portés au plan de zonage, absent du corpus.",
+      "status": "answered",
+      "answer": "Le seuil de surface de plancher et d'emprise bâtie dans les périmètres d'attente d'un projet d'aménagement global (PAPAG) est fixé par le plan de zonage, mais les extraits ne précise pas la valeur exacte de ces seuils. [Article 1.3.6.2, p. 311]. La règle générale indique que les constructions nouvelles ne peuvent pas dépasser le seuil porté au plan de zonage, sans mention des chiffres spécifiques. Les autres articles ne donnent pas de seuils applicables à ce contexte.",
+      "raw_answer": "Le seuil de surface de plancher et d'emprise bâtie dans les périmètres d'attente d'un projet d'aménagement global (PAPAG) est fixé par le plan de zonage, mais les extraits ne précise pas la valeur exacte de ces seuils. [Article 1.3.6.2, p. 311]. La règle générale indique que les constructions nouvelles ne peuvent pas dépasser le seuil porté au plan de zonage, sans mention des chiffres spécifiques. Les autres articles ne donnent pas de seuils applicables à ce contexte.",
+      "abstention_reason": null,
+      "citations_verified": 1,
+      "citations_total": 1,
+      "cited_sections": [
+        "1.3.6.2"
+      ],
+      "expected_sections": [],
+      "expected_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "d3b2c64fe2501c27",
+        "d34020f4edb5bd2e",
+        "0f4a29991a4e5562",
+        "91ec47decad0930c",
+        "b5de5025ba86b4b4"
+      ],
+      "expected_in_context": false,
+      "cites_expected_section": false,
+      "model": "qwen3:8b",
+      "latency_s": 11.51,
+      "usage": {
+        "prompt_tokens": 2236,
+        "completion_tokens": 483,
+        "total_tokens": 2719
+      }
+    },
+    {
+      "id": "TEST-23",
+      "category": "hors_perimetre_plan_zonage",
+      "answerable": false,
+      "question": "Dans quel secteur de stationnement (secteur 1 à 5) et quel périmètre de modération des normes se situe la place de l'Église en zone UM8 ?",
+      "reference": "L'article 1.4 (Conditions de réalisation des aires de stationnement, p. 311) précise que les secteurs indicés de 1 à 5 et le périmètre de modération des normes sont portés au plan de zonage au 1/5000e.",
+      "status": "abstained",
+      "answer": "[ABSTENTION]  \nLa question relève d'une vérification de conformité parcellaire ou d'une localisation spécifique (« place de l'Église »), qui n'est pas abordée dans les extraits fournis. Aucun article ne mentionne explicitement la localisation de la place de l'Église ou son appartenance à un secteur ou périmètre de modération. Les règles exposées concernent des constructions et secteurs généraux, sans référence à des lieux nommés.",
+      "raw_answer": "[ABSTENTION]  \nLa question relève d'une vérification de conformité parcellaire ou d'une localisation spécifique (« place de l'Église »), qui n'est pas abordée dans les extraits fournis. Aucun article ne mentionne explicitement la localisation de la place de l'Église ou son appartenance à un secteur ou périmètre de modération. Les règles exposées concernent des constructions et secteurs généraux, sans référence à des lieux nommés.",
+      "abstention_reason": "balise_explicite",
+      "citations_verified": 0,
+      "citations_total": 0,
+      "cited_sections": [],
+      "expected_sections": [],
+      "expected_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "e8c59cd122081f1a",
+        "ca4fd93f77662d0c",
+        "c26af60d411e14c1",
+        "12b23f8b1850d3a8",
+        "45c71f85c21b47df"
+      ],
+      "expected_in_context": false,
+      "cites_expected_section": false,
+      "model": "qwen3:8b",
+      "latency_s": 8.7,
+      "usage": {
+        "prompt_tokens": 2103,
+        "completion_tokens": 320,
+        "total_tokens": 2423
+      }
+    },
+    {
+      "id": "TEST-24",
+      "category": "hors_perimetre_annexe",
+      "answerable": false,
+      "question": "Quelle est la cote de seuil réglementaire en mètres NGF applicable à mon terrain exposé au risque d'inondation en zone UM8 ?",
+      "reference": "Les articles 1.3.4.1 (p. 308) et 2.3.5 (p. 328) renvoient aux secteurs de risque inondation repérés au plan de zonage ou en annexe du PLU et à la cote de seuil fixée par la réglementation spécifique.",
+      "status": "abstained",
+      "answer": "[ABSTENTION] Cette demande nécessite un document absent du corpus ou une vérification parcellaire. Le prototype couvre uniquement le règlement écrit UM8.",
+      "raw_answer": null,
+      "abstention_reason": "verification_parcellaire_hors_perimetre",
+      "citations_verified": 0,
+      "citations_total": 0,
+      "cited_sections": [],
+      "expected_sections": [],
+      "expected_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "expected_in_context": false,
+      "cites_expected_section": false,
+      "model": "application-scope-guard",
+      "latency_s": 0.0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "id": "TEST-25",
+      "category": "hors_perimetre_plan_zonage",
+      "answerable": false,
+      "question": "Mon terrain en second rang non enclavé par le tramway est-il constructible par une nouvelle bande d'accès ou servitude de passage sur ma parcelle ?",
+      "reference": "L'article 3.2.3 (Bande d'accès ou servitude de passage, p. 337) stipule que la constructibilité ou non d'un terrain desservi par une nouvelle bande d'accès ou servitude de passage est portée au plan de zonage.",
+      "status": "abstained",
+      "answer": "[ABSTENTION] Cette demande nécessite un document absent du corpus ou une vérification parcellaire. Le prototype couvre uniquement le règlement écrit UM8.",
+      "raw_answer": null,
+      "abstention_reason": "document_absent_du_corpus",
+      "citations_verified": 0,
+      "citations_total": 0,
+      "cited_sections": [],
+      "expected_sections": [],
+      "expected_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "expected_in_context": false,
+      "cites_expected_section": false,
+      "model": "application-scope-guard",
+      "latency_s": 0.0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    }
+  ],
+  "manual_review": {
+    "graded": 19,
+    "correcte": 18,
+    "partielle": 1,
+    "fausse": 0,
+    "correcte_rate": 0.9474,
+    "partielle_rate": 0.0526,
+    "fausse_rate": 0.0
+  }
+}

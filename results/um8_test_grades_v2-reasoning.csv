@@ -1,0 +1,20 @@
+id,grade,comment
+TEST-01,correcte,« drive » -> commerce et commerce de gros sans détail -> entrepôts : exact.
+TEST-02,correcte,"Les deux critères cumulatifs (hébergement temporaire, espaces communs non laissés à la libre disposition) sont exacts."
+TEST-03,correcte,Application des règles de chaque destination au prorata de la surface de plancher : reprise fidèle.
+TEST-04,correcte,8 m minimum à compter de la façade sur voies et emprises publiques : exact.
+TEST-05,correcte,Seuil d'au moins 1 000 m² de surface de plancher d'habitation et 20 % d'accession sociale : exact.
+TEST-06,correcte,15 cm au-dessus du fil d'eau du caniveau ou du terrain aménagé / points bas selon l'implantation : exact.
+TEST-07,correcte,"20 m² maximum et 2,50 m de hauteur totale : exact."
+TEST-08,correcte,"100 m (autoroutes, routes express, déviations) et 75 m (routes à grande circulation) : exact ; les exceptions ne sont pas demandées."
+TEST-09,correcte,40 m² : exact ; la règle particulière des logements de 130/170 m² n'est pas demandée.
+TEST-10,partielle,"0,5 place cité pour les logements financés par un prêt aidé et 1 place pour les autres, mais omet les établissements pour personnes âgées et les résidences universitaires (aussi à 0,5) et la condition « si la qualité de desserte le permet »."
+TEST-11,correcte,"Au moins une place de 3 m x 1,20 m par tranche de 30 m² de stationnement vélo : exact."
+TEST-12,correcte,"1,5 m de débord : exact (réponse minimale mais suffisante)."
+TEST-13,correcte,Les quatre cas exclus de la notion de baie sont listés : exact et complet.
+TEST-14,correcte,"Recul d'au moins 2,50 m : exact ; n'évoque pas l'exception des façades pignons ni le débord de 1 m."
+TEST-15,correcte,"Les deux cas (doublement de l'emprise bâtie, création de logement) sont exacts."
+TEST-16,correcte,"Les quatre conditions chiffrées et les deux conditions d'usage (pas d'accès direct, pas de nouveau logement) sont exactes."
+TEST-17,correcte,"25 m dans les deux cas : exact, avec la réserve « sauf disposition différente d'un PPRIF »."
+TEST-18,correcte,"Circonférence >= 1,60 m mesurée à 1,30 m, sauf danger sanitaire, et remplacement par deux sujets de gabarit équivalent : exact."
+TEST-20,correcte,Délai de deux ans à compter de la mise en service du réseau public : exact.
