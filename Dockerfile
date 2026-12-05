@@ -3,6 +3,10 @@
 # run   : docker run --rm -p 8000:8000 --env-file .env rag-um8
 FROM python:3.14-slim
 
+# relie l'image publiee sur ghcr.io au depot github
+LABEL org.opencontainers.image.source="https://github.com/mohammedaminerabih/RAG" \
+      org.opencontainers.image.description="API RAG sur le reglement d'urbanisme UM8 de Bordeaux Metropole"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \

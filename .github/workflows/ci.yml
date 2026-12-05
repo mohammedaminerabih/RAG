@@ -29,6 +29,12 @@ jobs:
   docker:
     needs: tests
     runs-on: ubuntu-latest
+    # packages: write pour publier l'image sur ghcr.io avec le jeton automatique
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/mohammedaminerabih/rag-um8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -71,3 +77,19 @@ jobs:
       - name: Logs du conteneur
         if: always()
         run: docker logs rag || true
+      # publication seulement sur main, et seulement si tous les essais ci-dessus ont reussi
+      - name: Connexion a ghcr.io
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publier l'image testee
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          short_sha=$(git rev-parse --short HEAD)
+          docker tag rag-um8 "$IMAGE:latest"
+          docker tag rag-um8 "$IMAGE:sha-$short_sha"
+          docker push "$IMAGE:latest"
+          docker push "$IMAGE:sha-$short_sha"

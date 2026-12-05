@@ -215,7 +215,18 @@ $env:LLM_PROVIDER = "mock"
 # then open http://localhost:8000/docs
 ```
 
-Run with Docker (the index must exist in `data/index/`; the image downloads the pinned E5 revision at build time and runs as a non-root user):
+Run the published image (built and tested by CI on every push to `main`, then pushed to the GitHub Container Registry):
+
+```powershell
+docker pull ghcr.io/mohammedaminerabih/rag-um8:latest
+docker run --rm -p 8000:8000 -e LLM_PROVIDER=mock ghcr.io/mohammedaminerabih/rag-um8:latest
+# with a local Ollama instead of the mock LLM:
+docker run --rm -p 8000:8000 --env-file .env -e LLM_BASE_URL=http://host.docker.internal:11434/v1 ghcr.io/mohammedaminerabih/rag-um8:latest
+```
+
+Each image is also tagged `sha-<commit>` so a given version of the code can be pulled exactly.
+
+Or build it yourself (the index must exist in `data/index/`; the image downloads the pinned E5 revision at build time and runs as a non-root user):
 
 ```powershell
 docker build -t rag-um8 .
@@ -233,7 +244,7 @@ Code is formatted and linted with [Ruff](https://docs.astral.sh/ruff/) (configur
 On every push, [GitHub Actions](.github/workflows/ci.yml) runs two jobs on Ubuntu:
 
 1. **tests**: `ruff format --check`, `ruff check` and the full pytest suite;
-2. **docker**: rebuilds the FAISS index from the versioned chunks, builds the image, starts the container with the mock LLM (no key, no network), then checks that `/health` responds, that `/ask` returns an answer with sources, that an empty question is rejected with HTTP 422, and that Docker's healthcheck reports `healthy`.
+2. **docker**: rebuilds the FAISS index from the versioned chunks, builds the image, starts the container with the mock LLM (no key, no network), then checks that `/health` responds, that `/ask` returns an answer with sources, that an empty question is rejected with HTTP 422, and that Docker's healthcheck reports `healthy`. On `main`, only an image that passed these checks is published to `ghcr.io/mohammedaminerabih/rag-um8`.
 
 The container test uses the mock LLM because Ollama is not available on the CI runner; answer quality with the real model is measured by the faithfulness audit.
 
