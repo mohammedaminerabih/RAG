@@ -4,11 +4,11 @@ A document-retrieval and grounded question-answering project based on the writte
 
 ## Current status
 
-Phases 0–8 are complete. The project can identify the UM8 pages in the source PDF, extract and chunk the written regulations, create embeddings, build a local FAISS index, retrieve passages using both dense and BM25 lexical search, evaluate retrieval quality on disjoint development and frozen test sets, fuse rankings via Reciprocal Rank Fusion (RRF), and generate source-grounded answers with citation validation and abstention safeguards. Citation auditing and the FastAPI service remain planned.
+Phases 0–8 are complete. The project can identify the UM8 pages in the source PDF, extract and chunk the written regulations, create embeddings, build a local FAISS index, retrieve passages using both dense and BM25 lexical search, evaluate retrieval quality on disjoint development and frozen test sets, fuse rankings via Reciprocal Rank Fusion (RRF), and generate source-grounded answers with citation validation and abstention safeguards. The pipeline is served by a tested FastAPI REST API and runs end to end with a local open-weight LLM (Qwen3 8B via Ollama). A Dockerfile is provided; the image build and the answer-faithfulness audit remain to be completed.
 
 - The UM8 body spans physical PDF pages **303–340**: 38 pages. The PDF page number is not the same as the printed page number inside the document.
 - Extraction found 98 sections, including 13 empty sections that were skipped, and produced **130 chunks**. Chunk lengths range from 62 to 1,500 characters; the median is 947.5.
-- **136 automated tests pass** across boundary detection, extraction, chunking, index validation, dense retrieval, BM25 Okapi, hybrid RRF fusion, evaluation metrics, grounded generation, citation validation, and abstention safeguards.
+- **154 automated tests pass** across boundary detection, extraction, chunking, index validation, dense retrieval, BM25 Okapi, hybrid RRF fusion, evaluation metrics, grounded generation, citation validation, abstention safeguards, and the REST API.
 - The tables on PDF pages 322 and 324 were visually reviewed. Text extraction does not reliably preserve their row/column relationships, so questions that depend on those relationships are excluded from the evaluation sets and enforced by automated checks.
 - pypdf is selected explicitly on pages 324, 327, and 328. On pages 327–328 it preserves the `HF`/`HT` height markers better than pdfplumber.
 - The local dense index contains **130 normalized 384-dimensional vectors**, built with the pinned `intfloat/multilingual-e5-small` model and FAISS `IndexFlatIP`. The longest passage is 464/512 model tokens.
@@ -20,6 +20,15 @@ Phases 0–8 are complete. The project can identify the UM8 pages in the source 
   - **Chunk MRR:** improves from **0.8229** to **0.9167** (+9.38 points).
   - **Question-level impact:** 2 queries improved (`DEV-04` bike parking distance < 100m moved from #4 to #3; `DEV-05` EPT usages moved from #3 to #1), **0 queries degraded**, 6 queries remained top-1.
   - **Architectural Decision:** **Hybrid RRF is officially retained** over dense-alone retrieval.
+- **Final evaluation on the frozen test set (`src/evaluate_test_final.py`):** the method retained on the dev set was measured once on the 25 frozen test questions (20 answerable). The script refuses to run if the method choice was not recorded on the dev set first.
+
+  | Method | Recall@1 | Recall@3 | MRR |
+  |---|---|---|---|
+  | Dense (E5 + FAISS) | 90% (18/20) | 100% | 0.950 |
+  | BM25 | 95% (19/20) | 100% | 0.975 |
+  | **Hybrid RRF (retained)** | **95% (19/20)** | **100%** | **0.975** |
+
+  The hybrid fixes `TEST-16` (rank 2 → 1) but not `TEST-05` (rank 2). On 20 questions, one question is worth 5 points: hybrid and BM25 are tied, and the gain over dense is a single question. This confirms the dev choice without proving that hybrid beats BM25.
 
 ## Pipeline
 
@@ -64,11 +73,14 @@ src/
   hybrid_retrieval.py               # Hybrid retriever combining Dense FAISS and BM25 with RRF
   compare_retrieval.py              # Side-by-side Dense vs BM25 vs Hybrid comparison on dev set
   evaluate_retrieval.py             # Evaluate retrieval (Recall@k, MRR) on dev/test splits
+  evaluate_test_final.py            # One-shot dense/BM25/hybrid evaluation on the frozen test set
   prompt_template.py                # Strict source-only answer prompt
   llm_client.py                     # Mock and OpenAI-compatible LLM clients
   citation_validator.py             # Citation and abstention validation
   generate_answer.py                # Grounded-answer CLI with fail-closed citations
-tests/                              # 136 automated tests for the implemented pipeline
+  api.py                            # FastAPI service: GET /health, POST /ask
+tests/                              # 154 automated tests for the implemented pipeline
+Dockerfile                          # CPU image with the pinned E5 model baked in
 requirements.txt
 SOURCES.MANIFEST                    # Source URL, version, and checksum
 ```
@@ -111,6 +123,59 @@ The first index build downloads the pinned embedding model into `.cache/huggingf
 
 Use `--mock` for a fully offline smoke test. For an OpenAI-compatible endpoint, copy `.env.example` to `.env`, set `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, and optionally `LLM_BASE_URL`; `.env` is ignored by Git. The API client is intentionally not exercised by the test suite, so no key or network access is required for verification.
 
+### Local LLM (free, offline): Ollama
+
+The client speaks the OpenAI chat-completions format, which Ollama also exposes, so a local model needs no code change. Install Ollama, run `ollama pull qwen3:8b`, then set in `.env`:
+
+```
+LLM_PROVIDER=ollama
+LLM_API_KEY=ollama
+LLM_BASE_URL=http://localhost:11434/v1
+LLM_MODEL=qwen3:8b
+LLM_TIMEOUT=120
+LLM_REASONING_EFFORT=none
+```
+
+`LLM_API_KEY` is required by the client but ignored by Ollama. From inside a Docker container, use `http://host.docker.internal:11434/v1`. No document text leaves the machine.
+
+### Known issue: a valid citation does not mean a complete answer
+
+The first run with a real model (Qwen3 8B, before any prompt tuning) exposed two problems that the mock client could not reveal:
+
+1. **Empty answers.** Qwen3 is a reasoning model: its hidden reasoning counted against `LLM_MAX_TOKENS` (800), so the visible answer came back empty. Fix: `LLM_REASONING_EFFORT=none` disables the reasoning, and a truncated response now raises an explicit error asking to raise `LLM_MAX_TOKENS`.
+2. **Incomplete answers pass validation.** For *"Quelle est la hauteur maximale des clôtures en zone UM8 ?"* the model answered *"2 m au-delà d'une marge de recul de 3 m minimum [Article 2.4.2.2, p. 331]"*. The citation is correct and verified (1/1), and nothing is invented, but the answer omits the other case of the same article: on the public domain or in setback margins, a solid wall is limited to 1.20 m and an open-work fence to 1.60 m in total. Both cases were in the passages given to the model.
+
+The citation validator checks that each citation matches a retrieved article and page; it cannot check that the answer covers everything the sources say. Measuring that requires the faithfulness audit (phase 9): automatic status and citation metrics on the frozen test set, plus a manual review of each answer as correct, partial, or wrong.
+
+## REST API (FastAPI + Docker)
+
+`src/api.py` exposes the same pipeline as `generate_answer.py`. The FAISS index, chunks and E5 model are loaded once at startup, not per request.
+
+| Endpoint | Description |
+|---|---|
+| `GET /health` | Service status, number of indexed chunks, active LLM client |
+| `POST /ask` | `{"question": "...", "top_k": 5, "mode": "hybrid"}` → answer, status (`answered` / `abstained` / `rejected`), verified citation count, sources |
+| `GET /docs` | Interactive OpenAPI documentation generated by FastAPI |
+
+Requests are validated by Pydantic (question 1–1,000 characters, `top_k` 1–10, `mode` in `hybrid` / `dense` / `bm25`); invalid input returns `422`. LLM provider failures return `502` without exposing internal details. The tests replace the retriever and the LLM with fakes, so they need neither the model nor the network.
+
+Run locally:
+
+```powershell
+$env:LLM_PROVIDER = "mock"
+.\.venv\Scripts\python -m uvicorn api:app --app-dir src --port 8000
+# then open http://localhost:8000/docs
+```
+
+Run with Docker (the index must exist in `data/index/`; the image downloads the pinned E5 revision at build time and runs as a non-root user):
+
+```powershell
+docker build -t rag-um8 .
+docker run --rm -p 8000:8000 --env-file .env rag-um8
+```
+
+`.env` is excluded from the image by `.dockerignore`; secrets are passed only at run time.
+
 ## Corpus scope and limitations
 
 The source is version 30 of the written, zone-by-zone regulations, published on 12 May 2026. The corpus does not include zoning maps, prescriptions, easements, appendices, or contextual planning documents. Article 1.1 includes definitions explicitly stated to be common across zones, but the project does not claim to cover every general PLUi rule.
@@ -136,6 +201,6 @@ Extraction similarity is a lexical measure. It can reveal missing words, but it 
 **Planned:**
 
 9. Audit answer faithfulness, citation correctness, and abstentions
-10. Deliver a tested FastAPI service in Docker
+10. Deliver the FastAPI service in Docker (API and tests done; Dockerfile written, image build to be verified)
 
 Reranking is optional and will only be considered after retrieval has been measured. The project is currently at the end of phase 8; the planned phases are not implemented yet.

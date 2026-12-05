@@ -1,0 +1,20 @@
+# ne jamais envoyer la cle api ni l'environnement local dans l'image
+.env
+.venv/
+venv/
+.cache/
+.git/
+.pytest_cache/
+.pytest_tmp/
+**/__pycache__/
+docs/
+notebooks/
+results/
+models/
+tests/
+243300316_PLUi_20260505/
+data/*.pdf
+data/extracted/
+data/evaluation/
+*.tex
+*.pdf

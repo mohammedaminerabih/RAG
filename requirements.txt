@@ -5,3 +5,5 @@ numpy==2.5.3
 sentence-transformers==6.1.0
 faiss-cpu==1.15.1
 httpx==0.28.1
+fastapi==0.128.0
+uvicorn==0.40.0

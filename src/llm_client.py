@@ -75,6 +75,7 @@ class OpenAICompatibleClient(BaseLLMClient):
         timeout: float | None = None,
         max_tokens: int | None = None,
         temperature: float = 0.0,
+        reasoning_effort: str | None = None,
     ):
         self.api_key = api_key or os.getenv("LLM_API_KEY", "")
         self.base_url = (base_url or os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
@@ -82,6 +83,9 @@ class OpenAICompatibleClient(BaseLLMClient):
         self.timeout = float(timeout if timeout is not None else os.getenv("LLM_TIMEOUT", "30"))
         self.max_tokens = int(max_tokens if max_tokens is not None else os.getenv("LLM_MAX_TOKENS", "800"))
         self.temperature = temperature
+        # optionnel : "none" coupe la reflexion des modeles qui raisonnent (ex. qwen3 via ollama),
+        # sinon elle consomme le budget max_tokens et la reponse arrive vide
+        self.reasoning_effort = (reasoning_effort or os.getenv("LLM_REASONING_EFFORT", "")).strip() or None
         if not self.api_key:
             raise ValueError("clé API absente. définir LLM_API_KEY ou utiliser --mock.")
         if self.timeout <= 0 or self.max_tokens < 1:
@@ -90,22 +94,28 @@ class OpenAICompatibleClient(BaseLLMClient):
     def generate(self, prompt: str, system_prompt: str | None = None) -> LLMResponse:
         messages = ([{"role": "system", "content": system_prompt}] if system_prompt else [])
         messages.append({"role": "user", "content": prompt})
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "max_tokens": self.max_tokens,
+            "temperature": self.temperature,
+        }
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
         try:
             with httpx.Client(timeout=self.timeout) as client:
                 response = client.post(
                     f"{self.base_url}/chat/completions",
                     headers={"Authorization": f"Bearer {self.api_key}"},
-                    json={
-                        "model": self.model,
-                        "messages": messages,
-                        "max_tokens": self.max_tokens,
-                        "temperature": self.temperature,
-                    },
+                    json=payload,
                 )
                 response.raise_for_status()
                 data = response.json()
-            text = data["choices"][0]["message"]["content"]
+            choice = data["choices"][0]
+            text = choice["message"]["content"]
             if not isinstance(text, str) or not text.strip():
+                if choice.get("finish_reason") == "length":
+                    raise RuntimeError("réponse LLM tronquée : augmenter LLM_MAX_TOKENS")
                 raise ValueError("réponse LLM vide ou invalide")
         except httpx.HTTPStatusError as error:
             raise RuntimeError(f"erreur API LLM {error.response.status_code}") from error

@@ -14,6 +14,7 @@ venv/
 .cache/
 __pycache__/
 .pytest_cache/
+.pytest_tmp/
 # Generated indexes
 *.index
 *.faiss
