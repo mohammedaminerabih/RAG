@@ -1,0 +1,73 @@
+# integration continue : lint + tests, puis construction et essai de l'image docker
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Installer les dependances (torch cpu)
+        run: |
+          pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+      - name: Ruff
+        run: |
+          ruff format --check .
+          ruff check .
+      - name: Pytest
+        run: pytest -q
+
+  docker:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      # l'index faiss n'est pas versionne : on le reconstruit a partir des chunks
+      - name: Reconstruire l'index FAISS
+        run: |
+          pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          python src/build_index.py
+      - name: Construire l'image
+        run: docker build -t rag-um8 .
+      - name: Lancer le conteneur (LLM simule, sans cle ni reseau)
+        run: docker run -d --name rag -p 8000:8000 -e LLM_PROVIDER=mock rag-um8
+      - name: Attendre /health
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8000/health; then echo; exit 0; fi
+            sleep 2
+          done
+          docker logs rag
+          exit 1
+      - name: Appeler /ask
+        run: |
+          curl -fsS -X POST http://localhost:8000/ask \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{"question": "Quelle est la hauteur maximale des clôtures en zone UM8 ?", "top_k": 5}' \
+            | tee response.json
+          python -c "import json; r = json.load(open('response.json')); assert r['status'] in {'answered', 'rejected', 'abstained'}; assert r['sources'], 'aucune source'; print('ok :', r['status'], len(r['sources']), 'sources')"
+      - name: Requete invalide -> 422
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://localhost:8000/ask \
+            -H "Content-Type: application/json" -d '{"question": ""}')
+          test "$code" = "422"
+      - name: Healthcheck docker
+        run: |
+          sleep 35
+          docker inspect --format '{{.State.Health.Status}}' rag | tee /dev/stderr | grep -q healthy
+      - name: Logs du conteneur
+        if: always()
+        run: docker logs rag || true
